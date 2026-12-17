@@ -4,6 +4,7 @@ import { ArrowRight, Heart, Plus, Sparkles, UserRound, Users, HandCoins } from "
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { DonationChart } from "@/components/features/donation-chart";
 import { RequestsTable } from "@/components/features/requests-table";
 import { DashboardShell } from "@/components/layout/dashboard-shell";
 import { useApp } from "@/components/providers";
@@ -49,6 +50,8 @@ export default function DashboardHome() {
           })}
         </div>
       )}
+
+      {!isDonor && <div className="mt-6"><DonationChart requests={requests} /></div>}
 
       <div className="mt-8 grid gap-5 xl:grid-cols-[1fr_290px]">
         <div>
