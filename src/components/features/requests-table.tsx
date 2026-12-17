@@ -33,9 +33,10 @@ export function RequestsTable({ requests, role, scope, compact = false, emptyTit
   const { notify } = useToast();
   const [filter, setFilter] = useState<"all" | RequestStatus>("all");
   const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(5);
   const [viewing, setViewing] = useState<DonationRequest | null>(null);
   const [deleting, setDeleting] = useState<DonationRequest | null>(null);
-  const perPage = compact ? 3 : 5;
+  const perPage = compact ? 3 : pageSize;
 
   const canManage = role === "admin" || (scope === "mine" && role === "donor");
   const canUpdateStatus = role !== "donor" || scope === "mine";
@@ -130,7 +131,7 @@ export function RequestsTable({ requests, role, scope, compact = false, emptyTit
         </div>
       )}
 
-      {!compact && <Pagination page={currentPage} totalPages={pages} onChange={setPage} />}
+      {!compact && <Pagination page={currentPage} totalPages={pages} onChange={setPage} pageSize={pageSize} onPageSizeChange={(s) => { setPageSize(s); setPage(1); }} />}
 
       <RequestDetailsModal request={viewing} open={!!viewing} onClose={() => setViewing(null)} />
       <Modal open={!!deleting} onClose={() => setDeleting(null)} className="max-w-md">
