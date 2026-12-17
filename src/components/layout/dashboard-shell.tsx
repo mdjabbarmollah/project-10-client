@@ -1,0 +1,105 @@
+"use client";
+
+import { ArrowRight, LayoutGrid, Heart, Plus, UserRound, Users, HandCoins, Menu } from "lucide-react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { ReactNode, useState } from "react";
+import { useApp } from "@/components/providers";
+import { Avatar } from "@/components/ui/avatar";
+import { Logo } from "./logo";
+import { cn } from "@/lib/utils";
+
+type NavItem = { href: string; label: string; icon: typeof LayoutGrid; badge?: number };
+
+export function DashboardShell({ children, breadcrumb, title }: { children: ReactNode; breadcrumb: string; title: string }) {
+  const { currentUser, requests, logout } = useApp();
+  const pathname = usePathname();
+  const router = useRouter();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  if (!currentUser) {
+    if (typeof window !== "undefined") router.replace("/login");
+    return <div className="min-h-screen bg-canvas" />;
+  }
+
+  const items: NavItem[] = currentUser.role === "donor"
+    ? [
+        { href: "/dashboard", label: "Overview", icon: LayoutGrid },
+        { href: "/dashboard/my-donation-requests", label: "My requests", icon: Heart },
+        { href: "/dashboard/create-donation-request", label: "Create request", icon: Plus },
+        { href: "/dashboard/profile", label: "My profile", icon: UserRound },
+        { href: "/dashboard/funding", label: "Funding", icon: HandCoins },
+      ]
+    : [
+        { href: "/dashboard", label: "Overview", icon: LayoutGrid },
+        { href: "/dashboard/all-blood-donation-request", label: "All requests", icon: Heart, badge: requests.filter((r) => r.status === "pending").length },
+        { href: "/dashboard/create-donation-request", label: "Create request", icon: Plus },
+        { href: "/dashboard/profile", label: "My profile", icon: UserRound },
+        ...(currentUser.role === "admin" ? [{ href: "/dashboard/all-users", label: "All users", icon: Users }] : []),
+        { href: "/dashboard/funding", label: "Funding", icon: HandCoins },
+      ];
+
+  const sidebar = (
+    <div className="flex h-full flex-col border-r border-line bg-surface">
+      <div className="flex h-[76px] items-center border-b border-line px-6"><Logo /></div>
+      <div className="flex-1 overflow-y-auto px-4 py-6">
+        <p className="mb-4 px-3 text-[10px] font-bold uppercase tracking-[0.18em] text-[#A9A29E]">Workspace</p>
+        <nav className="space-y-1">
+          {items.map((item) => {
+            const active = pathname === item.href;
+            const Icon = item.icon;
+            return (
+              <Link key={item.href} href={item.href} onClick={() => setMobileOpen(false)}
+                className={cn("flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] font-semibold transition", active ? "bg-brand-50 text-brand-600" : "text-[#5B5551] hover:bg-[#FAF6F5] hover:text-ink")}>
+                <Icon size={16} strokeWidth={1.8} />
+                <span className="flex-1">{item.label}</span>
+                {item.badge ? <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-100 px-1 text-[10px] font-bold text-brand-600">{item.badge}</span> : null}
+              </Link>
+            );
+          })}
+        </nav>
+      </div>
+      <div className="px-4 pb-5">
+        <div className="rounded-xl bg-gradient-to-br from-brand-50 to-[#FDF6F4] p-4">
+          <p className="text-[13px] font-bold text-ink">Need a hand?</p>
+          <p className="mt-1 text-[11px] leading-relaxed text-muted">Our team is here to help you make a difference.</p>
+          <Link href="/#contact" className="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-brand-600">Ask our assistant <ArrowRight size={12} /></Link>
+        </div>
+        <div className="mt-4 flex items-center gap-3 border-t border-line pt-4">
+          <Avatar name={currentUser.name} src={currentUser.avatar} size="sm" />
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-[12px] font-bold">{currentUser.name}</p>
+            <p className="truncate text-[10px] capitalize text-muted">{currentUser.role} account</p>
+          </div>
+          <button title="Sign out" onClick={() => { logout(); router.push("/"); }} className="text-muted hover:text-brand-600"><ArrowRight size={15} /></button>
+        </div>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen bg-[#FDFBFB]">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[238px] md:block">{sidebar}</aside>
+      {mobileOpen && <div className="fixed inset-0 z-40 bg-ink/40 md:hidden" onClick={() => setMobileOpen(false)} />}
+      <aside className={cn("fixed inset-y-0 left-0 z-50 w-[250px] transition-transform md:hidden", mobileOpen ? "translate-x-0" : "-translate-x-full")}>{sidebar}</aside>
+
+      <div className="md:pl-[238px]">
+        <header className="sticky top-0 z-30 flex h-[62px] items-center justify-between border-b border-line bg-surface/95 px-4 backdrop-blur sm:px-7">
+          <div className="flex items-center gap-3">
+            <button onClick={() => setMobileOpen(true)} className="flex h-9 w-9 items-center justify-center rounded-lg border border-line md:hidden"><Menu size={17} /></button>
+            <p className="text-[12px] text-muted">Workspace <span className="mx-1.5 text-[#CFC8C4]">/</span> <span className="font-semibold text-ink">{breadcrumb}</span></p>
+          </div>
+          <div className="flex items-center gap-2 sm:gap-3">
+            <span className="hidden items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-[11px] font-semibold text-muted sm:flex"><span className="h-1.5 w-1.5 rounded-full bg-[#5FA76C]" /> Demo environment</span>
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FAF4F2] text-brand-500">✳</span>
+            <Avatar name={currentUser.name} src={currentUser.avatar} size="sm" />
+          </div>
+        </header>
+        <main key={pathname} className="animate-fade-up px-4 py-8 sm:px-7 lg:px-10">
+          <p className="section-label mb-3">{title}</p>
+          {children}
+        </main>
+      </div>
+    </div>
+  );
+}
