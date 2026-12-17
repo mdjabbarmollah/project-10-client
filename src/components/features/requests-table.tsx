@@ -59,7 +59,7 @@ export function RequestsTable({ requests, role, scope, compact = false, emptyTit
       {rows.length === 0 ? (
         <EmptyState title={filter === "all" ? emptyTitle : `No ${filter === "inprogress" ? "in progress" : filter} requests`} description="When a request is created, you'll see it here." />
       ) : (
-        <div className="overflow-x-auto">
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full min-w-[820px] border-collapse text-left">
             <thead><tr>
               <th className="table-head">Recipient</th>
@@ -102,6 +102,34 @@ export function RequestsTable({ requests, role, scope, compact = false, emptyTit
           </table>
         </div>
       )}
+
+      {/* Mobile card view */}
+      {rows.length > 0 && (
+        <div className="divide-y divide-line md:hidden">
+          {rows.map((r) => (
+            <div key={r.id} className="p-4">
+              <div className="flex items-start justify-between gap-3">
+                <div><p className="text-[13px] font-semibold">{r.recipientName}</p><p className="text-[11px] text-muted">{scope === "all" ? `By ${r.requesterName}` : r.hospitalName}</p></div>
+                <BloodBadge group={r.bloodGroup} />
+              </div>
+              <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px] text-muted">
+                <span>{r.recipientUpazila}, {r.recipientDistrict}</span><span>·</span><span>{formatDate(r.donationDate)} {r.donationTime}</span>
+              </div>
+              <div className="mt-3"><StatusBadge status={r.status} /></div>
+              <div className="mt-3 flex flex-wrap gap-3 text-[11px] font-semibold">
+                <button onClick={() => setViewing(r)} className="text-brand-600">View</button>
+                {canManage && <Link href={`/dashboard/edit-donation-request/${r.id}`} className="text-brand-600">Edit</Link>}
+                {canManage && <button onClick={() => setDeleting(r)} className="text-[#B1453E]">Delete</button>}
+                {canUpdateStatus && r.status === "inprogress" && <>
+                  <button onClick={() => { setRequestStatus(r.id, "done"); notify("Request marked as done."); }} className="text-[#3F7A50]">Done</button>
+                  <button onClick={() => { setRequestStatus(r.id, "canceled"); notify("Request canceled."); }} className="text-[#9A5B54]">Cancel</button>
+                </>}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
       {!compact && <Pagination page={currentPage} totalPages={pages} onChange={setPage} />}
 
       <RequestDetailsModal request={viewing} open={!!viewing} onClose={() => setViewing(null)} />
