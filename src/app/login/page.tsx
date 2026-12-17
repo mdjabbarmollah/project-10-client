@@ -1,0 +1,66 @@
+"use client";
+
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { FormEvent, useState } from "react";
+import { AuthShell } from "@/components/layout/auth-shell";
+import { useApp } from "@/components/providers";
+import { Avatar } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import { Field, Input } from "@/components/ui/field";
+
+export default function LoginPage() {
+  const { login, loginAs, users } = useApp();
+  const router = useRouter();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+
+  const demos = [
+    { id: "u-ayesha", label: "Donor · Ayesha" },
+    { id: "u-arif", label: "Volunteer · Arif" },
+    { id: "u-nusrat", label: "Admin · Nusrat" },
+  ];
+
+  function submit(e: FormEvent) {
+    e.preventDefault();
+    const res = login(email, password);
+    if (!res.ok) return setError(res.message ?? "Unable to sign in.");
+    router.push("/dashboard");
+  }
+
+  return (
+    <AuthShell label="Your community is waiting">
+      <div>
+        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500 text-lg font-extrabold text-white">b+</div>
+        <h1 className="mt-6 text-[36px] font-semibold tracking-[-0.04em]">Welcome back.</h1>
+        <p className="mt-2 text-sm text-muted">Sign in to pick up where you left off.</p>
+
+        <form onSubmit={submit} className="mt-8 space-y-5">
+          <Field label="Email address"><Input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" /></Field>
+          <Field label="Password"><Input type="password" required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Enter any password for this demo" /></Field>
+          {error && <p className="rounded-lg bg-[#FDEDEC] px-3 py-2 text-xs text-[#B1453E]">{error}</p>}
+          <Button type="submit" className="w-full">Sign in <ArrowRight size={15} /></Button>
+        </form>
+
+        <div className="my-7 flex items-center gap-3"><span className="h-px flex-1 bg-line" /><span className="text-[10px] font-bold uppercase tracking-wider text-muted">Quick demo access</span><span className="h-px flex-1 bg-line" /></div>
+        <div className="grid grid-cols-3 gap-2">
+          {demos.map((d) => {
+            const user = users.find((u) => u.id === d.id);
+            return (
+              <button key={d.id} onClick={() => { loginAs(d.id); router.push("/dashboard"); }}
+                className="flex flex-col items-center gap-2 rounded-xl border border-line bg-surface px-2 py-3 text-center transition hover:border-brand-300 hover:bg-brand-50">
+                {user ? <Avatar name={user.name} size="sm" /> : <span className="h-8 w-8 rounded-full bg-brand-100" />}
+                <span className="text-[10px] font-semibold leading-tight text-[#4A4542]">{d.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <p className="mt-7 text-center text-xs text-muted">New to BloodBondhu? <Link href="/register" className="font-bold text-brand-600 hover:underline">Create an account</Link></p>
+        <p className="mt-3 text-center text-[10px] text-muted">Demo mode: account data stays in this browser. Use any password.</p>
+      </div>
+    </AuthShell>
+  );
+}
