@@ -8,6 +8,7 @@ import { useApp } from "@/components/providers";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Textarea } from "@/components/ui/field";
+import { Reveal } from "@/components/ui/reveal";
 import { useToast } from "@/components/ui/toast";
 
 export default function HomePage() {
@@ -113,7 +114,8 @@ export default function HomePage() {
           ].map((c) => {
             const Icon = c.icon;
             return (
-              <div key={c.n} className="card flex min-h-[280px] flex-col p-6 transition hover:-translate-y-1 hover:shadow-pop">
+              <Reveal key={c.n} delay={Number(c.n) * 90}>
+            <div className="card flex min-h-[280px] flex-col p-6 transition hover:-translate-y-1 hover:shadow-pop">
                 <div className="flex items-start justify-between">
                   <span className={`flex h-11 w-11 items-center justify-center rounded-xl ${c.tone}`}><Icon size={20} /></span>
                   <span className="text-xs font-bold text-[#CFC8C4]">{c.n}</span>
@@ -122,6 +124,7 @@ export default function HomePage() {
                 <p className="mt-2 text-[13px] leading-relaxed text-muted">{c.text}</p>
                 <Link href={c.href} className="mt-auto inline-flex items-center gap-1.5 pt-6 text-[12px] font-bold text-brand-600 hover:gap-2.5">{c.link} <ArrowRight size={13} /></Link>
               </div>
+            </Reveal>
             );
           })}
         </div>
