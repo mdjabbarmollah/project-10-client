@@ -9,6 +9,7 @@ import { Field, Input, Select, Textarea } from "@/components/ui/field";
 import { useToast } from "@/components/ui/toast";
 import { DISTRICTS, DISTRICT_NAMES } from "@/lib/constants";
 import { BLOOD_GROUPS, BloodGroup, DonationRequest } from "@/lib/types";
+import { validateRequest } from "@/lib/validation";
 
 type FormState = {
   recipientName: string; recipientDistrict: string; recipientUpazila: string;
@@ -37,6 +38,8 @@ export function DonationRequestForm({ initial, requestId }: { initial?: Donation
 
   function submit(e: FormEvent) {
     e.preventDefault();
+    const validationError = validateRequest(form);
+    if (validationError) return setError(validationError);
     if (editing) {
       updateRequest(requestId!, form);
       notify("Donation request updated.");
