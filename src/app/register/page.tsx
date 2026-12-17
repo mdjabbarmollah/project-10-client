@@ -12,6 +12,7 @@ import { Field, Input, Select } from "@/components/ui/field";
 import { DISTRICTS, DISTRICT_NAMES } from "@/lib/constants";
 import { BLOOD_GROUPS, BloodGroup } from "@/lib/types";
 import { uploadAvatar } from "@/lib/upload";
+import { validateRegistration } from "@/lib/validation";
 
 export default function RegisterPage() {
   const { register } = useApp();
@@ -34,8 +35,8 @@ export default function RegisterPage() {
 
   function submit(e: FormEvent) {
     e.preventDefault();
-    if (form.password !== form.confirm) return setError("Passwords do not match.");
-    if (form.password.length < 6) return setError("Password must be at least 6 characters.");
+    const validationError = validateRegistration({ name: form.name, email: form.email, password: form.password, confirm: form.confirm });
+    if (validationError) return setError(validationError);
     const res = register({ name: form.name, email: form.email, avatar, bloodGroup: form.bloodGroup, district: form.district, upazila: form.upazila, password: form.password });
     if (!res.ok) return setError(res.message ?? "Unable to register.");
     router.push("/dashboard");
