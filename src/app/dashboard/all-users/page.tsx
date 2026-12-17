@@ -3,6 +3,7 @@
 import { MoreHorizontal } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { RoleGuard } from "@/components/features/role-guard";
 import { DashboardShell } from "@/components/layout/dashboard-shell";
 import { useApp } from "@/components/providers";
 import { Avatar } from "@/components/ui/avatar";
@@ -23,7 +24,6 @@ export default function AllUsersPage() {
 
   useEffect(() => { if (hydrated && !currentUser) router.replace("/login"); }, [hydrated, currentUser, router]);
   if (!currentUser) return <div className="min-h-screen bg-canvas" />;
-  if (currentUser.role !== "admin") return <div className="min-h-screen bg-canvas p-10 text-sm text-muted">Admin access only.</div>;
 
   const filtered = filter === "all" ? users : users.filter((u) => u.status === filter);
   const pages = Math.max(1, Math.ceil(filtered.length / 5));
@@ -33,6 +33,7 @@ export default function AllUsersPage() {
   function act(user: User, label: string, fn: () => void) { fn(); setMenu(null); notify(`${user.name.split(" ")[0]} — ${label}`); }
 
   return (
+    <RoleGuard allow={["admin"]}>
     <DashboardShell breadcrumb="Community users" title="PEOPLE POWERING CHANGE">
       <h1 className="text-[34px] font-semibold tracking-[-0.035em]">Community users</h1>
       <p className="mt-2 text-[13px] text-muted">Manage roles and access for your blood donation community.</p>
@@ -82,5 +83,6 @@ export default function AllUsersPage() {
         <Pagination page={currentPage} totalPages={pages} onChange={setPage} />
       </div>
     </DashboardShell>
+    </RoleGuard>
   );
 }
