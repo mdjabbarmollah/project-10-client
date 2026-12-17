@@ -4,8 +4,10 @@ import { AppProvider } from "@/components/providers";
 import { ChatbotWidget } from "@/components/layout/chatbot-widget";
 
 export const metadata: Metadata = {
-  title: "BloodBondhu — Give blood. Give hope.",
+  title: { default: "BloodBondhu — Give blood. Give hope.", template: "%s | BloodBondhu" },
   description: "A community blood donation platform connecting donors with those in need.",
+  keywords: ["blood donation", "donor", "blood request", "Bangladesh", "community"],
+  openGraph: { title: "BloodBondhu — Give blood. Give hope.", description: "Connect with caring donors and make a difference.", type: "website" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
