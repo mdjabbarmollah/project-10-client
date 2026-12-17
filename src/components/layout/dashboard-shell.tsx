@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 type NavItem = { href: string; label: string; icon: typeof LayoutGrid; badge?: number };
 
 export function DashboardShell({ children, breadcrumb, title }: { children: ReactNode; breadcrumb: string; title: string }) {
-  const { currentUser, requests, users, loginAs, logout } = useApp();
+  const { currentUser, requests, users, loginAs, logout, resetDemo } = useApp();
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -106,6 +106,7 @@ export function DashboardShell({ children, breadcrumb, title }: { children: Reac
           </div>
           <div className="flex items-center gap-2 sm:gap-3">
             <span className="hidden items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-[11px] font-semibold text-muted sm:flex"><span className="h-1.5 w-1.5 rounded-full bg-[#5FA76C]" /> Demo environment</span>
+            <button onClick={() => { if (window.confirm("Reset all demo data to its original state?")) { resetDemo(); router.push("/"); } }} className="hidden rounded-lg border border-line px-3 py-1.5 text-[11px] font-semibold text-muted transition hover:border-brand-300 hover:text-brand-600 lg:block">Reset demo</button>
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FAF4F2] text-brand-500">✳</span>
             <Avatar name={currentUser.name} src={currentUser.avatar} size="sm" />
           </div>
