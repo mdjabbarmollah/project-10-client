@@ -48,6 +48,16 @@ export function DonationRequestForm({ initial, requestId }: { initial?: Donation
     router.push("/dashboard/my-donation-requests");
   }
 
+  if (currentUser?.status === "blocked") {
+    return (
+      <div className="card mt-8 flex flex-col items-center px-6 py-14 text-center">
+        <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#FDEDEC] text-[#B1453E]">!</span>
+        <h2 className="text-lg font-semibold">Your account is blocked</h2>
+        <p className="mt-2 max-w-sm text-[13px] text-muted">Blocked users cannot create or edit donation requests. Please contact the community team.</p>
+      </div>
+    );
+  }
+
   return (
     <form onSubmit={submit} className="card mt-8 p-6 sm:p-8">
       <div className="border-b border-line pb-6">
