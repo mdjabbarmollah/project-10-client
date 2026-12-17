@@ -18,5 +18,7 @@ export function useReveal<T extends HTMLElement>() {
     return () => observer.disconnect();
   }, []);
 
-  return { ref, className: visible ? "animate-fade-up" : "opacity-0" };
+  // Content stays visible even before the observer fires (important for print,
+  // full-page capture and reduced-motion users); the class only adds entrance motion.
+  return { ref, className: visible ? "animate-fade-up" : "" };
 }
