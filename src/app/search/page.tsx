@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Heart, MapPin, Search } from "lucide-react";
+import { ArrowRight, Download, Heart, MapPin, Search } from "lucide-react";
 import { FormEvent, useState } from "react";
 import { PublicLayout } from "@/components/layout/public-layout";
 import { useApp } from "@/components/providers";
@@ -47,7 +47,10 @@ export default function SearchPage() {
           <div className="mt-12">
             <div className="flex items-end justify-between">
               <div><p className="section-label">Your community</p><h2 className="mt-2 text-[22px] font-semibold tracking-tight">Available donors</h2></div>
-              <span className="text-[11px] text-muted">{results.length} matches</span>
+              <div className="flex items-center gap-3">
+                <span className="text-[11px] text-muted">{results.length} matches</span>
+                <button onClick={() => window.print()} className="no-print inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-[11px] font-bold text-brand-600 hover:bg-brand-50"><Download size={13} /> Download PDF</button>
+              </div>
             </div>
             {results.length === 0 ? (
               <div className="card mt-6"><EmptyState title="No donors match those details" description="Try a different blood group or nearby location." /></div>
@@ -64,6 +67,15 @@ export default function SearchPage() {
                     <ArrowRight size={15} className="text-brand-400" />
                   </div>
                 ))}
+              </div>
+            )}
+            {results.length > 0 && (
+              <div id="donor-print">
+                <h1 style={{ fontSize: 20, fontWeight: 700 }}>BloodBondhu — Donor search results</h1>
+                <p style={{ fontSize: 11, marginTop: 4 }}>{blood} · {district} · {upazila} — {results.length} matches</p>
+                <table><thead><tr><th>Name</th><th>Blood group</th><th>District</th><th>Upazila</th></tr></thead>
+                  <tbody>{results.map((u) => <tr key={u.id}><td>{u.name}</td><td>{u.bloodGroup}</td><td>{u.district}</td><td>{u.upazila}</td></tr>)}</tbody>
+                </table>
               </div>
             )}
           </div>

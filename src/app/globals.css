@@ -89,3 +89,13 @@
 .animate-pop {
   animation: bb-pop 0.22s ease-out both;
 }
+
+#donor-print { display: none; }
+@media print {
+  body * { visibility: hidden !important; }
+  #donor-print, #donor-print * { visibility: visible !important; }
+  #donor-print { display: block !important; position: absolute; left: 0; top: 0; width: 100%; padding: 24px; color: #1F1D1C; font-family: Arial, sans-serif; }
+  #donor-print table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+  #donor-print th, #donor-print td { border: 1px solid #ddd; padding: 8px; text-align: left; font-size: 12px; }
+  .no-print { display: none !important; }
+}
