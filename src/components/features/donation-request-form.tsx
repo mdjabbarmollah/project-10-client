@@ -1,0 +1,89 @@
+"use client";
+
+import { ArrowRight } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { FormEvent, useState } from "react";
+import { useApp } from "@/components/providers";
+import { Button } from "@/components/ui/button";
+import { Field, Input, Select, Textarea } from "@/components/ui/field";
+import { useToast } from "@/components/ui/toast";
+import { DISTRICTS, DISTRICT_NAMES } from "@/lib/constants";
+import { BLOOD_GROUPS, BloodGroup, DonationRequest } from "@/lib/types";
+
+type FormState = {
+  recipientName: string; recipientDistrict: string; recipientUpazila: string;
+  hospitalName: string; fullAddress: string; bloodGroup: BloodGroup;
+  donationDate: string; donationTime: string; requestMessage: string;
+};
+
+const empty: FormState = {
+  recipientName: "", recipientDistrict: "Dhaka", recipientUpazila: "Dhanmondi",
+  hospitalName: "", fullAddress: "", bloodGroup: "O+", donationDate: "", donationTime: "", requestMessage: "",
+};
+
+export function DonationRequestForm({ initial, requestId }: { initial?: DonationRequest; requestId?: string }) {
+  const { currentUser, createRequest, updateRequest } = useApp();
+  const { notify } = useToast();
+  const router = useRouter();
+  const [form, setForm] = useState<FormState>(initial ? {
+    recipientName: initial.recipientName, recipientDistrict: initial.recipientDistrict, recipientUpazila: initial.recipientUpazila,
+    hospitalName: initial.hospitalName, fullAddress: initial.fullAddress, bloodGroup: initial.bloodGroup,
+    donationDate: initial.donationDate, donationTime: initial.donationTime, requestMessage: initial.requestMessage,
+  } : empty);
+  const [error, setError] = useState("");
+
+  const set = (k: keyof FormState, v: string) => setForm((f) => ({ ...f, [k]: v }));
+  const editing = !!requestId;
+
+  function submit(e: FormEvent) {
+    e.preventDefault();
+    if (editing) {
+      updateRequest(requestId!, form);
+      notify("Donation request updated.");
+    } else {
+      const res = createRequest(form);
+      if (!res.ok) return setError(res.message ?? "Unable to create request.");
+      notify("Request created. Status is Pending.");
+    }
+    router.push("/dashboard/my-donation-requests");
+  }
+
+  return (
+    <form onSubmit={submit} className="card mt-8 p-6 sm:p-8">
+      <div className="border-b border-line pb-6">
+        <div className="flex items-center gap-3">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-50 text-xs font-bold text-brand-600">01</span>
+          <div><p className="text-[13px] font-bold">Requester information</p><p className="text-[11px] text-muted">Your account details are added automatically.</p></div>
+        </div>
+        <div className="mt-5 grid gap-5 sm:grid-cols-2">
+          <Field label="Requester name"><Input readOnly value={initial?.requesterName ?? currentUser?.name ?? ""} className="bg-[#FBF8F7] text-muted" /></Field>
+          <Field label="Requester email"><Input readOnly value={initial?.requesterEmail ?? currentUser?.email ?? ""} className="bg-[#FBF8F7] text-muted" /></Field>
+        </div>
+      </div>
+
+      <div className="pt-6">
+        <div className="flex items-center gap-3">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-50 text-xs font-bold text-brand-600">02</span>
+          <div><p className="text-[13px] font-bold">Patient and donation details</p><p className="text-[11px] text-muted">Help potential donors understand where and when to come.</p></div>
+        </div>
+        <div className="mt-5 grid gap-5 sm:grid-cols-2">
+          <Field label="Recipient name"><Input required value={form.recipientName} onChange={(e) => set("recipientName", e.target.value)} placeholder="Patient's full name" /></Field>
+          <Field label="Blood group"><Select value={form.bloodGroup} onChange={(e) => set("bloodGroup", e.target.value)}>{BLOOD_GROUPS.map((b) => <option key={b}>{b}</option>)}</Select></Field>
+          <Field label="Recipient district"><Select value={form.recipientDistrict} onChange={(e) => { set("recipientDistrict", e.target.value); set("recipientUpazila", (DISTRICTS[e.target.value] ?? [])[0] ?? ""); }}>{DISTRICT_NAMES.map((d) => <option key={d}>{d}</option>)}</Select></Field>
+          <Field label="Recipient upazila"><Select value={form.recipientUpazila} onChange={(e) => set("recipientUpazila", e.target.value)}>{(DISTRICTS[form.recipientDistrict] ?? []).map((u) => <option key={u}>{u}</option>)}</Select></Field>
+          <Field label="Hospital name"><Input required value={form.hospitalName} onChange={(e) => set("hospitalName", e.target.value)} placeholder="e.g. Dhaka Medical College Hospital" /></Field>
+          <Field label="Full address"><Input required value={form.fullAddress} onChange={(e) => set("fullAddress", e.target.value)} placeholder="e.g. Zahir Raihan Rd, Dhaka" /></Field>
+          <Field label="Donation date"><Input required type="date" value={form.donationDate} onChange={(e) => set("donationDate", e.target.value)} /></Field>
+          <Field label="Donation time"><Input required type="time" value={form.donationTime} onChange={(e) => set("donationTime", e.target.value)} /></Field>
+        </div>
+        <div className="mt-5"><Field label="Why is blood needed?"><Textarea required value={form.requestMessage} onChange={(e) => set("requestMessage", e.target.value)} placeholder="Describe the situation in detail" /></Field></div>
+      </div>
+
+      {error && <p className="mt-5 rounded-lg bg-[#FDEDEC] px-3 py-2 text-xs text-[#B1453E]">{error}</p>}
+      <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
+        <p className="text-[11px] text-muted">Request status will start as <b className="text-[#9A7326]">Pending</b>.</p>
+        <Button type="submit">{editing ? "Update donation request" : "Submit request"} <ArrowRight size={15} /></Button>
+      </div>
+    </form>
+  );
+}
