@@ -23,9 +23,9 @@ export default function LoginPage() {
     { id: "u-nusrat", label: "Admin · Nusrat" },
   ];
 
-  function submit(e: FormEvent) {
+  async function submit(e: FormEvent) {
     e.preventDefault();
-    const res = login(email, password);
+    const res = await login(email, password);
     if (!res.ok) return setError(res.message ?? "Unable to sign in.");
     router.push("/dashboard");
   }

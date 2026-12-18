@@ -33,11 +33,11 @@ export default function RegisterPage() {
     setUploading(false);
   }
 
-  function submit(e: FormEvent) {
+  async function submit(e: FormEvent) {
     e.preventDefault();
     const validationError = validateRegistration({ name: form.name, email: form.email, password: form.password, confirm: form.confirm });
     if (validationError) return setError(validationError);
-    const res = register({ name: form.name, email: form.email, avatar, bloodGroup: form.bloodGroup, district: form.district, upazila: form.upazila, password: form.password });
+    const res = await register({ name: form.name, email: form.email, avatar, bloodGroup: form.bloodGroup, district: form.district, upazila: form.upazila, password: form.password });
     if (!res.ok) return setError(res.message ?? "Unable to register.");
     router.push("/dashboard");
   }

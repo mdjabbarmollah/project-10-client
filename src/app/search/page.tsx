@@ -11,6 +11,9 @@ import { Field, Select } from "@/components/ui/field";
 import { EmptyState } from "@/components/ui/empty-state";
 import { DISTRICTS, DISTRICT_NAMES } from "@/lib/constants";
 import { BLOOD_GROUPS, BloodGroup, User } from "@/lib/types";
+import { api } from "@/lib/api";
+
+const USE_DEMO = process.env.NEXT_PUBLIC_USE_DEMO !== "false";
 
 export default function SearchPage() {
   const { users } = useApp();
@@ -19,9 +22,21 @@ export default function SearchPage() {
   const [upazila, setUpazila] = useState("Panchlaish");
   const [results, setResults] = useState<User[] | null>(null);
 
-  function search(e: FormEvent) {
+  async function search(e: FormEvent) {
     e.preventDefault();
-    setResults(users.filter((u) => u.role === "donor" && u.status === "active" && u.bloodGroup === blood && u.district === district && u.upazila === upazila));
+    if (USE_DEMO) {
+      setResults(users.filter((u) => u.role === "donor" && u.status === "active" && u.bloodGroup === blood && u.district === district && u.upazila === upazila));
+      return;
+    }
+    try {
+      const token = typeof window !== "undefined" ? window.localStorage.getItem("bb_token") : null;
+      const data = await api<any>(`/users/search?bloodGroup=${encodeURIComponent(blood)}&district=${encodeURIComponent(district)}&upazila=${encodeURIComponent(upazila)}`, { token: token ?? undefined });
+      setResults((data.donors ?? []).map((u: any) => ({
+        id: u.id ?? String(u._id), name: u.name ?? "", email: u.email ?? "", avatar: u.avatar,
+        bloodGroup: u.bloodGroup ?? "O+", district: u.district ?? "Dhaka", upazila: u.upazila ?? "Dhanmondi",
+        role: "donor" as const, status: "active" as const,
+      })));
+    } catch { setResults([]); }
   }
 
   return (
