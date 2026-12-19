@@ -4,6 +4,7 @@ import { ArrowRight, Heart, Plus, Search, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { PublicLayout } from "@/components/layout/public-layout";
+import { SocialLinks } from "@/components/layout/social-links";
 import { useApp } from "@/components/providers";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -157,6 +158,7 @@ export default function HomePage() {
               <div><p className="text-[11px] font-bold uppercase tracking-wider text-muted">Call us</p><a href="tel:+8801712345678" className="mt-1 block text-lg font-semibold text-brand-600">+880 1712-345678</a></div>
               <div><p className="text-[11px] font-bold uppercase tracking-wider text-muted">Email</p><a href="mailto:hello@bloodbondhu.demo" className="mt-1 block text-sm font-semibold">hello@bloodbondhu.demo</a></div>
               <div><p className="text-[11px] font-bold uppercase tracking-wider text-muted">Visit</p><p className="mt-1 text-sm text-ink">Dhanmondi, Dhaka, Bangladesh</p></div>
+              <div className="pt-2"><p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-muted">Follow</p><SocialLinks /></div>
             </div>
           </div>
           <form className="card p-7 sm:p-9" onSubmit={(e) => { e.preventDefault(); setSent(true); notify("Message sent! We'll get back to you soon."); }}>

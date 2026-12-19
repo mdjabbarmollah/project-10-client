@@ -35,6 +35,13 @@ npm run dev     # http://localhost:3000
 npm run build   # production build
 ```
 
+## Social / profile links
+
+- LinkedIn: https://www.linkedin.com/in/mdjabbarmollah/
+- Facebook: https://www.facebook.com/tom.hanter.77/
+- X (Twitter): https://x.com/mdjabbarmollah
+- GitHub: https://github.com/mdjabbarmollah
+
 ## Seeded test accounts
 | Role | Email | Password |
 |---|---|---|
