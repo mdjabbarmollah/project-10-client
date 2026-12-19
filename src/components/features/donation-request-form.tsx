@@ -54,7 +54,7 @@ export function DonationRequestForm({ initial, requestId }: { initial?: Donation
   if (currentUser?.status === "blocked") {
     return (
       <div className="card mt-8 flex flex-col items-center px-6 py-14 text-center">
-        <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#FDEDEC] text-[#B1453E]">!</span>
+        <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-brand-50 text-brand-600">!</span>
         <h2 className="text-lg font-semibold">Your account is blocked</h2>
         <p className="mt-2 max-w-sm text-[13px] text-muted">Blocked users cannot create or edit donation requests. Please contact the community team.</p>
       </div>
@@ -69,8 +69,8 @@ export function DonationRequestForm({ initial, requestId }: { initial?: Donation
           <div><p className="text-[13px] font-bold">Requester information</p><p className="text-[11px] text-muted">Your account details are added automatically.</p></div>
         </div>
         <div className="mt-5 grid gap-5 sm:grid-cols-2">
-          <Field label="Requester name"><Input readOnly value={initial?.requesterName ?? currentUser?.name ?? ""} className="bg-[#FBF8F7] text-muted" /></Field>
-          <Field label="Requester email"><Input readOnly value={initial?.requesterEmail ?? currentUser?.email ?? ""} className="bg-[#FBF8F7] text-muted" /></Field>
+          <Field label="Requester name"><Input readOnly value={initial?.requesterName ?? currentUser?.name ?? ""} className="bg-canvas text-muted" /></Field>
+          <Field label="Requester email"><Input readOnly value={initial?.requesterEmail ?? currentUser?.email ?? ""} className="bg-canvas text-muted" /></Field>
         </div>
       </div>
 
@@ -92,7 +92,7 @@ export function DonationRequestForm({ initial, requestId }: { initial?: Donation
         <div className="mt-5"><Field label="Why is blood needed?"><Textarea required value={form.requestMessage} onChange={(e) => set("requestMessage", e.target.value)} placeholder="Describe the situation in detail" /></Field></div>
       </div>
 
-      {error && <p className="mt-5 rounded-lg bg-[#FDEDEC] px-3 py-2 text-xs text-[#B1453E]">{error}</p>}
+      {error && <p className="mt-5 rounded-lg bg-brand-50 px-3 py-2 text-xs text-brand-600">{error}</p>}
       <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
         <p className="text-[11px] text-muted">Request status will start as <b className="text-[#9A7326]">Pending</b>.</p>
         <Button type="submit">{editing ? "Update donation request" : "Submit request"} <ArrowRight size={15} /></Button>

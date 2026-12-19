@@ -32,7 +32,7 @@ export function RequestDetailsBody({ request, showDonate = false }: { request: D
       <h2 className="mt-2 text-[30px] font-semibold tracking-[-0.035em]">{request.recipientName}</h2>
       <p className="mt-1 text-[13px] text-muted">{request.hospitalName}</p>
 
-      <div className="mt-6 grid gap-5 rounded-xl bg-[#FCF8F7] p-5 sm:grid-cols-2">
+      <div className="mt-6 grid gap-5 rounded-xl bg-canvas p-5 sm:grid-cols-2">
         <div>
           <p className="text-[10px] font-bold uppercase tracking-wider text-muted">Location</p>
           <p className="mt-1.5 flex items-start gap-1.5 text-[13px] font-semibold"><MapPin size={13} className="mt-0.5 shrink-0 text-brand-500" /> {request.recipientUpazila}, {request.recipientDistrict}</p>
@@ -57,7 +57,7 @@ export function RequestDetailsBody({ request, showDonate = false }: { request: D
 
       <div className="mt-6">
         <p className="text-[10px] font-bold uppercase tracking-wider text-muted">Message from the family</p>
-        <p className="mt-2 text-[13px] leading-relaxed text-[#4A4542]">{request.requestMessage}</p>
+        <p className="mt-2 text-[13px] leading-relaxed text-ink">{request.requestMessage}</p>
       </div>
 
       {showDonate && request.status === "pending" && (

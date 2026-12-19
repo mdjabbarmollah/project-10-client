@@ -5,6 +5,42 @@
 :root {
   --font-sans: "Plus Jakarta Sans";
   --font-serif: "DM Serif Display";
+
+  --canvas: 251 248 247;
+  --surface: 255 255 255;
+  --ink: 31 29 28;
+  --muted: 138 133 129;
+  --line: 235 229 226;
+
+  --brand-50: 253 243 242;
+  --brand-100: 251 231 229;
+  --brand-200: 246 206 202;
+  --brand-300: 239 169 163;
+  --brand-400: 227 123 115;
+  --brand-500: 193 68 62;
+  --brand-600: 172 53 47;
+  --brand-700: 143 42 38;
+  --brand-800: 115 35 32;
+  --brand-900: 94 31 29;
+}
+
+.dark {
+  --canvas: 18 16 16;
+  --surface: 30 27 26;
+  --ink: 245 240 238;
+  --muted: 167 159 154;
+  --line: 56 50 47;
+
+  --brand-50: 58 32 30;
+  --brand-100: 78 39 36;
+  --brand-200: 110 50 45;
+  --brand-300: 150 70 62;
+  --brand-400: 200 100 92;
+  --brand-500: 224 111 102;
+  --brand-600: 193 88 80;
+  --brand-700: 170 70 63;
+  --brand-800: 140 56 50;
+  --brand-900: 110 44 40;
 }
 
 @layer base {
@@ -46,13 +82,13 @@
     @apply mb-1.5 block text-xs font-semibold text-ink;
   }
   .field-input {
-    @apply h-11 w-full rounded-lg border border-line bg-surface px-3.5 text-sm text-ink outline-none transition placeholder:text-[#B6B0AC] focus:border-brand-300 focus:ring-4 focus:ring-brand-50 disabled:cursor-not-allowed disabled:bg-[#FBF7F6] disabled:text-muted;
+    @apply h-11 w-full rounded-lg border border-line bg-surface px-3.5 text-sm text-ink outline-none transition placeholder:text-muted focus:border-brand-300 focus:ring-4 focus:ring-brand-50 disabled:cursor-not-allowed disabled:bg-[#FBF7F6] disabled:text-muted;
   }
   .field-textarea {
-    @apply min-h-[110px] w-full resize-y rounded-lg border border-line bg-surface px-3.5 py-3 text-sm text-ink outline-none transition placeholder:text-[#B6B0AC] focus:border-brand-300 focus:ring-4 focus:ring-brand-50;
+    @apply min-h-[110px] w-full resize-y rounded-lg border border-line bg-surface px-3.5 py-3 text-sm text-ink outline-none transition placeholder:text-muted focus:border-brand-300 focus:ring-4 focus:ring-brand-50;
   }
   .table-head {
-    @apply border-b border-line bg-[#FCF8F7] px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-muted;
+    @apply border-b border-line bg-canvas px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-muted;
   }
   .table-cell {
     @apply border-b border-line px-4 py-4 text-sm text-ink;

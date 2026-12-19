@@ -55,7 +55,7 @@ export default function RegisterPage() {
           <Field label="Avatar">
             <div className="flex items-center gap-4">
               <Avatar name={form.name || "You"} src={avatar} size="lg" />
-              <label className="cursor-pointer rounded-lg border border-line bg-surface px-4 py-2.5 text-xs font-semibold text-[#4A4542] transition hover:border-brand-300 hover:bg-brand-50">
+              <label className="cursor-pointer rounded-lg border border-line bg-surface px-4 py-2.5 text-xs font-semibold text-ink transition hover:border-brand-300 hover:bg-brand-50">
                 <Camera size={14} className="mr-2 inline" /> {uploading ? "Uploading…" : "Upload photo"}
                 <input type="file" accept="image/*" className="hidden" onChange={onAvatar} />
               </label>
@@ -70,7 +70,7 @@ export default function RegisterPage() {
             <Field label="Password"><Input required type="password" value={form.password} onChange={(e) => set("password", e.target.value)} placeholder="At least 6 characters" /></Field>
             <Field label="Confirm password"><Input required type="password" value={form.confirm} onChange={(e) => set("confirm", e.target.value)} placeholder="Re-enter your password" /></Field>
           </div>
-          {error && <p className="rounded-lg bg-[#FDEDEC] px-3 py-2 text-xs text-[#B1453E]">{error}</p>}
+          {error && <p className="rounded-lg bg-brand-50 px-3 py-2 text-xs text-brand-600">{error}</p>}
           <Button type="submit" className="w-full">Create donor account <ArrowRight size={15} /></Button>
         </form>
 

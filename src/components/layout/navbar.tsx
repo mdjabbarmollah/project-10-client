@@ -7,6 +7,7 @@ import { useState } from "react";
 import { useApp } from "@/components/providers";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { Logo } from "./logo";
 import { cn } from "@/lib/utils";
 
@@ -29,18 +30,19 @@ export function Navbar() {
 
         <nav className="hidden items-center gap-9 md:flex">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} className={cn("text-[13px] font-semibold transition hover:text-brand-600", pathname === l.href ? "text-brand-600" : "text-[#4A4542]")}>
+            <Link key={l.href} href={l.href} className={cn("text-[13px] font-semibold transition hover:text-brand-600", pathname === l.href ? "text-brand-600" : "text-ink")}>
               {l.label}
             </Link>
           ))}
           {currentUser && (
-            <Link href="/dashboard/funding" className={cn("text-[13px] font-semibold transition hover:text-brand-600", pathname === "/dashboard/funding" ? "text-brand-600" : "text-[#4A4542]")}>
+            <Link href="/dashboard/funding" className={cn("text-[13px] font-semibold transition hover:text-brand-600", pathname === "/dashboard/funding" ? "text-brand-600" : "text-ink")}>
               Funding
             </Link>
           )}
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
+          <ThemeToggle />
           {currentUser ? (
             <>
               <Link href="/dashboard" className="flex items-center gap-1 text-[13px] font-bold text-ink hover:text-brand-600">
@@ -60,14 +62,14 @@ export function Navbar() {
                     </div>
                     <Link href="/dashboard" onClick={() => setDropdown(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-brand-50"><UserRound size={15} /> Dashboard</Link>
                     <Link href="/dashboard/profile" onClick={() => setDropdown(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-brand-50">My profile</Link>
-                    <button onClick={() => { logout(); setDropdown(false); router.push("/"); }} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-[#B1453E] hover:bg-[#FDF0EF]"><LogOut size={15} /> Sign out</button>
+                    <button onClick={() => { logout(); setDropdown(false); router.push("/"); }} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-brand-600 hover:bg-brand-50"><LogOut size={15} /> Sign out</button>
                   </div>
                 )}
               </div>
             </>
           ) : (
             <>
-              <Link href="/login" className="px-2 text-[13px] font-semibold text-[#4A4542] hover:text-brand-600">Sign in</Link>
+              <Link href="/login" className="px-2 text-[13px] font-semibold text-ink hover:text-brand-600">Sign in</Link>
               <Link href="/register"><Button size="sm" className="h-10 px-5">Join as a donor <ArrowUpRight size={14} /></Button></Link>
             </>
           )}

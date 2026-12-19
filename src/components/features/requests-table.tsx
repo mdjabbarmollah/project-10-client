@@ -50,7 +50,7 @@ export function RequestsTable({ requests, role, scope, compact = false, emptyTit
       <div className="flex flex-wrap items-center gap-1 border-b border-line px-4 py-3">
         {filters.map((f) => (
           <button key={f.key} onClick={() => { setFilter(f.key); setPage(1); }}
-            className={cn("rounded-lg px-3.5 py-1.5 text-xs font-semibold transition", filter === f.key ? "bg-brand-50 text-brand-600" : "text-muted hover:bg-[#F8F4F2] hover:text-ink")}>
+            className={cn("rounded-lg px-3.5 py-1.5 text-xs font-semibold transition", filter === f.key ? "bg-brand-50 text-brand-600" : "text-muted hover:bg-canvas hover:text-ink")}>
             {f.label}
           </button>
         ))}
@@ -72,7 +72,7 @@ export function RequestsTable({ requests, role, scope, compact = false, emptyTit
             </tr></thead>
             <tbody>
               {rows.map((r) => (
-                <tr key={r.id} className="transition hover:bg-[#FDFAF9]">
+                <tr key={r.id} className="transition hover:bg-canvas">
                   <td className="table-cell">
                     <p className="font-semibold">{r.recipientName}</p>
                     <p className="mt-0.5 text-[11px] text-muted">{scope === "all" ? `By ${r.requesterName}` : r.hospitalName}</p>
@@ -86,9 +86,9 @@ export function RequestsTable({ requests, role, scope, compact = false, emptyTit
                   </td>
                   <td className="table-cell">
                     <div className="flex flex-wrap items-center gap-2.5 text-[11px] font-semibold">
-                      <button onClick={() => setViewing(r)} className="text-[#5B5551] hover:text-brand-600">View</button>
-                      {canManage && <Link href={`/dashboard/edit-donation-request/${r.id}`} className="inline-flex items-center gap-1 text-[#5B5551] hover:text-brand-600"><Pencil size={11} /> Edit</Link>}
-                      {canManage && <button onClick={() => setDeleting(r)} className="inline-flex items-center gap-1 text-[#B1453E] hover:text-[#8F2A26]"><Trash2 size={11} /> Delete</button>}
+                      <button onClick={() => setViewing(r)} className="text-ink hover:text-brand-600">View</button>
+                      {canManage && <Link href={`/dashboard/edit-donation-request/${r.id}`} className="inline-flex items-center gap-1 text-ink hover:text-brand-600"><Pencil size={11} /> Edit</Link>}
+                      {canManage && <button onClick={() => setDeleting(r)} className="inline-flex items-center gap-1 text-brand-600 hover:text-[#8F2A26]"><Trash2 size={11} /> Delete</button>}
                       {canUpdateStatus && r.status === "inprogress" && (
                         <>
                           <button onClick={() => { setRequestStatus(r.id, "done"); notify("Request marked as done."); }} className="text-[#3F7A50] hover:underline">Done</button>
@@ -120,7 +120,7 @@ export function RequestsTable({ requests, role, scope, compact = false, emptyTit
               <div className="mt-3 flex flex-wrap gap-3 text-[11px] font-semibold">
                 <button onClick={() => setViewing(r)} className="text-brand-600">View</button>
                 {canManage && <Link href={`/dashboard/edit-donation-request/${r.id}`} className="text-brand-600">Edit</Link>}
-                {canManage && <button onClick={() => setDeleting(r)} className="text-[#B1453E]">Delete</button>}
+                {canManage && <button onClick={() => setDeleting(r)} className="text-brand-600">Delete</button>}
                 {canUpdateStatus && r.status === "inprogress" && <>
                   <button onClick={() => { setRequestStatus(r.id, "done"); notify("Request marked as done."); }} className="text-[#3F7A50]">Done</button>
                   <button onClick={() => { setRequestStatus(r.id, "canceled"); notify("Request canceled."); }} className="text-[#9A5B54]">Cancel</button>

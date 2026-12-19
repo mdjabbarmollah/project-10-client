@@ -92,7 +92,7 @@ export default function DashboardHome() {
             </Link>
             <div className="flex items-start gap-3 rounded-xl bg-brand-50 p-3.5">
               <Sparkles size={16} className="mt-0.5 text-brand-500" />
-              <p className="text-[11px] leading-relaxed text-[#8F4740]">One donation can help save up to three lives.</p>
+              <p className="text-[11px] leading-relaxed text-brand-600">One donation can help save up to three lives.</p>
             </div>
           </div>
         </div>

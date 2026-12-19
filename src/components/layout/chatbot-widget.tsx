@@ -74,10 +74,10 @@ export function ChatbotWidget() {
             <button onClick={() => setOpen(false)} aria-label="Close assistant" className="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 hover:bg-white/25"><X size={14} /></button>
           </div>
 
-          <div className="flex-1 space-y-3 overflow-y-auto bg-[#FDFBFB] p-4">
+          <div className="flex-1 space-y-3 overflow-y-auto bg-canvas p-4">
             {messages.map((m) => (
               <div key={m.id} className={m.role === "user" ? "flex justify-end" : "flex justify-start"}>
-                <p className={`max-w-[85%] rounded-xl px-3.5 py-2.5 text-[12px] leading-relaxed ${m.role === "user" ? "rounded-br-sm bg-brand-500 text-white" : "rounded-bl-sm border border-line bg-surface text-[#4A4542]"}`}>
+                <p className={`max-w-[85%] rounded-xl px-3.5 py-2.5 text-[12px] leading-relaxed ${m.role === "user" ? "rounded-br-sm bg-brand-500 text-white" : "rounded-bl-sm border border-line bg-surface text-ink"}`}>
                   {m.content}
                 </p>
               </div>

@@ -23,7 +23,7 @@ export default function AllRequestsPage() {
         <div><h1 className="text-[34px] font-semibold tracking-[-0.035em]">All donation requests</h1><p className="mt-2 text-[13px] text-muted">Manage blood requests across the community.</p></div>
         <Link href="/dashboard/create-donation-request"><Button><Plus size={15} /> New request</Button></Link>
       </div>
-      {currentUser.role === "volunteer" && <p className="mt-4 rounded-lg bg-[#F8F3F1] px-4 py-2.5 text-[11px] text-muted">As a volunteer you can view all requests and update their status.</p>}
+      {currentUser.role === "volunteer" && <p className="mt-4 rounded-lg bg-brand-50/60 px-4 py-2.5 text-[11px] text-muted">As a volunteer you can view all requests and update their status.</p>}
       <div className="mt-8"><RequestsTable requests={requests} role={currentUser.role} scope="all" /></div>
     </DashboardShell>
     </RoleGuard>

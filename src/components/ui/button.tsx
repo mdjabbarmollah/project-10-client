@@ -12,7 +12,7 @@ const button = cva(
         primary: "bg-brand-500 text-white shadow-sm hover:bg-brand-600",
         outline: "border border-line bg-surface text-ink hover:border-brand-300 hover:bg-brand-50",
         ghost: "text-muted hover:bg-brand-50 hover:text-brand-600",
-        danger: "text-[#C0392B] hover:bg-[#FDEDEC]",
+        danger: "text-[#C0392B] hover:bg-brand-50",
         soft: "bg-brand-50 text-brand-600 hover:bg-brand-100",
       },
       size: {

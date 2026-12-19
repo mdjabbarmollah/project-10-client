@@ -75,7 +75,7 @@ export default function HomePage() {
         </div>
 
         {/* STATS */}
-        <div className="border-y border-line bg-[#F9F5F4]">
+        <div className="border-y border-line bg-canvas">
           <div className="mx-auto max-w-[1440px] px-5 py-8 sm:px-8 lg:px-12">
             <div className="mb-7 flex items-center gap-3 text-[10px] text-muted"><span className="font-bold text-brand-500">01 / 03</span><span className="h-px w-14 bg-line" /><span>Give blood. Give hope.</span></div>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -85,7 +85,7 @@ export default function HomePage() {
               ].map((s) => (
                 <div key={s.t} className="flex items-center gap-3">
                   {s.n && <span className="accent-serif text-[26px] not-italic">{s.n}</span>}
-                  <span className="text-[13px] font-semibold text-[#4A4542]">{s.t}</span>
+                  <span className="text-[13px] font-semibold text-ink">{s.t}</span>
                 </div>
               ))}
             </div>
@@ -118,7 +118,7 @@ export default function HomePage() {
             <div className="card flex min-h-[280px] flex-col p-6 transition hover:-translate-y-1 hover:shadow-pop">
                 <div className="flex items-start justify-between">
                   <span className={`flex h-11 w-11 items-center justify-center rounded-xl ${c.tone}`}><Icon size={20} /></span>
-                  <span className="text-xs font-bold text-[#CFC8C4]">{c.n}</span>
+                  <span className="text-xs font-bold text-muted">{c.n}</span>
                 </div>
                 <h3 className="mt-8 text-[19px] font-semibold tracking-tight">{c.title}</h3>
                 <p className="mt-2 text-[13px] leading-relaxed text-muted">{c.text}</p>
@@ -156,7 +156,7 @@ export default function HomePage() {
             <div className="mt-8 space-y-4">
               <div><p className="text-[11px] font-bold uppercase tracking-wider text-muted">Call us</p><a href="tel:+8801712345678" className="mt-1 block text-lg font-semibold text-brand-600">+880 1712-345678</a></div>
               <div><p className="text-[11px] font-bold uppercase tracking-wider text-muted">Email</p><a href="mailto:hello@bloodbondhu.demo" className="mt-1 block text-sm font-semibold">hello@bloodbondhu.demo</a></div>
-              <div><p className="text-[11px] font-bold uppercase tracking-wider text-muted">Visit</p><p className="mt-1 text-sm text-[#4A4542]">Dhanmondi, Dhaka, Bangladesh</p></div>
+              <div><p className="text-[11px] font-bold uppercase tracking-wider text-muted">Visit</p><p className="mt-1 text-sm text-ink">Dhanmondi, Dhaka, Bangladesh</p></div>
             </div>
           </div>
           <form className="card p-7 sm:p-9" onSubmit={(e) => { e.preventDefault(); setSent(true); notify("Message sent! We'll get back to you soon."); }}>

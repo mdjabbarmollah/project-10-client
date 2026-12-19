@@ -53,20 +53,20 @@ export default function ProfilePage() {
         </div>
 
         <div className="mt-7 grid gap-5 sm:grid-cols-2">
-          <Field label="Full name"><Input readOnly={readOnly} value={form.name} onChange={(e) => set("name", e.target.value)} className={readOnly ? "bg-[#FBF8F7] text-muted" : ""} /></Field>
+          <Field label="Full name"><Input readOnly={readOnly} value={form.name} onChange={(e) => set("name", e.target.value)} className={readOnly ? "bg-canvas text-muted" : ""} /></Field>
           <Field label="Email address" hint="Email cannot be changed."><Input readOnly value={currentUser.email} className="bg-brand-50/60 text-muted" /></Field>
           <Field label="Blood group">
-            <Select value={form.bloodGroup} disabled={readOnly} onChange={(e) => set("bloodGroup", e.target.value)} className={readOnly ? "bg-[#FBF8F7] text-muted" : ""}>
+            <Select value={form.bloodGroup} disabled={readOnly} onChange={(e) => set("bloodGroup", e.target.value)} className={readOnly ? "bg-canvas text-muted" : ""}>
               {BLOOD_GROUPS.map((b) => <option key={b}>{b}</option>)}
             </Select>
           </Field>
           <Field label="District">
-            <Select value={form.district} disabled={readOnly} onChange={(e) => { set("district", e.target.value); set("upazila", (DISTRICTS[e.target.value] ?? [])[0] ?? ""); }} className={readOnly ? "bg-[#FBF8F7] text-muted" : ""}>
+            <Select value={form.district} disabled={readOnly} onChange={(e) => { set("district", e.target.value); set("upazila", (DISTRICTS[e.target.value] ?? [])[0] ?? ""); }} className={readOnly ? "bg-canvas text-muted" : ""}>
               {DISTRICT_NAMES.map((d) => <option key={d}>{d}</option>)}
             </Select>
           </Field>
           <Field label="Upazila">
-            <Select value={form.upazila} disabled={readOnly} onChange={(e) => set("upazila", e.target.value)} className={readOnly ? "bg-[#FBF8F7] text-muted" : ""}>
+            <Select value={form.upazila} disabled={readOnly} onChange={(e) => set("upazila", e.target.value)} className={readOnly ? "bg-canvas text-muted" : ""}>
               {(DISTRICTS[form.district] ?? []).map((u) => <option key={u}>{u}</option>)}
             </Select>
           </Field>

@@ -8,21 +8,21 @@
 
 ## Key features
 - Public home page with hero, stats, how-it-works, CTA band, contact form and footer
-- Dedicated `/login` and `/register` pages with avatar upload (ImageBB-ready) and demo accounts
+- Dedicated `/login` and `/register` pages with avatar upload (ImageBB-ready) and seeded test accounts
 - Public donation requests (pending only) + private request details page with donate flow
 - Donor search by blood group, district and upazila (with printable PDF export)
 - Fully responsive dashboard with sidebar: donor overview, my requests, create/edit request, profile, funding
 - Admin dashboard with statistics cards, charts and all-users role/status management
 - Volunteer dashboard with restricted request-status management
 - AI powered "Ask us" assistant with a built-in knowledge base and server API integration
-- Environment-based demo mode: `NEXT_PUBLIC_USE_DEMO` keeps the site fully interactive without a backend
+- Environment-based sandbox mode: `NEXT_PUBLIC_USE_DEMO` keeps the site fully interactive without a backend
 
 ## Environment variables
 Copy `.env.example` to `.env.local`:
 
 | Variable | Purpose |
 |---|---|
-| `NEXT_PUBLIC_USE_DEMO` | `true` = localStorage demo (default), `false` = live Express API |
+| `NEXT_PUBLIC_USE_DEMO` | `true` = localStorage sandbox (default), `false` = live Express API |
 | `NEXT_PUBLIC_API_URL` | Express API base URL |
 | `NEXT_PUBLIC_AUTH_URL` | BetterAuth base URL |
 | `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | Stripe client key |
@@ -34,7 +34,7 @@ npm run dev     # http://localhost:3000
 npm run build   # production build
 ```
 
-## Demo accounts
+## Seeded test accounts
 | Role | Email | Password |
 |---|---|---|
 | Donor | donor@bloodbondhu.demo | any (demo) |

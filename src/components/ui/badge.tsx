@@ -17,7 +17,7 @@ export function UserStatusBadge({ status }: { status: UserStatus }) {
 }
 
 export function RoleBadge({ role }: { role: Role }) {
-  return <span className="chip bg-[#F4F0EE] text-[#6C6560] capitalize">{role}</span>;
+  return <span className="chip bg-[#F4F0EE] text-muted capitalize">{role}</span>;
 }
 
 export function BloodBadge({ group }: { group: string }) {

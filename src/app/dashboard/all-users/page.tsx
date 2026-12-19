@@ -41,7 +41,7 @@ export default function AllUsersPage() {
       <div className="card mt-8 overflow-hidden">
         <div className="flex items-center gap-1 border-b border-line px-4 py-3">
           {(["all", "active", "blocked"] as const).map((f) => (
-            <button key={f} onClick={() => { setFilter(f); setPage(1); }} className={cn("rounded-lg px-3.5 py-1.5 text-xs font-semibold capitalize transition", filter === f ? "bg-brand-50 text-brand-600" : "text-muted hover:bg-[#F8F4F2]")}>{f}</button>
+            <button key={f} onClick={() => { setFilter(f); setPage(1); }} className={cn("rounded-lg px-3.5 py-1.5 text-xs font-semibold capitalize transition", filter === f ? "bg-brand-50 text-brand-600" : "text-muted hover:bg-canvas")}>{f}</button>
           ))}
           <span className="ml-auto text-[11px] text-muted">{filtered.length} people</span>
         </div>
@@ -53,7 +53,7 @@ export default function AllUsersPage() {
               </tr></thead>
               <tbody>
                 {rows.map((u) => (
-                  <tr key={u.id} className="transition hover:bg-[#FDFAF9]">
+                  <tr key={u.id} className="transition hover:bg-canvas">
                     <td className="table-cell"><div className="flex items-center gap-3"><Avatar name={u.name} src={u.avatar} size="sm" /><div><p className="text-[13px] font-semibold">{u.name}</p><p className="text-[11px] text-muted">{u.email}</p></div></div></td>
                     <td className="table-cell"><BloodBadge group={u.bloodGroup} /></td>
                     <td className="table-cell"><RoleBadge role={u.role} /></td>
@@ -66,7 +66,7 @@ export default function AllUsersPage() {
                             {u.role !== "volunteer" && <button className="block w-full rounded-lg px-3 py-2 text-left text-xs hover:bg-brand-50" onClick={() => act(u, "is now a volunteer", () => setUserRole(u.id, "volunteer"))}>Make volunteer</button>}
                             {u.role !== "admin" && <button className="block w-full rounded-lg px-3 py-2 text-left text-xs hover:bg-brand-50" onClick={() => act(u, "is now an admin", () => setUserRole(u.id, "admin"))}>Make admin</button>}
                             {u.role !== "donor" && <button className="block w-full rounded-lg px-3 py-2 text-left text-xs hover:bg-brand-50" onClick={() => act(u, "is now a donor", () => setUserRole(u.id, "donor"))}>Make donor</button>}
-                            <button className={cn("block w-full rounded-lg px-3 py-2 text-left text-xs hover:bg-brand-50", u.status === "blocked" ? "text-[#3F7A50]" : "text-[#B1453E]")}
+                            <button className={cn("block w-full rounded-lg px-3 py-2 text-left text-xs hover:bg-brand-50", u.status === "blocked" ? "text-[#3F7A50]" : "text-brand-600")}
                               onClick={() => act(u, u.status === "blocked" ? "unblocked" : "blocked", () => setUserStatus(u.id, u.status === "blocked" ? "active" : "blocked"))}>
                               {u.status === "blocked" ? "Unblock" : "Block"}
                             </button>

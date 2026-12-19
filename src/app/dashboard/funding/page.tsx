@@ -76,7 +76,7 @@ export default function FundingPage() {
             <thead><tr><th className="table-head">Contributor</th><th className="table-head">Amount</th><th className="table-head">Date</th></tr></thead>
             <tbody>
               {rows.map((f) => (
-                <tr key={f.id} className="transition hover:bg-[#FDFAF9]">
+                <tr key={f.id} className="transition hover:bg-canvas">
                   <td className="table-cell"><div className="flex items-center gap-3"><Avatar name={f.userName} size="sm" /><span className="text-[13px] font-semibold">{f.userName}</span></div></td>
                   <td className="table-cell font-semibold">{money(f.amount)}</td>
                   <td className="table-cell text-[12px] text-muted">{formatDate(f.date)}</td>
@@ -87,7 +87,7 @@ export default function FundingPage() {
         </div>
         <Pagination page={currentPage} totalPages={pages} onChange={setPage} />
       </div>
-      <p className="mt-4 text-center text-[10px] text-muted">Demo mode: contributions are recorded locally. Stripe payments are configured on the server.</p>
+      <p className="mt-4 text-center text-[10px] text-muted">Sandbox mode: contributions are recorded locally until payments are connected.</p>
 
       <Modal open={open} onClose={() => setOpen(false)} className="max-w-md">
         <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted">Small gifts, big impact</p>
@@ -95,11 +95,11 @@ export default function FundingPage() {
         <p className="mt-2 text-[13px] text-muted">Your contribution keeps lifesaving work moving.</p>
         <form onSubmit={give} className="mt-6 space-y-4">
           <Field label="Amount (BDT)"><Input type="number" min="1" value={amount} onChange={(e) => setAmount(e.target.value)} /></Field>
-          <Field label="Your name"><Input readOnly value={currentUser.name} className="bg-[#FBF8F7] text-muted" /></Field>
-          <Field label="Your email"><Input readOnly value={currentUser.email} className="bg-[#FBF8F7] text-muted" /></Field>
+          <Field label="Your name"><Input readOnly value={currentUser.name} className="bg-canvas text-muted" /></Field>
+          <Field label="Your email"><Input readOnly value={currentUser.email} className="bg-canvas text-muted" /></Field>
           <Button type="submit" className="w-full" disabled={busy}>{busy ? "Processing…" : "Confirm & pay"} <ArrowRight size={15} /></Button>
         </form>
-        <p className="mt-3 text-center text-[10px] text-muted">Secured by Stripe · Demo mode records locally</p>
+        <p className="mt-3 text-center text-[10px] text-muted">Payments by Stripe · Sandbox records locally</p>
       </Modal>
     </DashboardShell>
   );

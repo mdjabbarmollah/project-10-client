@@ -53,7 +53,7 @@ export default function SearchPage() {
           <Button type="submit" className="h-11"><Search size={15} /> Search donors</Button>
         </form>
 
-        <div className="mt-5 flex items-start gap-2.5 rounded-xl bg-[#F8F3F1] px-5 py-4 text-[12px] text-muted">
+        <div className="mt-5 flex items-start gap-2.5 rounded-xl bg-brand-50/60 px-5 py-4 text-[12px] text-muted">
           <Heart size={15} className="mt-0.5 shrink-0 text-brand-500" />
           <p>Donor details are shared with care. Please reach out respectfully, and always confirm arrangements directly with the donor.</p>
         </div>

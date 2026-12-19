@@ -32,7 +32,7 @@ export function Modal({ open, onClose, children, className, labelledBy }: {
         className={cn("animate-pop relative max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-surface p-7 shadow-pop", className)}
         onMouseDown={(e) => e.stopPropagation()}
       >
-        <button onClick={onClose} aria-label="Close" className="absolute right-5 top-5 flex h-8 w-8 items-center justify-center rounded-full bg-[#F5F0EE] text-muted transition hover:bg-brand-50 hover:text-brand-600">
+        <button onClick={onClose} aria-label="Close" className="absolute right-5 top-5 flex h-8 w-8 items-center justify-center rounded-full bg-brand-50 text-muted transition hover:bg-brand-50 hover:text-brand-600">
           <X size={15} />
         </button>
         {children}
