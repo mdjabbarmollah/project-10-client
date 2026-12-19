@@ -38,9 +38,9 @@ npm run build   # production build
 ## Seeded test accounts
 | Role | Email | Password |
 |---|---|---|
-| Donor | donor@bloodbondhu.demo | any (demo) |
-| Volunteer | volunteer@bloodbondhu.demo | any (demo) |
-| Admin | admin@bloodbondhu.demo | any (demo) |
+| Donor | donor@bloodbondhu.demo | fahad123 |
+| Volunteer | volunteer@bloodbondhu.demo | fahad123 |
+| Admin | admin@bloodbondhu.demo | fahad123 |
 
 ## npm packages
 `next`, `react`, `react-dom`, `typescript`, `tailwindcss`, `postcss`, `autoprefixer`, `lucide-react`, `clsx`, `tailwind-merge`, `class-variance-authority`, `recharts`, `better-auth`.
