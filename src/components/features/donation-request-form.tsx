@@ -2,7 +2,7 @@
 
 import { ArrowRight } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { FormEvent, useRef, useState } from "react";
+import { ChangeEvent, FormEvent, useRef, useState } from "react";
 import { useApp } from "@/components/providers";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Select, Textarea } from "@/components/ui/field";
@@ -10,15 +10,16 @@ import { useToast } from "@/components/ui/toast";
 import { DISTRICTS, DISTRICT_NAMES } from "@/lib/constants";
 import { BLOOD_GROUPS, BloodGroup, DonationRequest } from "@/lib/types";
 import { validateRequest } from "@/lib/validation";
+import { uploadAvatar } from "@/lib/upload";
 
 type FormState = {
-  recipientName: string; recipientDistrict: string; recipientUpazila: string;
+  recipientName: string; patientImage: string; recipientDistrict: string; recipientUpazila: string;
   hospitalName: string; fullAddress: string; bloodGroup: BloodGroup;
   donationDate: string; donationTime: string; requestMessage: string;
 };
 
 const empty: FormState = {
-  recipientName: "", recipientDistrict: "Dhaka", recipientUpazila: "Dhanmondi",
+  recipientName: "", patientImage: "", recipientDistrict: "Dhaka", recipientUpazila: "Dhanmondi",
   hospitalName: "", fullAddress: "", bloodGroup: "O+", donationDate: "", donationTime: "", requestMessage: "",
 };
 
@@ -27,16 +28,32 @@ export function DonationRequestForm({ initial, requestId }: { initial?: Donation
   const { notify } = useToast();
   const router = useRouter();
   const [form, setForm] = useState<FormState>(initial ? {
-    recipientName: initial.recipientName, recipientDistrict: initial.recipientDistrict, recipientUpazila: initial.recipientUpazila,
+    recipientName: initial.recipientName, patientImage: initial.patientImage ?? "", recipientDistrict: initial.recipientDistrict, recipientUpazila: initial.recipientUpazila,
     hospitalName: initial.hospitalName, fullAddress: initial.fullAddress, bloodGroup: initial.bloodGroup,
     donationDate: initial.donationDate, donationTime: initial.donationTime, requestMessage: initial.requestMessage,
   } : empty);
   const [error, setError] = useState("");
+  const [uploadingImage, setUploadingImage] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const submittingRef = useRef(false);
 
   const set = (k: keyof FormState, v: string) => setForm((f) => ({ ...f, [k]: v }));
   const editing = !!requestId;
+
+  async function onPatientImage(e: ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingImage(true);
+    setError("");
+    try {
+      const url = await uploadAvatar(file);
+      set("patientImage", url);
+    } catch {
+      setError("Could not upload the patient photo. Please try again.");
+    } finally {
+      setUploadingImage(false);
+    }
+  }
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -91,6 +108,24 @@ export function DonationRequestForm({ initial, requestId }: { initial?: Donation
         <div className="flex items-center gap-3">
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-50 text-xs font-bold text-brand-600">02</span>
           <div><p className="text-[13px] font-bold">Patient and donation details</p><p className="text-[11px] text-muted">Help potential donors understand where and when to come.</p></div>
+        </div>
+        <div className="mt-5">
+          <Field label="Patient photo *" hint="A recent photo of the patient is required so donors can identify the request.">
+            <div className="flex flex-wrap items-center gap-4">
+              <div className="flex h-24 w-32 items-center justify-center overflow-hidden rounded-lg border border-line bg-canvas">
+                {form.patientImage ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={form.patientImage} alt="Patient preview" className="h-full w-full object-cover" />
+                ) : (
+                  <span className="text-[10px] text-muted">No photo</span>
+                )}
+              </div>
+              <label className="cursor-pointer rounded-lg border border-line bg-surface px-4 py-2.5 text-xs font-semibold text-ink transition hover:border-brand-300 hover:bg-brand-50">
+                {uploadingImage ? "Uploading…" : "Choose photo"}
+                <input type="file" accept="image/*" className="hidden" onChange={onPatientImage} />
+              </label>
+            </div>
+          </Field>
         </div>
         <div className="mt-5 grid gap-5 sm:grid-cols-2">
           <Field label="Recipient name"><Input required value={form.recipientName} onChange={(e) => set("recipientName", e.target.value)} placeholder="Patient's full name" /></Field>

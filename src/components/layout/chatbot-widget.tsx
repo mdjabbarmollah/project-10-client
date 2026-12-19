@@ -73,7 +73,7 @@ export function ChatbotWidget() {
           <div className="flex items-center gap-3 bg-brand-500 px-5 py-4 text-white">
             <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/15"><Sparkles size={17} /></span>
             <div className="flex-1">
-              <p className="text-sm font-bold">BloodBondhu assistant</p>
+              <p className="text-sm font-bold">Blood Donation assistant</p>
               <p className="text-[11px] text-white/70">General donation information</p>
             </div>
             <button onClick={() => setOpen(false)} aria-label="Close assistant" className="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 hover:bg-white/25"><X size={14} /></button>

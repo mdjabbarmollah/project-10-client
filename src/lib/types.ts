@@ -24,6 +24,7 @@ export interface DonationRequest {
   requesterName: string;
   requesterEmail: string;
   recipientName: string;
+  patientImage?: string;
   recipientDistrict: string;
   recipientUpazila: string;
   hospitalName: string;

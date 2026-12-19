@@ -1,5 +1,8 @@
 import { DonationRequest, Funding, User } from "./types";
 
+const patientPhoto = (label: string) =>
+  `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="340"><rect width="100%" height="100%" fill="#FBE7E5"/><text x="50%" y="54%" text-anchor="middle" font-family="sans-serif" font-size="44" fill="#C1443E">${label}</text></svg>`)}`;
+
 export const DEMO_USERS: User[] = [
   {
     id: "u-ayesha",
@@ -75,7 +78,7 @@ export const DEMO_REQUESTS: DonationRequest[] = [
     requesterId: "u-ayesha",
     requesterName: "Ayesha Rahman",
     requesterEmail: "donor@bloodbondhu.demo",
-    recipientName: "Maliha Chowdhury",
+    recipientName: "Maliha Chowdhury", patientImage: patientPhoto("Patient"),
     recipientDistrict: "Dhaka",
     recipientUpazila: "Uttara",
     hospitalName: "Kuwait Bangladesh Friendship Hospital",
@@ -95,7 +98,7 @@ export const DEMO_REQUESTS: DonationRequest[] = [
     requesterId: "u-ayesha",
     requesterName: "Ayesha Rahman",
     requesterEmail: "donor@bloodbondhu.demo",
-    recipientName: "Tanvir Islam",
+    recipientName: "Tanvir Islam", patientImage: patientPhoto("Patient"),
     recipientDistrict: "Sylhet",
     recipientUpazila: "Sylhet Sadar",
     hospitalName: "Sylhet MAG Osmani Medical College Hospital",
@@ -112,7 +115,7 @@ export const DEMO_REQUESTS: DonationRequest[] = [
     requesterId: "u-ayesha",
     requesterName: "Ayesha Rahman",
     requesterEmail: "donor@bloodbondhu.demo",
-    recipientName: "Doloremque minus vel",
+    recipientName: "Doloremque minus vel", patientImage: patientPhoto("Patient"),
     recipientDistrict: "Dhaka",
     recipientUpazila: "Uttara",
     hospitalName: "Ut alias vitae ut ma",
@@ -129,7 +132,7 @@ export const DEMO_REQUESTS: DonationRequest[] = [
     requesterId: "u-sabbir",
     requesterName: "Sabbir Ahmed",
     requesterEmail: "sabbir@example.com",
-    recipientName: "Rafi Ahmed",
+    recipientName: "Rafi Ahmed", patientImage: patientPhoto("Patient"),
     recipientDistrict: "Dhaka",
     recipientUpazila: "Dhanmondi",
     hospitalName: "Dhaka Medical College Hospital",
@@ -146,7 +149,7 @@ export const DEMO_REQUESTS: DonationRequest[] = [
     requesterId: "u-sabbir",
     requesterName: "Sabbir Ahmed",
     requesterEmail: "sabbir@example.com",
-    recipientName: "Shirin Begum",
+    recipientName: "Shirin Begum", patientImage: patientPhoto("Patient"),
     recipientDistrict: "Chattogram",
     recipientUpazila: "Panchlaish",
     hospitalName: "Chittagong Medical College Hospital",
@@ -163,7 +166,7 @@ export const DEMO_REQUESTS: DonationRequest[] = [
     requesterId: "u-nusrat",
     requesterName: "Nusrat Jahan",
     requesterEmail: "admin@bloodbondhu.demo",
-    recipientName: "Jannat Ara",
+    recipientName: "Jannat Ara", patientImage: patientPhoto("Patient"),
     recipientDistrict: "Dhaka",
     recipientUpazila: "Mirpur",
     hospitalName: "National Heart Foundation Hospital",

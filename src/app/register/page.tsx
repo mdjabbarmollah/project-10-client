@@ -45,7 +45,8 @@ export default function RegisterPage() {
   return (
     <AuthShell label="Your community is waiting">
       <div>
-        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500 text-lg font-extrabold text-white">b+</div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/logo/preview.jpg" alt="" className="h-11 w-11 rounded-xl object-cover shadow-soft" />
         <h1 className="mt-6 text-[36px] font-semibold tracking-[-0.04em]">Join the good.</h1>
         <p className="mt-2 text-sm text-muted">Create your donor profile and be there for someone.</p>
 

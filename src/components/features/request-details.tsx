@@ -49,6 +49,10 @@ export function RequestDetailsBody({ request, showDonate = false, onDonated }: {
 
   return (
     <div>
+      {request.patientImage && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={request.patientImage} alt={`Patient ${request.recipientName}`} className="mb-5 h-36 w-full rounded-xl object-cover" />
+      )}
       <BloodBadge group={request.bloodGroup} />
       <p className="mt-5 text-[10px] font-bold uppercase tracking-[0.18em] text-muted">Donation request</p>
       <h2 className="mt-2 text-[30px] font-semibold tracking-[-0.035em]">{request.recipientName}</h2>

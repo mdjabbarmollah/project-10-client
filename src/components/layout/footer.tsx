@@ -48,7 +48,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-14 flex flex-col gap-3 border-t border-line pt-6 text-[11px] text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} BloodBondhu. A community built on kindness.</p>
+          <p>© {new Date().getFullYear()} Blood Donation. A community built on kindness.</p>
           <p>Made with care, for a good cause.</p>
         </div>
       </div>

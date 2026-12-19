@@ -35,7 +35,8 @@ export default function LoginPage() {
   return (
     <AuthShell label="Your community is waiting">
       <div>
-        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500 text-lg font-extrabold text-white">b+</div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/logo/preview.jpg" alt="" className="h-11 w-11 rounded-xl object-cover shadow-soft" />
         <h1 className="mt-6 text-[36px] font-semibold tracking-[-0.04em]">Welcome back.</h1>
         <p className="mt-2 text-sm text-muted">Sign in to pick up where you left off.</p>
 
@@ -64,7 +65,7 @@ export default function LoginPage() {
           </>
         )}
 
-        <p className="mt-7 text-center text-xs text-muted">New to BloodBondhu? <Link href="/register" className="font-bold text-brand-600 hover:underline">Create an account</Link></p>
+        <p className="mt-7 text-center text-xs text-muted">New to Blood Donation? <Link href="/register" className="font-bold text-brand-600 hover:underline">Create an account</Link></p>
         <p className="mt-3 text-center text-[10px] text-muted">{USE_DEMO ? "Sandbox mode: test account data stays in this browser. Use any password." : "Roles are assigned in the database by an administrator."}</p>
       </div>
     </AuthShell>

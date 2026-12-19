@@ -10,7 +10,7 @@ export function AuthShell({ label, children }: { label: string; children: ReactN
         <div className="flex flex-1 items-center justify-center py-10">
           <div className="w-full max-w-[440px]">{children}</div>
         </div>
-        <p className="text-center text-[11px] text-muted">© {new Date().getFullYear()} BloodBondhu · A community built on kindness.</p>
+        <p className="text-center text-[11px] text-muted">© {new Date().getFullYear()} Blood Donation · A community built on kindness.</p>
       </div>
       <div className="relative hidden overflow-hidden bg-brand-500 lg:flex lg:items-center lg:justify-center">
         <div className="absolute h-[420px] w-[420px] rounded-full bg-white/5" />

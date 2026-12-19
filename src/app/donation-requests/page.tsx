@@ -49,20 +49,30 @@ export default function DonationRequestsPage() {
         ) : (
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {pending.map((r) => (
-              <div key={r.id} className="card flex flex-col p-6 transition hover:-translate-y-1 hover:shadow-pop">
-                <div className="flex items-start justify-between">
-                  <BloodBadge group={r.bloodGroup} />
-                  <span className="chip bg-brand-50 text-brand-600"><span className="mr-1 h-1.5 w-1.5 rounded-full bg-brand-500" /> Donor needed</span>
+              <div key={r.id} className="card flex flex-col overflow-hidden transition hover:-translate-y-1 hover:shadow-pop">
+                <div className="h-36 w-full overflow-hidden bg-canvas">
+                  {r.patientImage ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={r.patientImage} alt={`Patient ${r.recipientName}`} className="h-full w-full object-cover" />
+                  ) : (
+                    <div className="flex h-full items-center justify-center text-[11px] text-muted">Patient photo unavailable</div>
+                  )}
                 </div>
-                <h2 className="mt-5 text-[19px] font-semibold tracking-tight">{r.recipientName}</h2>
-                <p className="mt-1 text-[12px] text-muted">{r.hospitalName}</p>
-                <div className="mt-5 space-y-2 border-t border-line pt-4 text-[12px] text-muted">
-                  <p className="flex items-center gap-2"><MapPin size={13} className="text-brand-400" /> {r.recipientUpazila}, {r.recipientDistrict}</p>
-                  <p className="flex items-center gap-2"><Clock size={13} className="text-brand-400" /> {formatDate(r.donationDate)} · {r.donationTime}</p>
+                <div className="flex flex-1 flex-col p-6">
+                  <div className="flex items-start justify-between">
+                    <BloodBadge group={r.bloodGroup} />
+                    <span className="chip bg-brand-50 text-brand-600"><span className="mr-1 h-1.5 w-1.5 rounded-full bg-brand-500" /> Donor needed</span>
+                  </div>
+                  <h2 className="mt-5 text-[19px] font-semibold tracking-tight">{r.recipientName}</h2>
+                  <p className="mt-1 text-[12px] text-muted">{r.hospitalName}</p>
+                  <div className="mt-5 space-y-2 border-t border-line pt-4 text-[12px] text-muted">
+                    <p className="flex items-center gap-2"><MapPin size={13} className="text-brand-400" /> {r.recipientUpazila}, {r.recipientDistrict}</p>
+                    <p className="flex items-center gap-2"><Clock size={13} className="text-brand-400" /> {formatDate(r.donationDate)} · {r.donationTime}</p>
+                  </div>
+                  <button onClick={() => setSelected(r)} className="mt-5 flex w-full items-center justify-between rounded-lg border border-line px-4 py-3 text-[12px] font-bold text-ink transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-600">
+                    View request <ArrowRight size={14} />
+                  </button>
                 </div>
-                <button onClick={() => setSelected(r)} className="mt-5 flex w-full items-center justify-between rounded-lg border border-line px-4 py-3 text-[12px] font-bold text-ink transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-600">
-                  View request <ArrowRight size={14} />
-                </button>
               </div>
             ))}
           </div>

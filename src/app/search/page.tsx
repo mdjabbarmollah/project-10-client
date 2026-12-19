@@ -86,7 +86,7 @@ export default function SearchPage() {
             )}
             {results.length > 0 && (
               <div id="donor-print">
-                <h1 style={{ fontSize: 20, fontWeight: 700 }}>BloodBondhu — Donor search results</h1>
+                <h1 style={{ fontSize: 20, fontWeight: 700 }}>Blood Donation — Donor search results</h1>
                 <p style={{ fontSize: 11, marginTop: 4 }}>{blood} · {district} · {upazila} — {results.length} matches</p>
                 <table><thead><tr><th>Name</th><th>Blood group</th><th>District</th><th>Upazila</th></tr></thead>
                   <tbody>{results.map((u) => <tr key={u.id}><td>{u.name}</td><td>{u.bloodGroup}</td><td>{u.district}</td><td>{u.upazila}</td></tr>)}</tbody>

@@ -5,10 +5,10 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { ChatbotWidget } from "@/components/layout/chatbot-widget";
 
 export const metadata: Metadata = {
-  title: { default: "BloodBondhu — Give blood. Give hope.", template: "%s | BloodBondhu" },
+  title: { default: "Blood Donation — Give blood. Give hope.", template: "%s | Blood Donation" },
   description: "A community blood donation platform connecting donors with those in need.",
   keywords: ["blood donation", "donor", "blood request", "Bangladesh", "community"],
-  openGraph: { title: "BloodBondhu — Give blood. Give hope.", description: "Connect with caring donors and make a difference.", type: "website" },
+  openGraph: { title: "Blood Donation — Give blood. Give hope.", description: "Connect with caring donors and make a difference.", type: "website" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
