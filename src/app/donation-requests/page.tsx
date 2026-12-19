@@ -68,7 +68,12 @@ export default function DonationRequestsPage() {
           </div>
         )}
       </div>
-      <RequestDetailsModal request={selected} open={!!selected} onClose={() => setSelected(null)} />
+      <RequestDetailsModal
+        request={selected}
+        open={!!selected}
+        onClose={() => setSelected(null)}
+        onDonated={(id) => setPublicRequests((prev) => prev ? prev.filter((r) => r.id !== id) : prev)}
+      />
     </PublicLayout>
   );
 }

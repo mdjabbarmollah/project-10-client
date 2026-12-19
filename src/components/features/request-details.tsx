@@ -12,11 +12,12 @@ import { useToast } from "@/components/ui/toast";
 import { DonationRequest } from "@/lib/types";
 import { formatDate } from "@/lib/utils";
 
-export function RequestDetailsBody({ request, showDonate = false }: { request: DonationRequest; showDonate?: boolean }) {
+export function RequestDetailsBody({ request, showDonate = false, onDonated }: { request: DonationRequest; showDonate?: boolean; onDonated?: (id: string) => void }) {
   const { currentUser, setRequestStatus } = useApp();
   const { notify } = useToast();
   const router = useRouter();
   const [confirm, setConfirm] = useState(false);
+  const [saving, setSaving] = useState(false);
   const [responded, setResponded] = useState(false);
   const isSelf = !!currentUser && (currentUser.id === request.requesterId || currentUser.email.toLowerCase() === request.requesterEmail.toLowerCase());
   const sameEmail = (a?: string, b?: string) => !!a && !!b && a.toLowerCase() === b.toLowerCase();
@@ -32,12 +33,17 @@ export function RequestDetailsBody({ request, showDonate = false }: { request: D
     setConfirm(true);
   }
 
-  function donate() {
+  async function donate() {
     if (!currentUser) { router.push(`/login?next=/donation-requests/${request.id}`); return; }
     if (alreadyResponded || request.status !== "pending") { notify("You have already responded to this request."); setConfirm(false); return; }
-    setRequestStatus(request.id, "inprogress", currentUser);
-    setResponded(true);
+    if (saving) return;
+    setSaving(true);
+    const ok = await setRequestStatus(request.id, "inprogress", currentUser);
+    setSaving(false);
     setConfirm(false);
+    if (!ok) { notify("Could not update the request. Please try again."); return; }
+    setResponded(true);
+    onDonated?.(request.id);
     notify("Thank you! The request is now in progress.");
   }
 
@@ -104,14 +110,22 @@ export function RequestDetailsBody({ request, showDonate = false }: { request: D
             <Field label="Your name"><Input readOnly value={currentUser?.name ?? ""} /></Field>
             <Field label="Your email"><Input readOnly value={currentUser?.email ?? ""} /></Field>
           </div>
-          <Button className="mt-6 w-full" onClick={donate}>Confirm donation <ArrowRight size={15} /></Button>
+          <Button className="mt-6 w-full" onClick={donate} disabled={saving}>{saving ? "Updating…" : "Confirm donation"} <ArrowRight size={15} /></Button>
         </div>
       </Modal>
     </div>
   );
 }
 
-export function RequestDetailsModal({ request, open, onClose }: { request: DonationRequest | null; open: boolean; onClose: () => void }) {
+export function RequestDetailsModal({ request, open, onClose, onDonated }: { request: DonationRequest | null; open: boolean; onClose: () => void; onDonated?: (id: string) => void }) {
   if (!request) return null;
-  return <Modal open={open} onClose={onClose} className="max-w-xl"><RequestDetailsBody request={request} showDonate /></Modal>;
+  return (
+    <Modal open={open} onClose={onClose} className="max-w-xl">
+      <RequestDetailsBody
+        request={request}
+        showDonate
+        onDonated={(id) => { onClose(); onDonated?.(id); }}
+      />
+    </Modal>
+  );
 }

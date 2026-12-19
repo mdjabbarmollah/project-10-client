@@ -28,7 +28,7 @@ interface AppContextValue {
   createRequest: (data: Omit<DonationRequest, "id" | "requesterId" | "requesterName" | "requesterEmail" | "status" | "createdAt">) => Result;
   updateRequest: (id: string, patch: Partial<DonationRequest>) => void;
   deleteRequest: (id: string) => void;
-  setRequestStatus: (id: string, status: RequestStatus, donor?: User) => void;
+  setRequestStatus: (id: string, status: RequestStatus, donor?: User) => Promise<boolean>;
   addFunding: (amount: number) => void;
   resetDemo: () => void;
 }
@@ -208,9 +208,18 @@ export function AppProvider({ children }: { children: ReactNode }) {
     api(`/donations/${id}`, { method: "DELETE", token: token ?? undefined }).then(refreshApi).catch(() => {});
   };
 
-  const setRequestStatus = (id: string, status: RequestStatus, donor?: User) => {
-    if (USE_DEMO) return persistRequests(requests.map((r) => r.id === id ? { ...r, status, ...(status === "inprogress" && donor ? { donorId: donor.id, donorName: donor.name, donorEmail: donor.email } : {}) } : r));
-    api(`/donations/${id}/status`, { method: "PATCH", token: token ?? undefined, body: JSON.stringify({ status, donorId: donor?.id }) }).then(refreshApi).catch(() => {});
+  const setRequestStatus = async (id: string, status: RequestStatus, donor?: User): Promise<boolean> => {
+    if (USE_DEMO) {
+      persistRequests(requests.map((r) => r.id === id ? { ...r, status, ...(status === "inprogress" && donor ? { donorId: donor.id, donorName: donor.name, donorEmail: donor.email } : {}) } : r));
+      return true;
+    }
+    try {
+      await api(`/donations/${id}/status`, { method: "PATCH", token: token ?? undefined, body: JSON.stringify({ status, donorId: donor?.id }) });
+      await refreshApi();
+      return true;
+    } catch {
+      return false;
+    }
   };
 
   const addFunding = (amount: number) => {
