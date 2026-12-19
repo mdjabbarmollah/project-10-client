@@ -3,7 +3,7 @@
 import { ArrowRight, LayoutGrid, Heart, Plus, UserRound, Users, HandCoins, Menu } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ReactNode, useState } from "react";
+import { ReactNode, useEffect, useState } from "react";
 import { useApp } from "@/components/providers";
 import { Avatar } from "@/components/ui/avatar";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
@@ -17,6 +17,17 @@ export function DashboardShell({ children, breadcrumb, title }: { children: Reac
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  // Close the mobile drawer whenever the route changes.
+  useEffect(() => { setMobileOpen(false); }, [pathname]);
+
+  // Allow closing the drawer with the Escape key.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMobileOpen(false); };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [mobileOpen]);
 
   if (!currentUser) {
     if (typeof window !== "undefined") router.replace("/login");
@@ -97,12 +108,12 @@ export function DashboardShell({ children, breadcrumb, title }: { children: Reac
     <div className="min-h-screen bg-canvas">
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-[238px] md:block">{sidebar}</aside>
       {mobileOpen && <div className="fixed inset-0 z-40 bg-ink/40 md:hidden" onClick={() => setMobileOpen(false)} />}
-      <aside className={cn("fixed inset-y-0 left-0 z-50 w-[250px] transition-transform md:hidden", mobileOpen ? "translate-x-0" : "-translate-x-full")}>{sidebar}</aside>
+      <aside aria-hidden={!mobileOpen} role="dialog" aria-modal={mobileOpen} aria-label="Dashboard navigation" className={cn("fixed inset-y-0 left-0 z-50 w-[250px] transition-transform md:hidden", mobileOpen ? "translate-x-0" : "-translate-x-full")}>{sidebar}</aside>
 
       <div className="md:pl-[238px]">
         <header className="sticky top-0 z-30 flex h-[62px] items-center justify-between border-b border-line bg-surface/95 px-4 backdrop-blur sm:px-7">
           <div className="flex items-center gap-3">
-            <button onClick={() => setMobileOpen(true)} className="flex h-9 w-9 items-center justify-center rounded-lg border border-line md:hidden"><Menu size={17} /></button>
+            <button onClick={() => setMobileOpen(true)} aria-label="Open navigation menu" aria-expanded={mobileOpen} className="flex h-9 w-9 items-center justify-center rounded-lg border border-line transition hover:bg-brand-50 md:hidden"><Menu size={17} /></button>
             <p className="text-[12px] text-muted">Workspace <span className="mx-1.5 text-muted">/</span> <span className="font-semibold text-ink">{breadcrumb}</span></p>
           </div>
           <div className="flex items-center gap-2 sm:gap-3">
