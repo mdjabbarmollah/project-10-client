@@ -2,7 +2,7 @@
 
 import { ArrowRight, MapPin, Clock } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useApp } from "@/components/providers";
 import { BloodBadge, StatusBadge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -17,17 +17,26 @@ export function RequestDetailsBody({ request, showDonate = false }: { request: D
   const { notify } = useToast();
   const router = useRouter();
   const [confirm, setConfirm] = useState(false);
+  const [responded, setResponded] = useState(false);
   const isSelf = !!currentUser && (currentUser.id === request.requesterId || currentUser.email.toLowerCase() === request.requesterEmail.toLowerCase());
-  const canDonate = showDonate && request.status === "pending" && !isSelf;
+  const sameEmail = (a?: string, b?: string) => !!a && !!b && a.toLowerCase() === b.toLowerCase();
+  // Persisted across reloads via the donor info saved on the request.
+  const alreadyResponded = responded || (!!currentUser && sameEmail(currentUser.email, request.donorEmail));
+  const canDonate = showDonate && request.status === "pending" && !isSelf && !alreadyResponded;
+
+  useEffect(() => { setResponded(false); setConfirm(false); }, [request.id]);
 
   function openConfirm() {
     if (!currentUser) { router.push(`/login?next=/donation-requests/${request.id}`); return; }
+    if (alreadyResponded || request.status !== "pending") { notify("You have already responded to this request."); return; }
     setConfirm(true);
   }
 
   function donate() {
     if (!currentUser) { router.push(`/login?next=/donation-requests/${request.id}`); return; }
+    if (alreadyResponded || request.status !== "pending") { notify("You have already responded to this request."); setConfirm(false); return; }
     setRequestStatus(request.id, "inprogress", currentUser);
+    setResponded(true);
     setConfirm(false);
     notify("Thank you! The request is now in progress.");
   }
@@ -69,6 +78,15 @@ export function RequestDetailsBody({ request, showDonate = false }: { request: D
 
       {canDonate && (
         <Button className="mt-7 w-full" onClick={openConfirm}>I can donate — respond to request <ArrowRight size={15} /></Button>
+      )}
+      {showDonate && alreadyResponded && (
+        <Button disabled variant="soft" className="mt-7 w-full">Already responded · In progress</Button>
+      )}
+      {showDonate && !alreadyResponded && !isSelf && request.status === "inprogress" && (
+        <Button disabled variant="soft" className="mt-7 w-full">In progress — donor assigned</Button>
+      )}
+      {showDonate && !alreadyResponded && !isSelf && (request.status === "done" || request.status === "canceled") && (
+        <Button disabled variant="soft" className="mt-7 w-full">{request.status === "done" ? "Completed" : "Canceled"}</Button>
       )}
       {showDonate && request.status === "pending" && isSelf && (
         <p className="mt-7 rounded-lg bg-canvas px-4 py-3 text-center text-[11px] text-muted">You created this request — you cannot donate to it.</p>
