@@ -1,8 +1,9 @@
 "use client";
 
-import { ArrowRight, HandCoins } from "lucide-react";
+import { ArrowRight, Check, HandCoins } from "lucide-react";
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { StripeCardForm } from "@/components/features/stripe-card-form";
 import { DashboardShell } from "@/components/layout/dashboard-shell";
 import { useApp } from "@/components/providers";
 import { Avatar } from "@/components/ui/avatar";
@@ -13,15 +14,14 @@ import { Pagination } from "@/components/ui/pagination";
 import { useToast } from "@/components/ui/toast";
 import { formatDate, money } from "@/lib/utils";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
-
 export default function FundingPage() {
   const { currentUser, fundings, addFunding, hydrated } = useApp();
   const { notify } = useToast();
   const router = useRouter();
   const [open, setOpen] = useState(false);
+  const [step, setStep] = useState<"amount" | "card" | "done">("amount");
   const [amount, setAmount] = useState("100");
-  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
   const [page, setPage] = useState(1);
 
   useEffect(() => { if (hydrated && !currentUser) router.replace("/login"); }, [hydrated, currentUser, router]);
@@ -31,26 +31,21 @@ export default function FundingPage() {
   const pages = Math.max(1, Math.ceil(fundings.length / 5));
   const currentPage = Math.min(page, pages);
   const rows = fundings.slice((currentPage - 1) * 5, currentPage * 5);
+  const value = Number(amount) || 0;
 
-  async function give(e: FormEvent) {
+  function close() { setOpen(false); setTimeout(() => { setStep("amount"); setError(""); }, 200); }
+
+  function next(e: FormEvent) {
     e.preventDefault();
-    const value = Number(amount);
-    if (!value || value <= 0) return;
-    setBusy(true);
-    try {
-      const res = await fetch(`${API_URL}/payments/create-checkout`, {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ amount: value, email: currentUser!.email, name: currentUser!.name }),
-      });
-      if (res.ok) {
-        const data = await res.json();
-        if (data.url) { window.location.href = data.url; return; }
-      }
-    } catch { /* demo mode: record locally */ }
+    if (value <= 0) return setError("Please enter a valid amount.");
+    setError("");
+    setStep("card");
+  }
+
+  function paid() {
     addFunding(value);
-    setOpen(false);
-    setBusy(false);
-    notify(`Thank you! ${money(value)} recorded as a demo contribution.`);
+    setStep("done");
+    notify(`Thank you! ${money(value)} contributed.`);
   }
 
   return (
@@ -87,19 +82,45 @@ export default function FundingPage() {
         </div>
         <Pagination page={currentPage} totalPages={pages} onChange={setPage} />
       </div>
-      <p className="mt-4 text-center text-[10px] text-muted">Sandbox mode: contributions are recorded locally until payments are connected.</p>
 
-      <Modal open={open} onClose={() => setOpen(false)} className="max-w-md">
-        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted">Small gifts, big impact</p>
-        <h3 className="mt-2 text-[26px] font-semibold tracking-tight">Give a fund</h3>
-        <p className="mt-2 text-[13px] text-muted">Your contribution keeps lifesaving work moving.</p>
-        <form onSubmit={give} className="mt-6 space-y-4">
-          <Field label="Amount (BDT)"><Input type="number" min="1" value={amount} onChange={(e) => setAmount(e.target.value)} /></Field>
-          <Field label="Your name"><Input readOnly value={currentUser.name} className="bg-canvas text-muted" /></Field>
-          <Field label="Your email"><Input readOnly value={currentUser.email} className="bg-canvas text-muted" /></Field>
-          <Button type="submit" className="w-full" disabled={busy}>{busy ? "Processing…" : "Confirm & pay"} <ArrowRight size={15} /></Button>
-        </form>
-        <p className="mt-3 text-center text-[10px] text-muted">Payments by Stripe · Sandbox records locally</p>
+      <Modal open={open} onClose={close} className="max-w-md">
+        {step === "done" ? (
+          <div className="py-6 text-center">
+            <span className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-[#E7F2E8] text-[#3F7A50]"><Check size={26} /></span>
+            <h3 className="text-[24px] font-semibold tracking-tight">Thank you!</h3>
+            <p className="mt-2 text-[13px] text-muted">Your {money(value)} contribution has been recorded.</p>
+            <Button className="mt-7 w-full" onClick={close}>Done</Button>
+          </div>
+        ) : (
+          <>
+            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted">Small gifts, big impact</p>
+            <h3 className="mt-2 text-[26px] font-semibold tracking-tight">Give a fund</h3>
+            <p className="mt-2 text-[13px] text-muted">Your contribution keeps lifesaving work moving.</p>
+
+            {step === "amount" ? (
+              <form onSubmit={next} className="mt-6 space-y-4">
+                <Field label="Amount (BDT)"><Input type="number" min="1" value={amount} onChange={(e) => setAmount(e.target.value)} /></Field>
+                <Field label="Your name"><Input readOnly value={currentUser.name} className="bg-canvas text-muted" /></Field>
+                <Field label="Your email"><Input readOnly value={currentUser.email} className="bg-canvas text-muted" /></Field>
+                {error && <p className="rounded-lg bg-brand-50 px-3 py-2 text-xs text-brand-700">{error}</p>}
+                <Button type="submit" className="w-full">Continue to payment <ArrowRight size={15} /></Button>
+              </form>
+            ) : (
+              <div className="mt-6">
+                <StripeCardForm
+                  amount={value}
+                  name={currentUser.name}
+                  email={currentUser.email}
+                  onSuccess={paid}
+                  onError={setError}
+                />
+                {error && <p className="mt-3 rounded-lg bg-brand-50 px-3 py-2 text-xs text-brand-700">{error}</p>}
+                <button onClick={() => { setStep("amount"); setError(""); }} className="mt-4 w-full text-center text-[11px] font-semibold text-muted hover:text-brand-600">← Back</button>
+              </div>
+            )}
+            <p className="mt-4 text-center text-[10px] text-muted">Secured by Stripe · Payments are processed securely</p>
+          </>
+        )}
       </Modal>
     </DashboardShell>
   );
