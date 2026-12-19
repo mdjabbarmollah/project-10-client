@@ -44,6 +44,8 @@ export interface Funding {
   userId: string;
   userName: string;
   amount: number;
+  currency?: "bdt" | "usd";
+  amountBdt?: number;
   date: string;
   method: string;
 }

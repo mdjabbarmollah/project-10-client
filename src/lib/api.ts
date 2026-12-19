@@ -33,6 +33,8 @@ export const apiEndpoints = {
   stats: "/users/stats",
   fundings: "/fundings",
   aiChat: "/ai/chat",
-  checkout: "/payments/create-checkout",
+  checkout: "/funding/create-checkout-session",
+  verifyCheckout: "/funding/verify-session",
+  funding: "/funding",
   uploadAvatar: "/upload/avatar",
 };

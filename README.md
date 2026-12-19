@@ -15,7 +15,7 @@
 - Admin dashboard with statistics cards, charts and all-users role/status management
 - Volunteer dashboard with restricted request-status management
 - AI powered "Ask us" assistant with a built-in knowledge base and server API integration
-- Stripe funding with an embedded card modal (Stripe Elements) and a test-card hint
+- Stripe Hosted Checkout funding (amount + BDT/USD), with automatic session verification and table refresh on return
 - Environment-based sandbox mode: `NEXT_PUBLIC_USE_DEMO` keeps the site fully interactive without a backend
 
 ## Environment variables
