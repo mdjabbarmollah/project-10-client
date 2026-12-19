@@ -112,7 +112,7 @@ export function DashboardShell({ children, breadcrumb, title }: { children: Reac
             <Avatar name={currentUser.name} src={currentUser.avatar} size="sm" />
           </div>
         </header>
-        <main key={pathname} className="animate-fade-up px-4 py-8 sm:px-7 lg:px-10">
+        <main key={pathname} className="animate-fade-up px-4 pb-28 pt-8 sm:px-7 lg:px-10">
           <p className="section-label mb-3">{title}</p>
           {children}
         </main>

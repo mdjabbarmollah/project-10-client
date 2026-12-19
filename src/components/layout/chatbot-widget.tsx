@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowUp, Sparkles, X } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { FormEvent, useRef, useState } from "react";
 import { ChatMessage } from "@/lib/types";
 import { uid } from "@/lib/utils";
@@ -22,6 +23,10 @@ function localAnswer(question: string) {
 }
 
 export function ChatbotWidget() {
+  const pathname = usePathname();
+  const onDashboard = pathname.startsWith("/dashboard");
+  const fabPosition = onDashboard ? "bottom-4 left-4 md:left-[254px]" : "bottom-4 right-4";
+  const panelPosition = onDashboard ? "bottom-16 left-4 md:left-[254px]" : "bottom-16 right-4";
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -58,13 +63,13 @@ export function ChatbotWidget() {
     <>
       <button
         onClick={() => setOpen((v) => !v)}
-        className="fixed bottom-6 right-6 z-50 flex h-14 items-center gap-2 rounded-full bg-brand-500 px-5 text-sm font-bold text-white shadow-pop transition hover:bg-brand-600 active:scale-95"
+        className={`fixed z-40 flex h-11 items-center gap-2 rounded-full bg-brand-500 px-4 text-xs font-bold text-white shadow-pop transition hover:bg-brand-600 active:scale-95 ${fabPosition}`}
       >
         <Sparkles size={17} /> {open ? "Close" : "Ask us"}
       </button>
 
       {open && (
-        <div className="animate-pop fixed bottom-24 right-6 z-50 flex h-[520px] w-[calc(100vw-3rem)] max-w-[380px] flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-pop">
+        <div className={`animate-pop fixed z-50 flex h-[520px] w-[calc(100vw-2rem)] max-w-[370px] flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-pop ${panelPosition}`}>
           <div className="flex items-center gap-3 bg-brand-500 px-5 py-4 text-white">
             <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/15"><Sparkles size={17} /></span>
             <div className="flex-1">

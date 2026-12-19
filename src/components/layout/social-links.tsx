@@ -36,7 +36,7 @@ export function SocialLinks({ className }: { className?: string }) {
           rel="noreferrer"
           aria-label={link.label}
           title={link.label}
-          className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-line text-muted transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-600"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-brand-500 text-white shadow-soft ring-1 ring-brand-600/10 transition duration-200 hover:-translate-y-0.5 hover:bg-brand-600 hover:shadow-pop focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-200"
         >
           {link.icon}
         </a>
