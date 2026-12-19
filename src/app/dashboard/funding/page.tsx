@@ -112,7 +112,7 @@ export default function FundingPage() {
         </div>
         <Pagination page={currentPage} totalPages={pages} onChange={setPage} />
       </div>
-      <p className="mt-4 text-center text-[10px] text-muted">Secure payments powered by Stripe · Sandbox mode records test payments</p>
+      <p className="mt-4 text-center text-[10px] text-muted">Secure payments powered by Stripe</p>
 
       <Modal open={open} onClose={() => { setOpen(false); setError(""); }} className="max-w-md">
         <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted">Small gifts, big impact</p>

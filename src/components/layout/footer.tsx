@@ -44,7 +44,7 @@ export function Footer() {
             <p className="mb-4 text-xs font-bold text-ink">Let&apos;s talk</p>
             <p className="text-xs leading-relaxed text-muted">Here for you, whenever you need.</p>
             <a href="mailto:hello@bloodbondhu.demo" className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-brand-600">hello@bloodbondhu.demo <ArrowUpRight size={12} /></a>
-            <p className="mt-4 text-[11px] text-muted">Sandbox experience · Bangladesh</p>
+            <p className="mt-4 text-[11px] text-muted">Bangladesh</p>
           </div>
         </div>
         <div className="mt-14 flex flex-col gap-3 border-t border-line pt-6 text-[11px] text-muted sm:flex-row sm:items-center sm:justify-between">

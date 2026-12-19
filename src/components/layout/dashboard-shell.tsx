@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 type NavItem = { href: string; label: string; icon: typeof LayoutGrid; badge?: number };
 
 export function DashboardShell({ children, breadcrumb, title }: { children: ReactNode; breadcrumb: string; title: string }) {
-  const { currentUser, requests, users, loginAs, logout, resetDemo } = useApp();
+  const { currentUser, requests, users, loginAs, logout } = useApp();
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -117,8 +117,6 @@ export function DashboardShell({ children, breadcrumb, title }: { children: Reac
             <p className="text-[12px] text-muted">Workspace <span className="mx-1.5 text-muted">/</span> <span className="font-semibold text-ink">{breadcrumb}</span></p>
           </div>
           <div className="flex items-center gap-2 sm:gap-3">
-            <span className="hidden items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-[11px] font-semibold text-muted sm:flex"><span className="h-1.5 w-1.5 rounded-full bg-[#5FA76C]" /> Sandbox Mode</span>
-            <button onClick={() => { if (window.confirm("Reset all test data to its original state?")) { resetDemo(); router.push("/"); } }} className="hidden rounded-lg border border-line px-3 py-1.5 text-[11px] font-semibold text-muted transition hover:border-brand-300 hover:text-brand-600 lg:block">Reset test data</button>
             <ThemeToggle className="bg-brand-50" />
             <Avatar name={currentUser.name} src={currentUser.avatar} size="sm" />
           </div>

@@ -66,7 +66,7 @@ export default function LoginPage() {
         )}
 
         <p className="mt-7 text-center text-xs text-muted">New to Blood Donation? <Link href="/register" className="font-bold text-brand-600 hover:underline">Create an account</Link></p>
-        <p className="mt-3 text-center text-[10px] text-muted">{USE_DEMO ? "Sandbox mode: test account data stays in this browser. Use any password." : "Roles are assigned in the database by an administrator."}</p>
+        <p className="mt-3 text-center text-[10px] text-muted">{USE_DEMO ? "Test account data stays in this browser. Use any password." : "Roles are assigned in the database by an administrator."}</p>
       </div>
     </AuthShell>
   );
