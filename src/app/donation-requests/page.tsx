@@ -55,7 +55,7 @@ export default function DonationRequestsPage() {
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={r.patientImage} alt={`Patient ${r.recipientName}`} className="h-full w-full object-cover" />
                   ) : (
-                    <div className="flex h-full items-center justify-center text-[11px] text-muted">Patient photo unavailable</div>
+                    <div className="flex h-full items-center justify-center px-6 text-center text-[11px] text-muted">Photo or location is unavailable</div>
                   )}
                 </div>
                 <div className="flex flex-1 flex-col p-6">
@@ -66,7 +66,7 @@ export default function DonationRequestsPage() {
                   <h2 className="mt-5 text-[19px] font-semibold tracking-tight">{r.recipientName}</h2>
                   <p className="mt-1 text-[12px] text-muted">{r.hospitalName}</p>
                   <div className="mt-5 space-y-2 border-t border-line pt-4 text-[12px] text-muted">
-                    <p className="flex items-center gap-2"><MapPin size={13} className="text-brand-400" /> {r.recipientUpazila}, {r.recipientDistrict}</p>
+                    <p className="flex items-center gap-2"><MapPin size={13} className="text-brand-400" /> {[r.recipientUpazila, r.recipientDistrict].filter(Boolean).join(", ") || "Photo or location is unavailable"}</p>
                     <p className="flex items-center gap-2"><Clock size={13} className="text-brand-400" /> {formatDate(r.donationDate)} · {r.donationTime}</p>
                   </div>
                   <button onClick={() => setSelected(r)} className="mt-5 flex w-full items-center justify-between rounded-lg border border-line px-4 py-3 text-[12px] font-bold text-ink transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-600">

@@ -113,7 +113,7 @@ export function DashboardShell({ children, breadcrumb, title }: { children: Reac
       <div className="md:pl-[238px]">
         <header className="sticky top-0 z-30 flex h-[62px] items-center justify-between border-b border-line bg-surface/95 px-4 backdrop-blur sm:px-7">
           <div className="flex items-center gap-3">
-            <button onClick={() => setMobileOpen(true)} aria-label="Open navigation menu" aria-expanded={mobileOpen} className="flex h-9 w-9 items-center justify-center rounded-lg border border-line transition hover:bg-brand-50 md:hidden"><Menu size={17} /></button>
+            <button onClick={() => setMobileOpen((v) => !v)} aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={mobileOpen} className="flex h-9 w-9 items-center justify-center rounded-lg border border-line transition hover:bg-brand-50 md:hidden"><Menu size={17} /></button>
             <p className="text-[12px] text-muted">Workspace <span className="mx-1.5 text-muted">/</span> <span className="font-semibold text-ink">{breadcrumb}</span></p>
           </div>
           <div className="flex items-center gap-2 sm:gap-3">

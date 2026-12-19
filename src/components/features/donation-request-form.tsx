@@ -110,7 +110,7 @@ export function DonationRequestForm({ initial, requestId }: { initial?: Donation
           <div><p className="text-[13px] font-bold">Patient and donation details</p><p className="text-[11px] text-muted">Help potential donors understand where and when to come.</p></div>
         </div>
         <div className="mt-5">
-          <Field label="Patient photo *" hint="A recent photo of the patient is required so donors can identify the request.">
+          <Field label="Patient photo (optional)" hint="Attach a recent photo of the patient if available — it helps donors identify the request.">
             <div className="flex flex-wrap items-center gap-4">
               <div className="flex h-24 w-32 items-center justify-center overflow-hidden rounded-lg border border-line bg-canvas">
                 {form.patientImage ? (

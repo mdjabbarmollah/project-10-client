@@ -49,9 +49,11 @@ export function RequestDetailsBody({ request, showDonate = false, onDonated }: {
 
   return (
     <div>
-      {request.patientImage && (
+      {request.patientImage ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={request.patientImage} alt={`Patient ${request.recipientName}`} className="mb-5 h-36 w-full rounded-xl object-cover" />
+      ) : (
+        <div className="mb-5 flex h-28 items-center justify-center rounded-xl bg-canvas px-6 text-center text-[11px] text-muted">Photo or location is unavailable</div>
       )}
       <BloodBadge group={request.bloodGroup} />
       <p className="mt-5 text-[10px] font-bold uppercase tracking-[0.18em] text-muted">Donation request</p>
@@ -61,7 +63,7 @@ export function RequestDetailsBody({ request, showDonate = false, onDonated }: {
       <div className="mt-6 grid gap-5 rounded-xl bg-canvas p-5 sm:grid-cols-2">
         <div>
           <p className="text-[10px] font-bold uppercase tracking-wider text-muted">Location</p>
-          <p className="mt-1.5 flex items-start gap-1.5 text-[13px] font-semibold"><MapPin size={13} className="mt-0.5 shrink-0 text-brand-500" /> {request.recipientUpazila}, {request.recipientDistrict}</p>
+          <p className="mt-1.5 flex items-start gap-1.5 text-[13px] font-semibold"><MapPin size={13} className="mt-0.5 shrink-0 text-brand-500" /> {[request.recipientUpazila, request.recipientDistrict].filter(Boolean).join(", ") || "Photo or location is unavailable"}</p>
           <p className="mt-1 pl-5 text-[12px] text-muted">{request.fullAddress}</p>
         </div>
         <div>

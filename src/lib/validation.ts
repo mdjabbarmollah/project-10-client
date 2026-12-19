@@ -9,7 +9,7 @@ export function validateRegistration(input: { name?: string; email?: string; pas
 }
 
 export function validateRequest(input: Record<string, string | undefined>) {
-  const required = ["recipientName", "patientImage", "recipientDistrict", "recipientUpazila", "hospitalName", "fullAddress", "bloodGroup", "donationDate", "donationTime", "requestMessage"];
+  const required = ["recipientName", "recipientDistrict", "recipientUpazila", "hospitalName", "fullAddress", "bloodGroup", "donationDate", "donationTime", "requestMessage"];
   const missing = required.filter((key) => !input[key]?.trim());
   if (missing.length) return `Missing: ${missing.join(", ")}`;
   return null;
