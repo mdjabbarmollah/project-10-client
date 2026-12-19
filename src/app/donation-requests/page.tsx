@@ -2,7 +2,7 @@
 
 import { ArrowRight, Clock, MapPin, Plus } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { PublicLayout } from "@/components/layout/public-layout";
 import { RequestDetailsModal } from "@/components/features/request-details";
 import { useApp } from "@/components/providers";
@@ -11,11 +11,24 @@ import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { DonationRequest } from "@/lib/types";
 import { formatDate } from "@/lib/utils";
+import { api } from "@/lib/api";
+
+const USE_DEMO = process.env.NEXT_PUBLIC_USE_DEMO !== "false";
 
 export default function DonationRequestsPage() {
   const { requests, currentUser } = useApp();
   const [selected, setSelected] = useState<DonationRequest | null>(null);
-  const pending = requests.filter((r) => r.status === "pending");
+  const [publicRequests, setPublicRequests] = useState<DonationRequest[] | null>(null);
+
+  useEffect(() => {
+    if (USE_DEMO) return;
+    api<any>("/donations/public")
+      .then((data) => setPublicRequests((data.requests ?? []).map((r: any) => ({ ...r, id: r.id ?? String(r._id), requesterId: String(r.requesterId ?? "") }))))
+      .catch(() => setPublicRequests([]));
+  }, []);
+
+  const source = USE_DEMO ? requests : publicRequests ?? [];
+  const pending = source.filter((r) => r.status === "pending");
 
   return (
     <PublicLayout>

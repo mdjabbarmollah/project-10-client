@@ -17,9 +17,16 @@ export function RequestDetailsBody({ request, showDonate = false }: { request: D
   const { notify } = useToast();
   const router = useRouter();
   const [confirm, setConfirm] = useState(false);
+  const isSelf = !!currentUser && (currentUser.id === request.requesterId || currentUser.email.toLowerCase() === request.requesterEmail.toLowerCase());
+  const canDonate = showDonate && request.status === "pending" && !isSelf;
+
+  function openConfirm() {
+    if (!currentUser) { router.push(`/login?next=/donation-requests/${request.id}`); return; }
+    setConfirm(true);
+  }
 
   function donate() {
-    if (!currentUser) { router.push("/login"); return; }
+    if (!currentUser) { router.push(`/login?next=/donation-requests/${request.id}`); return; }
     setRequestStatus(request.id, "inprogress", currentUser);
     setConfirm(false);
     notify("Thank you! The request is now in progress.");
@@ -60,11 +67,14 @@ export function RequestDetailsBody({ request, showDonate = false }: { request: D
         <p className="mt-2 text-[13px] leading-relaxed text-ink">{request.requestMessage}</p>
       </div>
 
-      {showDonate && request.status === "pending" && (
-        <Button className="mt-7 w-full" onClick={() => setConfirm(true)}>I can donate — respond to request <ArrowRight size={15} /></Button>
+      {canDonate && (
+        <Button className="mt-7 w-full" onClick={openConfirm}>I can donate — respond to request <ArrowRight size={15} /></Button>
       )}
-      {showDonate && !currentUser && request.status === "pending" && (
-        <p className="mt-4 text-center text-[11px] text-muted">Please <button onClick={() => router.push("/login")} className="font-bold text-brand-600 underline">sign in</button> to respond.</p>
+      {showDonate && request.status === "pending" && isSelf && (
+        <p className="mt-7 rounded-lg bg-canvas px-4 py-3 text-center text-[11px] text-muted">You created this request — you cannot donate to it.</p>
+      )}
+      {canDonate && !currentUser && (
+        <p className="mt-4 text-center text-[11px] text-muted">Please <button onClick={openConfirm} className="font-bold text-brand-600 underline">sign in</button> to respond.</p>
       )}
 
       <Modal open={confirm} onClose={() => setConfirm(false)} labelledBy="confirm-donation">
@@ -85,5 +95,5 @@ export function RequestDetailsBody({ request, showDonate = false }: { request: D
 
 export function RequestDetailsModal({ request, open, onClose }: { request: DonationRequest | null; open: boolean; onClose: () => void }) {
   if (!request) return null;
-  return <Modal open={open} onClose={onClose} className="max-w-xl"><RequestDetailsBody request={request} /></Modal>;
+  return <Modal open={open} onClose={onClose} className="max-w-xl"><RequestDetailsBody request={request} showDonate /></Modal>;
 }
