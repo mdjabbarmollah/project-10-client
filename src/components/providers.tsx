@@ -25,7 +25,7 @@ interface AppContextValue {
   updateUser: (id: string, patch: Partial<User>) => void;
   setUserRole: (id: string, role: Role) => void;
   setUserStatus: (id: string, status: UserStatus) => void;
-  createRequest: (data: Omit<DonationRequest, "id" | "requesterId" | "requesterName" | "requesterEmail" | "status" | "createdAt">) => Result;
+  createRequest: (data: Omit<DonationRequest, "id" | "requesterId" | "requesterName" | "requesterEmail" | "status" | "createdAt">) => Promise<Result>;
   updateRequest: (id: string, patch: Partial<DonationRequest>) => void;
   deleteRequest: (id: string) => void;
   setRequestStatus: (id: string, status: RequestStatus, donor?: User) => Promise<boolean>;
@@ -186,7 +186,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     api(`/users/${id}/status`, { method: "PATCH", token: token ?? undefined, body: JSON.stringify({ status }) }).then(refreshApi).catch(() => {});
   };
 
-  const createRequest = (data: Omit<DonationRequest, "id" | "requesterId" | "requesterName" | "requesterEmail" | "status" | "createdAt">): Result => {
+  const createRequest = async (data: Omit<DonationRequest, "id" | "requesterId" | "requesterName" | "requesterEmail" | "status" | "createdAt">): Promise<Result> => {
     if (!currentUser) return { ok: false, message: "Please sign in first." };
     if (currentUser.status === "blocked") return { ok: false, message: "Your account is blocked. You cannot create a request." };
     if (USE_DEMO) {
@@ -194,8 +194,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
       persistRequests([request, ...requests]);
       return { ok: true };
     }
-    api("/donations", { method: "POST", token: token ?? undefined, body: JSON.stringify(data) }).then(refreshApi).catch(() => {});
-    return { ok: true };
+    try {
+      await api("/donations", { method: "POST", token: token ?? undefined, body: JSON.stringify(data) });
+      await refreshApi();
+      return { ok: true };
+    } catch (error: any) {
+      return { ok: false, message: error.message || "Unable to create request." };
+    }
   };
 
   const updateRequest = (id: string, patch: Partial<DonationRequest>) => {

@@ -2,7 +2,7 @@
 
 import { ArrowRight } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { FormEvent, useState } from "react";
+import { FormEvent, useRef, useState } from "react";
 import { useApp } from "@/components/providers";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Select, Textarea } from "@/components/ui/field";
@@ -32,23 +32,36 @@ export function DonationRequestForm({ initial, requestId }: { initial?: Donation
     donationDate: initial.donationDate, donationTime: initial.donationTime, requestMessage: initial.requestMessage,
   } : empty);
   const [error, setError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const submittingRef = useRef(false);
 
   const set = (k: keyof FormState, v: string) => setForm((f) => ({ ...f, [k]: v }));
   const editing = !!requestId;
 
-  function submit(e: FormEvent) {
+  async function submit(e: FormEvent) {
     e.preventDefault();
+    if (submittingRef.current) return;
     const validationError = validateRequest(form);
     if (validationError) return setError(validationError);
-    if (editing) {
-      updateRequest(requestId!, form);
-      notify("Donation request updated.");
-    } else {
-      const res = createRequest(form);
-      if (!res.ok) return setError(res.message ?? "Unable to create request.");
-      notify("Request created. Status is Pending.");
+
+    submittingRef.current = true;
+    setIsSubmitting(true);
+    setError("");
+    try {
+      if (editing) {
+        updateRequest(requestId!, form);
+        notify("Donation request updated.");
+      } else {
+        const res = await createRequest(form);
+        if (!res.ok) throw new Error(res.message ?? "Unable to create request.");
+        notify("Request created. Status is Pending.");
+      }
+      router.push("/dashboard/my-donation-requests");
+    } catch (err: any) {
+      setError(err.message || "Something went wrong. Please try again.");
+      submittingRef.current = false;
+      setIsSubmitting(false);
     }
-    router.push("/dashboard/my-donation-requests");
   }
 
   if (currentUser?.status === "blocked") {
@@ -95,7 +108,7 @@ export function DonationRequestForm({ initial, requestId }: { initial?: Donation
       {error && <p className="mt-5 rounded-lg bg-brand-50 px-3 py-2 text-xs text-brand-600">{error}</p>}
       <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
         <p className="text-[11px] text-muted">Request status will start as <b className="text-[#9A7326]">Pending</b>.</p>
-        <Button type="submit">{editing ? "Update donation request" : "Submit request"} <ArrowRight size={15} /></Button>
+        <Button type="submit" disabled={isSubmitting}>{isSubmitting ? "Submitting…" : editing ? "Update donation request" : "Submit request"} <ArrowRight size={15} /></Button>
       </div>
     </form>
   );
