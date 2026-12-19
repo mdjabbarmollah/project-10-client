@@ -40,6 +40,20 @@ export function RequestsTable({ requests, role, scope, compact = false, emptyTit
 
   const canManage = role === "admin" || (scope === "mine" && role === "donor");
   const canUpdateStatus = role !== "donor" || scope === "mine";
+  const isManager = role === "admin" || role === "volunteer";
+
+  // Allowed forward transitions: pending -> inprogress/canceled, inprogress -> done/canceled.
+  const nextStatuses = (status: RequestStatus): RequestStatus[] =>
+    status === "pending" ? ["inprogress", "canceled"] : status === "inprogress" ? ["done", "canceled"] : [];
+
+  const statusLabel: Record<RequestStatus, string> = {
+    pending: "Pending", inprogress: "In progress", done: "Done", canceled: "Canceled",
+  };
+
+  function changeStatus(id: string, status: RequestStatus) {
+    setRequestStatus(id, status);
+    notify(`Status changed to ${statusLabel[status]}.`);
+  }
   const filtered = filter === "all" ? requests : requests.filter((r) => r.status === filter);
   const pages = Math.max(1, Math.ceil(filtered.length / perPage));
   const currentPage = Math.min(page, pages);
@@ -89,10 +103,23 @@ export function RequestsTable({ requests, role, scope, compact = false, emptyTit
                       <button onClick={() => setViewing(r)} className="text-ink hover:text-brand-600">View</button>
                       {canManage && <Link href={`/dashboard/edit-donation-request/${r.id}`} className="inline-flex items-center gap-1 text-ink hover:text-brand-600"><Pencil size={11} /> Edit</Link>}
                       {canManage && <button onClick={() => setDeleting(r)} className="inline-flex items-center gap-1 text-brand-600 hover:text-[#8F2A26]"><Trash2 size={11} /> Delete</button>}
-                      {canUpdateStatus && r.status === "inprogress" && (
+                      {isManager && nextStatuses(r.status).length > 0 && (
+                        <select
+                          value=""
+                          onChange={(e) => { if (e.target.value) changeStatus(r.id, e.target.value as RequestStatus); }}
+                          className="h-7 rounded-md border border-line bg-surface px-1.5 text-[10px] font-semibold text-ink"
+                          aria-label={`Change status for ${r.recipientName}`}
+                        >
+                          <option value="">Status…</option>
+                          {nextStatuses(r.status).map((s) => (
+                            <option key={s} value={s}>{s === "inprogress" ? "Mark in progress" : s === "done" ? "Mark done" : "Cancel"}</option>
+                          ))}
+                        </select>
+                      )}
+                      {!isManager && canUpdateStatus && r.status === "inprogress" && (
                         <>
-                          <button onClick={() => { setRequestStatus(r.id, "done"); notify("Request marked as done."); }} className="text-[#3F7A50] hover:underline">Done</button>
-                          <button onClick={() => { setRequestStatus(r.id, "canceled"); notify("Request canceled."); }} className="text-[#9A5B54] hover:underline">Cancel</button>
+                          <button onClick={() => changeStatus(r.id, "done")} className="text-[#3F7A50] hover:underline">Done</button>
+                          <button onClick={() => changeStatus(r.id, "canceled")} className="text-[#9A5B54] hover:underline">Cancel</button>
                         </>
                       )}
                     </div>
@@ -121,9 +148,15 @@ export function RequestsTable({ requests, role, scope, compact = false, emptyTit
                 <button onClick={() => setViewing(r)} className="text-brand-600">View</button>
                 {canManage && <Link href={`/dashboard/edit-donation-request/${r.id}`} className="text-brand-600">Edit</Link>}
                 {canManage && <button onClick={() => setDeleting(r)} className="text-brand-600">Delete</button>}
-                {canUpdateStatus && r.status === "inprogress" && <>
-                  <button onClick={() => { setRequestStatus(r.id, "done"); notify("Request marked as done."); }} className="text-[#3F7A50]">Done</button>
-                  <button onClick={() => { setRequestStatus(r.id, "canceled"); notify("Request canceled."); }} className="text-[#9A5B54]">Cancel</button>
+                {isManager && nextStatuses(r.status).length > 0 && (
+                  <select value="" onChange={(e) => { if (e.target.value) changeStatus(r.id, e.target.value as RequestStatus); }} className="h-7 rounded-md border border-line bg-surface px-1.5 text-[10px] font-semibold text-ink">
+                    <option value="">Status…</option>
+                    {nextStatuses(r.status).map((s) => <option key={s} value={s}>{s === "inprogress" ? "In progress" : s === "done" ? "Done" : "Canceled"}</option>)}
+                  </select>
+                )}
+                {!isManager && canUpdateStatus && r.status === "inprogress" && <>
+                  <button onClick={() => changeStatus(r.id, "done")} className="text-[#3F7A50]">Done</button>
+                  <button onClick={() => changeStatus(r.id, "canceled")} className="text-[#9A5B54]">Cancel</button>
                 </>}
               </div>
             </div>

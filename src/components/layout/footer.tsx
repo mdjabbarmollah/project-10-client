@@ -42,7 +42,10 @@ export function Footer() {
             <p className="mb-4 text-xs font-bold text-ink">Let&apos;s talk</p>
             <p className="text-xs leading-relaxed text-muted">Here for you, whenever you need.</p>
             <a href="mailto:hello@bloodbondhu.demo" className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-brand-600">hello@bloodbondhu.demo <ArrowUpRight size={12} /></a>
-            <p className="mt-4 text-[11px] text-muted">Demo experience · Bangladesh</p>
+            <a href="https://x.com" target="_blank" rel="noreferrer" aria-label="BloodBondhu on X" className="mt-4 inline-flex h-7 w-7 items-center justify-center rounded-md border border-line text-ink transition hover:border-brand-300 hover:text-brand-600">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg>
+            </a>
+            <p className="mt-4 text-[11px] text-muted">Sandbox experience · Bangladesh</p>
           </div>
         </div>
         <div className="mt-14 flex flex-col gap-3 border-t border-line pt-6 text-[11px] text-muted sm:flex-row sm:items-center sm:justify-between">

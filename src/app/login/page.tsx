@@ -10,6 +10,8 @@ import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/field";
 
+const USE_DEMO = process.env.NEXT_PUBLIC_USE_DEMO !== "false";
+
 export default function LoginPage() {
   const { login, loginAs, users } = useApp();
   const router = useRouter();
@@ -44,22 +46,26 @@ export default function LoginPage() {
           <Button type="submit" className="w-full">Sign in <ArrowRight size={15} /></Button>
         </form>
 
-        <div className="my-7 flex items-center gap-3"><span className="h-px flex-1 bg-line" /><span className="text-[10px] font-bold uppercase tracking-wider text-muted">Quick test accounts</span><span className="h-px flex-1 bg-line" /></div>
-        <div className="grid grid-cols-3 gap-2">
-          {demos.map((d) => {
-            const user = users.find((u) => u.id === d.id);
-            return (
-              <button key={d.id} onClick={() => { loginAs(d.id); router.push("/dashboard"); }}
-                className="flex flex-col items-center gap-2 rounded-xl border border-line bg-surface px-2 py-3 text-center transition hover:border-brand-300 hover:bg-brand-50">
-                {user ? <Avatar name={user.name} size="sm" /> : <span className="h-8 w-8 rounded-full bg-brand-100" />}
-                <span className="text-[10px] font-semibold leading-tight text-ink">{d.label}</span>
-              </button>
-            );
-          })}
-        </div>
+        {USE_DEMO && (
+          <>
+            <div className="my-7 flex items-center gap-3"><span className="h-px flex-1 bg-line" /><span className="text-[10px] font-bold uppercase tracking-wider text-muted">Quick test accounts</span><span className="h-px flex-1 bg-line" /></div>
+            <div className="grid grid-cols-3 gap-2">
+              {demos.map((d) => {
+                const user = users.find((u) => u.id === d.id);
+                return (
+                  <button key={d.id} onClick={() => { loginAs(d.id); router.push("/dashboard"); }}
+                    className="flex flex-col items-center gap-2 rounded-xl border border-line bg-surface px-2 py-3 text-center transition hover:border-brand-300 hover:bg-brand-50">
+                    {user ? <Avatar name={user.name} size="sm" /> : <span className="h-8 w-8 rounded-full bg-brand-100" />}
+                    <span className="text-[10px] font-semibold leading-tight text-ink">{d.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </>
+        )}
 
         <p className="mt-7 text-center text-xs text-muted">New to BloodBondhu? <Link href="/register" className="font-bold text-brand-600 hover:underline">Create an account</Link></p>
-        <p className="mt-3 text-center text-[10px] text-muted">Sandbox mode: test account data stays in this browser. Use any password.</p>
+        <p className="mt-3 text-center text-[10px] text-muted">{USE_DEMO ? "Sandbox mode: test account data stays in this browser. Use any password." : "Roles are assigned in the database by an administrator."}</p>
       </div>
     </AuthShell>
   );
