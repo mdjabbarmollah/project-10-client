@@ -3,7 +3,6 @@
 import { ArrowRight, Download, Heart, MapPin, Search } from "lucide-react";
 import { FormEvent, useState } from "react";
 import { PublicLayout } from "@/components/layout/public-layout";
-import { useApp } from "@/components/providers";
 import { Avatar } from "@/components/ui/avatar";
 import { BloodBadge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -13,10 +12,7 @@ import { DISTRICTS, DISTRICT_NAMES } from "@/lib/constants";
 import { BLOOD_GROUPS, BloodGroup, User } from "@/lib/types";
 import { api } from "@/lib/api";
 
-const USE_DEMO = process.env.NEXT_PUBLIC_USE_DEMO !== "false";
-
 export default function SearchPage() {
-  const { users } = useApp();
   const [blood, setBlood] = useState<BloodGroup>("B+");
   const [district, setDistrict] = useState("Chattogram");
   const [upazila, setUpazila] = useState("Panchlaish");
@@ -24,10 +20,6 @@ export default function SearchPage() {
 
   async function search(e: FormEvent) {
     e.preventDefault();
-    if (USE_DEMO) {
-      setResults(users.filter((u) => u.role === "donor" && u.status === "active" && u.bloodGroup === blood && u.district === district && u.upazila === upazila));
-      return;
-    }
     try {
       const token = typeof window !== "undefined" ? window.localStorage.getItem("bb_token") : null;
       const data = await api<any>(`/users/search?bloodGroup=${encodeURIComponent(blood)}&district=${encodeURIComponent(district)}&upazila=${encodeURIComponent(upazila)}`, { token: token ?? undefined });

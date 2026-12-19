@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 type NavItem = { href: string; label: string; icon: typeof LayoutGrid; badge?: number };
 
 export function DashboardShell({ children, breadcrumb, title }: { children: ReactNode; breadcrumb: string; title: string }) {
-  const { currentUser, requests, users, loginAs, logout } = useApp();
+  const { currentUser, requests, logout } = useApp();
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -77,21 +77,6 @@ export function DashboardShell({ children, breadcrumb, title }: { children: Reac
           <p className="mt-1 text-[11px] leading-relaxed text-muted">Our team is here to help you make a difference.</p>
           <Link href="/#contact" className="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-brand-600">Ask our assistant <ArrowRight size={12} /></Link>
         </div>
-        <div className="mt-4 border-t border-line pt-4">
-          <p className="mb-2 text-[9px] font-bold uppercase tracking-wider text-muted">Switch test role</p>
-          <div className="flex gap-1.5">
-            {(["donor", "volunteer", "admin"] as const).map((role) => {
-              const demo = users.find((u) => u.role === role && u.email.includes("bloodbondhu.demo"));
-              if (!demo) return null;
-              return (
-                <button key={role} onClick={() => { loginAs(demo.id); router.push("/dashboard"); }} title={`Switch to ${role}`}
-                  className={`flex h-7 w-7 items-center justify-center rounded-full ring-2 transition ${currentUser.role === role ? "ring-brand-500" : "ring-transparent hover:ring-brand-200"}`}>
-                  <Avatar name={demo.name} size="sm" className="h-6 w-6 text-[9px]" />
-                </button>
-              );
-            })}
-          </div>
-        </div>
         <div className="mt-4 flex items-center gap-3 border-t border-line pt-4">
           <Avatar name={currentUser.name} src={currentUser.avatar} size="sm" />
           <div className="min-w-0 flex-1">
@@ -122,7 +107,7 @@ export function DashboardShell({ children, breadcrumb, title }: { children: Reac
           </div>
         </header>
         <main key={pathname} className="animate-fade-up px-4 pb-28 pt-8 sm:px-7 lg:px-10">
-          <p className="section-label mb-3">{title}</p>
+          {title && <p className="section-label mb-3">{title}</p>}
           {children}
         </main>
       </div>

@@ -13,22 +13,18 @@ import { DonationRequest } from "@/lib/types";
 import { formatDate } from "@/lib/utils";
 import { api } from "@/lib/api";
 
-const USE_DEMO = process.env.NEXT_PUBLIC_USE_DEMO !== "false";
-
 export default function DonationRequestsPage() {
-  const { requests, currentUser } = useApp();
+  const { currentUser } = useApp();
   const [selected, setSelected] = useState<DonationRequest | null>(null);
-  const [publicRequests, setPublicRequests] = useState<DonationRequest[] | null>(null);
+  const [publicRequests, setPublicRequests] = useState<DonationRequest[]>([]);
 
   useEffect(() => {
-    if (USE_DEMO) return;
     api<any>("/donations/public")
       .then((data) => setPublicRequests((data.requests ?? []).map((r: any) => ({ ...r, id: r.id ?? String(r._id), requesterId: String(r.requesterId ?? "") }))))
       .catch(() => setPublicRequests([]));
   }, []);
 
-  const source = USE_DEMO ? requests : publicRequests ?? [];
-  const pending = source.filter((r) => r.status === "pending");
+  const pending = publicRequests.filter((r) => r.status === "pending");
 
   return (
     <PublicLayout>

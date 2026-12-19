@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Thin fetch wrapper for the Express API. Used when NEXT_PUBLIC_USE_DEMO=false.
+ * Thin fetch wrapper for the Express API.
  * All secrets stay on the server; only public env vars are referenced here.
  */
 const BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";

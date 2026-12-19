@@ -16,14 +16,13 @@
 - Volunteer dashboard with restricted request-status management
 - AI powered "Ask us" assistant with a built-in knowledge base and server API integration
 - Stripe Hosted Checkout funding (amount + BDT/USD), with automatic session verification and table refresh on return
-- Environment-based sandbox mode: `NEXT_PUBLIC_USE_DEMO` keeps the site fully interactive without a backend
+- Connected to the Express API for all data and authentication
 
 ## Environment variables
 Copy `.env.example` to `.env.local`:
 
 | Variable | Purpose |
 |---|---|
-| `NEXT_PUBLIC_USE_DEMO` | `true` = localStorage sandbox (default), `false` = live Express API |
 | `NEXT_PUBLIC_API_URL` | Express API base URL |
 | `NEXT_PUBLIC_AUTH_URL` | BetterAuth base URL |
 | `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | Stripe client key |
