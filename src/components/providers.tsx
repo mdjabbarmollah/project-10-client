@@ -3,6 +3,7 @@
 import { createContext, ReactNode, useCallback, useContext, useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { DonationRequest, Funding, RequestStatus, Role, User, UserStatus } from "@/lib/types";
+import { PageSkeleton } from "./ui/skeleton";
 import { ToastProvider } from "./ui/toast";
 
 const TOKEN_KEY = "bb_token";
@@ -24,7 +25,7 @@ interface AppContextValue {
   createRequest: (data: Omit<DonationRequest, "id" | "requesterId" | "requesterName" | "requesterEmail" | "status" | "createdAt">) => Promise<Result>;
   updateRequest: (id: string, patch: Partial<DonationRequest>) => void;
   deleteRequest: (id: string) => void;
-  setRequestStatus: (id: string, status: RequestStatus, donor?: User) => Promise<boolean>;
+  setRequestStatus: (id: string, status: RequestStatus, donor?: User) => Promise<Result & { request?: DonationRequest }>;
 }
 
 const AppContext = createContext<AppContextValue | null>(null);
@@ -170,17 +171,23 @@ export function AppProvider({ children }: { children: ReactNode }) {
     api(`/donations/${id}`, { method: "DELETE", token: token ?? undefined }).then(refresh).catch(() => {});
   };
 
-  const setRequestStatus = async (id: string, status: RequestStatus, donor?: User): Promise<boolean> => {
+  const setRequestStatus = async (id: string, status: RequestStatus, donor?: User): Promise<Result & { request?: DonationRequest }> => {
     try {
-      await api(`/donations/${id}/status`, { method: "PATCH", token: token ?? undefined, body: JSON.stringify({ status, donorId: donor?.id }) });
+      const res = await api<{ success: boolean; request?: any; message?: string }>(`/donations/${id}/status`, {
+        method: "PATCH",
+        token: token ?? undefined,
+        body: JSON.stringify({ status, donorId: donor?.id }),
+      });
       await refresh();
-      return true;
-    } catch {
-      return false;
+      return { ok: true, request: res.request ? mapRequest(res.request) : undefined };
+    } catch (error: any) {
+      return { ok: false, message: error?.message || "Could not update the request. Please try again." };
     }
   };
 
-  if (!hydrated) return <div className="min-h-screen bg-canvas" />;
+  // Hold children until the session is restored: no private-route content or
+  // redirect flash for signed-in users on reload, just a subtle skeleton.
+  if (!hydrated) return <PageSkeleton />;
 
   return (
     <AppContext.Provider value={{ hydrated, currentUser, users, requests, fundings, login, register, logout, updateUser, setUserRole, setUserStatus, createRequest, updateRequest, deleteRequest, setRequestStatus }}>

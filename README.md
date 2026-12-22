@@ -1,24 +1,33 @@
-# BloodBondhu — Client
+# BloodBondhu (BloodBridge) — Client
 
-**Purpose:** A friendly community platform that connects blood donors with people who need blood, manages donation requests, community funding, and role-based dashboards (Donor / Volunteer / Admin).
+**Project name:** BloodBondhu (BloodBridge) — blood donation platform (frontend).
 
-**Live URL:** _to be added after Vercel deployment_
+**Purpose:** A friendly community platform that connects blood donors with people who need blood. It handles registration and login, donation requests, donor search, community funding, and role-based dashboards (Donor / Volunteer / Admin).
 
-**Tech stack:** Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS, shadcn-style UI primitives, lucide-react, Recharts, BetterAuth client.
+**Live URL:** _Add the deployed frontend URL here (e.g. `https://your-app.vercel.app`)._
+
+**Tech stack:** Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS, lucide-react, Recharts, BetterAuth client.
 
 ## Key features
-- Public home page with hero, stats, how-it-works, CTA band, contact form and footer
-- Dedicated `/login` and `/register` pages with avatar upload (ImageBB-ready) and seeded test accounts
-- Public donation requests (pending only) + private request details page with donate flow
-- Donor search by blood group, district and upazila (with printable PDF export)
-- Fully responsive dashboard with sidebar: donor overview, my requests, create/edit request, profile, funding
-- Admin dashboard with statistics cards, charts and all-users role/status management
-- Volunteer dashboard with restricted request-status management
-- AI powered "Ask us" assistant with a built-in knowledge base and server API integration
-- Stripe Hosted Checkout funding (amount + BDT/USD), with automatic session verification and table refresh on return
-- Connected to the Express API for all data and authentication
+
+- Public home page: banner with **Join as a donor** (→ `/register`) and **Search donors** (→ `/search`), featured section, mission, how-it-works, blood compatibility, CTA banner, contact section with form and hotline, footer with useful links.
+- `/login` and `/register` with email + password only and ImageBB avatar upload.
+- Public `/donation-requests` (pending only) and private `/donation-requests/[id]` with the donate confirmation modal.
+- `/search`: blood group, district and upazila filters; results only after search; print/PDF download.
+- Dashboard with sidebar (responsive, charts, profile section):
+  - Donor: dashboard home with welcome message and 3 recent requests in a table, My Donation Requests (table, filters, pagination, view/edit/delete, done/cancel while in progress, donor info), create/edit request, profile (name, email locked, avatar, blood group, district, upazila), funding.
+  - Volunteer: all requests page with status update only.
+  - Admin: stats cards, charts, all users management (block/unblock, role changes), all blood donation requests management.
+- Funding page with total raised, **Give Fund** button at the top, amount choice, Stripe checkout and a funding history table (donor name, amount, date, method). `/funding` redirects to `/dashboard/funding`.
+- AI chatbot widget with medical disclaimer.
+- Light and dark themes; text stays readable in dark mode.
+
+## npm packages
+
+`next`, `react`, `react-dom`, `typescript`, `tailwindcss`, `postcss`, `autoprefixer`, `lucide-react`, `clsx`, `tailwind-merge`, `class-variance-authority`, `recharts`, `better-auth`.
 
 ## Environment variables
+
 Copy `.env.example` to `.env.local`:
 
 | Variable | Purpose |
@@ -28,25 +37,16 @@ Copy `.env.example` to `.env.local`:
 | `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | Stripe client key |
 
 ## Run locally
+
 ```bash
 npm install
 npm run dev     # http://localhost:3000
 npm run build   # production build
 ```
 
-## Social / profile links
+## Social links
 
 - LinkedIn: https://www.linkedin.com/in/mdjabbarmollah/
 - Facebook: https://www.facebook.com/tom.hanter.77/
 - X (Twitter): https://x.com/mdjabbarmollah
 - GitHub: https://github.com/mdjabbarmollah
-
-## Seeded test accounts
-| Role | Email | Password |
-|---|---|---|
-| Donor | donor@bloodbondhu.demo | fahad123 |
-| Volunteer | volunteer@bloodbondhu.demo | fahad123 |
-| Admin | admin@bloodbondhu.demo | fahad123 |
-
-## npm packages
-`next`, `react`, `react-dom`, `typescript`, `tailwindcss`, `postcss`, `autoprefixer`, `lucide-react`, `clsx`, `tailwind-merge`, `class-variance-authority`, `recharts`, `better-auth`.

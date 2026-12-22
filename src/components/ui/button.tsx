@@ -10,10 +10,10 @@ const button = cva(
     variants: {
       variant: {
         primary: "bg-brand-500 text-white shadow-sm hover:bg-brand-600",
-        outline: "border border-line bg-surface text-ink hover:border-brand-300 hover:bg-brand-50",
-        ghost: "text-muted hover:bg-brand-50 hover:text-brand-600",
-        danger: "text-[#C0392B] hover:bg-brand-50",
-        soft: "bg-brand-50 text-brand-600 hover:bg-brand-100",
+        outline: "border border-line-strong bg-surface text-ink hover:border-brand-500 hover:bg-accent-soft",
+        ghost: "text-muted hover:bg-accent-soft hover:text-brand-600",
+        danger: "text-brand-600 hover:bg-accent-soft",
+        soft: "bg-accent-soft text-brand-600 hover:bg-accent-soft",
       },
       size: {
         sm: "h-9 px-3 text-xs",

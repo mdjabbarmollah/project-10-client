@@ -1,31 +1,45 @@
 "use client";
 
-import { Plus } from "lucide-react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { RequestsPageHeader, RequestsTable } from "@/components/features/requests-table";
 import { RoleGuard } from "@/components/features/role-guard";
-import { RequestsTable } from "@/components/features/requests-table";
 import { DashboardShell } from "@/components/layout/dashboard-shell";
 import { useApp } from "@/components/providers";
-import { Button } from "@/components/ui/button";
 
 export default function AllRequestsPage() {
-  const { currentUser, requests, hydrated } = useApp();
-  const router = useRouter();
-  useEffect(() => { if (hydrated && !currentUser) router.replace("/login"); }, [hydrated, currentUser, router]);
-  if (!currentUser) return <div className="min-h-screen bg-canvas" />;
+  const { currentUser, requests } = useApp();
+  if (!currentUser) return null;
+
+  const isVolunteer = currentUser.role === "volunteer";
+  const all = [...requests].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 
   return (
     <RoleGuard allow={["admin", "volunteer"]}>
-    <DashboardShell breadcrumb="All donation requests" title="COMMUNITY MANAGEMENT">
-      <div className="flex flex-wrap items-end justify-between gap-5">
-        <div><h1 className="text-[34px] font-semibold tracking-[-0.035em]">All donation requests</h1><p className="mt-2 text-[13px] text-muted">Manage blood requests across the community.</p></div>
-        <Link href="/dashboard/create-donation-request"><Button><Plus size={15} /> New request</Button></Link>
-      </div>
-      {currentUser.role === "volunteer" && <p className="mt-4 rounded-lg bg-brand-50/60 px-4 py-2.5 text-[11px] text-muted">As a volunteer you can view all requests and update their status.</p>}
-      <div className="mt-8"><RequestsTable requests={requests} role={currentUser.role} scope="all" /></div>
-    </DashboardShell>
+      <DashboardShell breadcrumb="All blood requests" title="">
+        <RequestsPageHeader
+          title="All blood donation requests"
+          subtitle={
+            isVolunteer
+              ? "View every request and update its status. Editing and deleting are restricted for volunteers."
+              : "Every request on the platform, with its status. Filter, view, edit or delete any request here."
+          }
+          showCreate={currentUser.status !== "blocked"}
+        />
+
+        {isVolunteer && (
+          <p className="mt-4 rounded-xl bg-accent-soft px-4 py-2.5 text-[11px] text-muted">
+            Volunteer access: view all requests and update donation status only. Editing, deleting and user management are restricted.
+          </p>
+        )}
+
+        <div className="mt-5">
+          <RequestsTable
+            requests={all}
+            role={currentUser.role}
+            scope="all"
+            emptyTitle="No donation requests on the platform yet"
+          />
+        </div>
+      </DashboardShell>
     </RoleGuard>
   );
 }

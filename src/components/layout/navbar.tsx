@@ -1,20 +1,15 @@
 "use client";
 
-import { ArrowUpRight, ChevronDown, LogOut, Menu, UserRound, X } from "lucide-react";
+import { ChevronRight, HandCoins, Heart, Home, LayoutGrid, LogOut, Menu, Search, UserRound, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useApp } from "@/components/providers";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { Logo } from "./logo";
 import { cn } from "@/lib/utils";
-
-const links = [
-  { href: "/donation-requests", label: "Donation requests" },
-  { href: "/search", label: "Find a donor" },
-];
 
 export function Navbar() {
   const { currentUser, logout } = useApp();
@@ -23,80 +18,208 @@ export function Navbar() {
   const [menu, setMenu] = useState(false);
   const [dropdown, setDropdown] = useState(false);
 
+  // Close overlays on route change or Escape.
+  useEffect(() => { setMenu(false); setDropdown(false); }, [pathname]);
+  useEffect(() => {
+    if (!menu && !dropdown) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setMenu(false); setDropdown(false); } };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [menu, dropdown]);
+
+  function signOut() {
+    logout();
+    setDropdown(false);
+    setMenu(false);
+    router.push("/");
+  }
+
+  const navLink = (href: string, label: string) => {
+    const active = pathname === href;
+    return (
+      <Link key={href} href={href} onClick={() => setMenu(false)}
+        aria-current={active ? "page" : undefined}
+        className={cn(
+          "rounded-lg px-2.5 py-1.5 text-[12px] font-semibold transition-all duration-200",
+          active
+            ? "bg-white/10 text-white"
+            : "text-white/70 hover:bg-white/10 hover:text-white hover:shadow-[0_0_14px_rgba(255,255,255,0.12)]"
+        )}>
+        {label}
+      </Link>
+    );
+  };
+
+  const roleChip = currentUser && (
+    <span className="inline-flex items-center rounded-full bg-mint px-2.5 py-1 text-[11px] font-bold capitalize text-charcoal dark:text-white">
+      {currentUser.role} · {currentUser.bloodGroup}
+    </span>
+  );
+
   return (
-    <header className="sticky top-0 z-50 border-b border-line/70 bg-[#FDFBFA]/95 backdrop-blur">
-      <div className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
-        <Logo />
+    <header className="sticky top-0 z-50 bg-[#102724] text-white shadow-[0_4px_20px_rgba(0,0,0,0.18)]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-0 w-[46%] bg-gradient-to-r from-[#A6103B] to-[#7A0E32]"
+        style={{ clipPath: "polygon(0 0, 78% 0, 100% 100%, 0 100%)" }}
+      />
+      <div className="relative mx-auto flex h-[74px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
+        <div className="rounded-xl bg-white px-3 py-1.5 shadow-sm"><Logo onLight /></div>
 
-        <nav className="hidden items-center gap-9 md:flex">
-          {links.map((l) => (
-            <Link key={l.href} href={l.href} className={cn("text-[13px] font-semibold transition hover:text-brand-600", pathname === l.href ? "text-brand-600" : "text-ink")}>
-              {l.label}
-            </Link>
-          ))}
-          {currentUser && (
-            <Link href="/dashboard/funding" className={cn("text-[13px] font-semibold transition hover:text-brand-600", pathname === "/dashboard/funding" ? "text-brand-600" : "text-ink")}>
-              Funding
-            </Link>
-          )}
-        </nav>
-
-        <div className="hidden items-center gap-3 md:flex">
-          <ThemeToggle />
+        {/* Desktop navigation */}
+        <nav className="hidden items-center gap-5 md:flex lg:gap-7">
           {currentUser ? (
             <>
-              <Link href="/dashboard" className="flex items-center gap-1 text-[13px] font-bold text-ink hover:text-brand-600">
-                Dashboard <ArrowUpRight size={14} />
-              </Link>
-              <div className="relative">
-                <button onClick={() => setDropdown((v) => !v)} className="flex items-center gap-2 rounded-full py-1 pl-1 pr-2 transition hover:bg-brand-50">
-                  <Avatar name={currentUser.name} src={currentUser.avatar} size="sm" />
-                  <span className="text-[13px] font-semibold">{currentUser.name.split(" ")[0]}</span>
-                  <ChevronDown size={14} className="text-muted" />
-                </button>
-                {dropdown && (
-                  <div className="animate-pop absolute right-0 top-12 w-56 rounded-xl border border-line bg-surface p-2 shadow-pop">
-                    <div className="border-b border-line px-3 py-2">
-                      <p className="truncate text-sm font-semibold">{currentUser.name}</p>
-                      <p className="truncate text-[11px] text-muted">{currentUser.email}</p>
-                    </div>
-                    <Link href="/dashboard" onClick={() => setDropdown(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-brand-50"><UserRound size={15} /> Dashboard</Link>
-                    <Link href="/dashboard/profile" onClick={() => setDropdown(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-brand-50">My profile</Link>
-                    <button onClick={() => { logout(); setDropdown(false); router.push("/"); }} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-brand-600 hover:bg-brand-50"><LogOut size={15} /> Sign out</button>
-                  </div>
-                )}
-              </div>
+              {navLink("/donation-requests", "Donation Requests")}
+              {navLink("/search", "Find Donor")}
+              {navLink("/dashboard/funding", "Funding")}
             </>
           ) : (
             <>
-              <Link href="/login" className="px-2 text-[13px] font-semibold text-ink hover:text-brand-600">Sign in</Link>
-              <Link href="/register"><Button size="sm" className="h-10 px-5">Join as a donor <ArrowUpRight size={14} /></Button></Link>
+              {navLink("/", "Home")}
+              {navLink("/donation-requests", "Donation Requests")}
+            </>
+          )}
+        </nav>
+
+        {/* Desktop actions */}
+        <div className="hidden items-center gap-3 md:flex">
+          <ThemeToggle className="text-white/80 hover:bg-white/10 hover:text-white" />
+
+          {currentUser ? (
+            <div className="relative">
+              <button
+                onClick={() => setDropdown((v) => !v)}
+                aria-expanded={dropdown}
+                aria-label="Open account menu"
+                className="flex items-center gap-1.5 rounded-full bg-white/5 p-1 pr-2 ring-1 ring-white/25 transition hover:ring-white/60"
+              >
+                <Avatar name={currentUser.name} src={currentUser.avatar} size="sm" className="bg-[#9C163D] text-white ring-1 ring-white/25" />
+                <ChevronRight size={14} className={cn("text-white/80 transition-transform", dropdown && "rotate-90")} />
+              </button>
+
+              {dropdown && (
+                <div className="animate-pop absolute right-0 top-14 w-[320px] rounded-2xl border border-line bg-surface p-3 text-ink shadow-pop">
+                  <div className="flex items-center gap-3 border-b border-line px-2 pb-4">
+                    <Avatar name={currentUser.name} src={currentUser.avatar} size="lg" className="bg-[#9C163D] text-white" />
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-bold text-ink">{currentUser.name}</p>
+                      <p className="truncate text-[11px] text-muted">{currentUser.email}</p>
+                      <div className="mt-1.5">{roleChip}</div>
+                    </div>
+                  </div>
+                  <Link href="/dashboard" onClick={() => setDropdown(false)}
+                    className="mt-2 flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-charcoal transition hover:bg-mint dark:text-white">
+                    <LayoutGrid size={17} /> Dashboard
+                  </Link>
+                  <Link href="/dashboard/profile" onClick={() => setDropdown(false)}
+                    className="mt-1 flex items-center gap-3 rounded-xl bg-mint px-3 py-3 text-sm font-semibold text-charcoal transition hover:brightness-95 dark:text-white">
+                    <UserRound size={17} /> My Profile
+                  </Link>
+                  <button onClick={signOut}
+                    className="mt-1 flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-charcoal transition hover:bg-mint dark:text-white">
+                    <LogOut size={17} className="text-coral" /> Logout
+                  </button>
+                </div>
+              )}
+            </div>
+          ) : (
+            <>
+              <Link href="/register">
+                <Button className="h-10 rounded-xl bg-coral px-5 text-charcoal shadow-none hover:bg-coral-hover">Register Now</Button>
+              </Link>
+              <Link href="/login">
+                <Button variant="outline" className="h-10 rounded-xl border-white/40 bg-transparent px-5 text-white hover:border-coral hover:bg-white/10 hover:text-white">Login</Button>
+              </Link>
             </>
           )}
         </div>
 
-        <button className="flex h-10 w-10 items-center justify-center rounded-lg border border-line md:hidden" onClick={() => setMenu((v) => !v)} aria-label="Toggle menu">
-          {menu ? <X size={18} /> : <Menu size={18} />}
-        </button>
+        {/* Mobile controls */}
+        <div className="flex items-center gap-1.5 md:hidden">
+          <ThemeToggle className="text-white/80 hover:bg-white/10 hover:text-white" />
+          <button
+            onClick={() => setMenu((v) => !v)}
+            aria-label={menu ? "Close menu" : "Open menu"}
+            aria-expanded={menu}
+            className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white transition hover:bg-white/20"
+          >
+            {menu ? <X size={19} /> : <Menu size={19} />}
+          </button>
+        </div>
       </div>
 
+      {/* Mobile drawer */}
       {menu && (
-        <div className="animate-fade-up border-t border-line bg-surface px-5 py-4 md:hidden">
-          <div className="flex flex-col gap-1">
-            {links.map((l) => <Link key={l.href} href={l.href} onClick={() => setMenu(false)} className="rounded-lg px-3 py-2.5 text-sm font-semibold hover:bg-brand-50">{l.label}</Link>)}
-            {currentUser ? (
-              <>
-                <Link href="/dashboard" onClick={() => setMenu(false)} className="rounded-lg px-3 py-2.5 text-sm font-semibold hover:bg-brand-50">Dashboard</Link>
-                <Link href="/dashboard/funding" onClick={() => setMenu(false)} className="rounded-lg px-3 py-2.5 text-sm font-semibold hover:bg-brand-50">Funding</Link>
-                <button onClick={() => { logout(); setMenu(false); router.push("/"); }} className="rounded-lg px-3 py-2.5 text-left text-sm font-semibold text-brand-600">Sign out</button>
-              </>
-            ) : (
-              <>
-                <Link href="/login" onClick={() => setMenu(false)} className="rounded-lg px-3 py-2.5 text-sm font-semibold hover:bg-brand-50">Sign in</Link>
-                <Link href="/register" onClick={() => setMenu(false)} className="mt-1 block"><Button className="w-full">Join as a donor</Button></Link>
-              </>
-            )}
-          </div>
+        <div className="animate-fade-up border-t border-white/10 bg-charcoal px-5 pb-8 pt-5 md:hidden">
+          {currentUser ? (
+            <>
+              <div className="flex flex-wrap items-center gap-3 border-b border-white/10 pb-5">
+                <Avatar name={currentUser.name} src={currentUser.avatar} size="lg" className="bg-[#9C163D] text-white" />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-[15px] font-bold text-white">{currentUser.name}</p>
+                  <p className="truncate text-[12px] text-white/60">{currentUser.email}</p>
+                </div>
+                {roleChip}
+              </div>
+              <nav className="mt-4 flex flex-col gap-1.5">
+                {[
+                  { href: "/donation-requests", label: "Donation Requests", icon: Heart },
+                  { href: "/search", label: "Find Donor", icon: Search },
+                  { href: "/dashboard/funding", label: "Funding", icon: HandCoins },
+                ].map((item) => {
+                  const Icon = item.icon;
+                  const active = pathname === item.href;
+                  return (
+                    <Link key={item.href} href={item.href} onClick={() => setMenu(false)}
+                      className={cn("flex items-center justify-between rounded-xl px-4 py-3.5 text-sm font-semibold transition",
+                        active ? "bg-charcoal-soft text-white" : "text-white/85 hover:bg-white/10")}>
+                      <span className="flex items-center gap-3"><Icon size={17} className="text-coral" /> {item.label}</span>
+                      <ChevronRight size={15} className="text-white/50" />
+                    </Link>
+                  );
+                })}
+              </nav>
+              <div className="my-4 border-t border-white/10" />
+              <Link href="/dashboard" onClick={() => setMenu(false)} className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-white/85 hover:bg-white/10">
+                <LayoutGrid size={17} className="text-coral" /> Dashboard
+              </Link>
+              <Link href="/dashboard/profile" onClick={() => setMenu(false)} className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-white/85 hover:bg-white/10">
+                <UserRound size={17} className="text-coral" /> My Profile
+              </Link>
+              <button onClick={signOut} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-semibold text-coral hover:bg-white/10">
+                <LogOut size={17} /> Logout
+              </button>
+            </>
+          ) : (
+            <>
+              <nav className="flex flex-col gap-1.5">
+                {[
+                  { href: "/", label: "Home", icon: Home },
+                  { href: "/donation-requests", label: "Donation Requests", icon: Heart },
+                ].map((item) => {
+                  const Icon = item.icon;
+                  const active = pathname === item.href;
+                  return (
+                    <Link key={item.href} href={item.href} onClick={() => setMenu(false)}
+                      className={cn("flex items-center justify-between rounded-xl px-4 py-3.5 text-sm font-semibold transition",
+                        active ? "bg-charcoal-soft text-white" : "text-white/85 hover:bg-white/10")}>
+                      <span className="flex items-center gap-3"><Icon size={17} className="text-coral" /> {item.label}</span>
+                      <ChevronRight size={15} className="text-white/50" />
+                    </Link>
+                  );
+                })}
+              </nav>
+              <div className="mt-5 flex flex-col gap-3">
+                <Link href="/register" onClick={() => setMenu(false)}>
+                  <Button className="h-12 w-full rounded-xl bg-coral text-charcoal hover:bg-coral-hover">Register Now</Button>
+                </Link>
+                <Link href="/login" onClick={() => setMenu(false)}>
+                  <Button variant="outline" className="h-12 w-full rounded-xl border-white/40 bg-transparent text-white hover:border-coral hover:bg-white/10 hover:text-white">Login</Button>
+                </Link>
+              </div>
+            </>
+          )}
         </div>
       )}
     </header>

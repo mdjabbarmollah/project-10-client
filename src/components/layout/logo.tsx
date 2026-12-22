@@ -1,15 +1,22 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-export function Logo({ compact = false, className }: { compact?: boolean; className?: string }) {
+export function Logo({ compact = false, inverted = false, onLight = false, className }: { compact?: boolean; inverted?: boolean; onLight?: boolean; className?: string }) {
   return (
-    <Link href="/" className={cn("inline-flex items-center gap-2.5", className)} aria-label="Blood Donation home">
-      {/* Brand icon from the project's Logo folder */}
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-canvas shadow-soft">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/logo/preview.jpg" alt="" className="h-full w-full scale-[1.9] object-cover" />
+    <Link href="/" className={cn("inline-flex items-center gap-3", className)} aria-label="BloodBridge home">
+      <span className={cn(
+        "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl shadow-soft",
+        inverted ? "bg-coral" : "bg-brand-500"
+      )}>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill={inverted ? "#0E2E33" : "#FFFFFF"} aria-hidden="true">
+          <path d="M12 2.5S5.5 10 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10 12 2.5 12 2.5Z" />
+        </svg>
       </span>
-      {!compact && <span className="text-[17px] font-bold tracking-[-0.04em] text-ink">Blood <span className="font-medium text-muted">Donation</span></span>}
+      {!compact && (
+        <span className={cn("text-[20px] font-bold tracking-[-0.04em]", inverted ? "text-white" : onLight ? "text-[#1B1F3B]" : "text-ink")}>
+          Blood<span className={inverted ? "text-coral" : onLight ? "text-[#B0101E]" : "text-brand-500"}>Bridge</span>
+        </span>
+      )}
     </Link>
   );
 }

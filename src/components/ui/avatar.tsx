@@ -1,10 +1,10 @@
 import { cn, initials } from "@/lib/utils";
 
 const tones = [
-  "bg-brand-100 text-brand-700",
-  "bg-[#EEE9F6] text-[#6E5A93]",
-  "bg-[#E7F1E9] text-[#4B7E58]",
-  "bg-[#F7EEDC] text-[#93702F]",
+  "bg-accent-soft text-brand-600",
+  "bg-accent-soft text-brand-600",
+  "bg-accent-soft text-brand-600",
+  "bg-accent-soft text-brand-600",
 ];
 
 export function Avatar({ name, src, size = "md", className }: { name: string; src?: string; size?: "sm" | "md" | "lg"; className?: string }) {

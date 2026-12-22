@@ -1,7 +1,6 @@
 "use client";
 
-import { useParams, useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useParams } from "next/navigation";
 import { DonationRequestForm } from "@/components/features/donation-request-form";
 import { DashboardShell } from "@/components/layout/dashboard-shell";
 import { useApp } from "@/components/providers";
@@ -9,11 +8,10 @@ import { EmptyState } from "@/components/ui/empty-state";
 
 export default function EditRequestPage() {
   const params = useParams<{ id: string }>();
-  const router = useRouter();
-  const { currentUser, requests, hydrated } = useApp();
-  const request = requests.find((r) => r.id === params.id);
+  const { currentUser, requests } = useApp();
+  if (!currentUser) return null;
 
-  useEffect(() => { if (hydrated && !currentUser) router.replace("/login"); }, [hydrated, currentUser, router]);
+  const request = requests.find((r) => r.id === params.id);
 
   return (
     <DashboardShell breadcrumb="Edit donation request" title="UPDATE A REQUEST">

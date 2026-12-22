@@ -53,11 +53,11 @@ export function DonationChart({ requests }: { requests: DonationRequest[] }) {
       <div className="mt-6 h-[220px] w-full">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} margin={{ top: 4, right: 8, left: -24, bottom: 0 }}>
-            <CartesianGrid vertical={false} stroke="#F0EAE7" />
-            <XAxis dataKey="label" tick={{ fontSize: 10, fill: "#8A8581" }} axisLine={false} tickLine={false} />
-            <YAxis allowDecimals={false} tick={{ fontSize: 10, fill: "#8A8581" }} axisLine={false} tickLine={false} />
-            <Tooltip cursor={{ fill: "#FBF5F3" }} contentStyle={{ borderRadius: 10, border: "1px solid #EBE5E2", fontSize: 12 }} />
-            <Bar dataKey="requests" fill="#C1443E" radius={[6, 6, 0, 0]} maxBarSize={34} />
+            <CartesianGrid vertical={false} stroke="var(--color-border)" />
+            <XAxis dataKey="label" tick={{ fontSize: 10, fill: "var(--color-text-muted)" }} axisLine={false} tickLine={false} />
+            <YAxis allowDecimals={false} tick={{ fontSize: 10, fill: "var(--color-text-muted)" }} axisLine={false} tickLine={false} />
+            <Tooltip cursor={{ fill: "var(--color-accent-soft)" }} contentStyle={{ borderRadius: 10, border: "1px solid var(--color-border)", fontSize: 12 }} />
+            <Bar dataKey="requests" fill="var(--color-primary)" radius={[6, 6, 0, 0]} maxBarSize={34} />
           </BarChart>
         </ResponsiveContainer>
       </div>
