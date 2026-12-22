@@ -146,14 +146,16 @@ export function RequestsTable({ requests, role, scope, compact = false, emptyTit
 
   const actionIcons = (r: DonationRequest) => (
     <div className="flex items-center gap-1.5">
-      <Link
-        href={`/donation-requests/${r.id}`}
-        title="View request"
-        aria-label={`View request for ${r.recipientName}`}
-        className={iconButton}
-      >
-        <Eye size={14} aria-hidden="true" />
-      </Link>
+      {role !== "volunteer" && (
+        <Link
+          href={`/donation-requests/${r.id}`}
+          title="View request"
+          aria-label={`View request for ${r.recipientName}`}
+          className={iconButton}
+        >
+          <Eye size={14} aria-hidden="true" />
+        </Link>
+      )}
       {canManage && (
         <Link
           href={`/dashboard/edit-donation-request/${r.id}`}

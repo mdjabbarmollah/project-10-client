@@ -4,7 +4,7 @@
 
 **Purpose:** A friendly community platform that connects blood donors with people who need blood. It handles registration and login, donation requests, donor search, community funding, and role-based dashboards (Donor / Volunteer / Admin).
 
-**Live URL:** _Add the deployed frontend URL here (e.g. `https://your-app.vercel.app`)._
+**Live URL:** https://project-10-client.vercel.app
 
 **Tech stack:** Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS, lucide-react, Recharts, BetterAuth client.
 

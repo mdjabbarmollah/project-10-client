@@ -28,7 +28,8 @@ export default function LoginPage() {
       setBusy(false);
       return setError(res.message ?? "Unable to sign in.");
     }
-    router.push("/dashboard");
+    const next = new URLSearchParams(window.location.search).get("next");
+    router.push(next && next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard");
   }
 
   return (

@@ -22,7 +22,7 @@ export default function AllRequestsPage() {
               ? "View every request and update its status. Editing and deleting are restricted for volunteers."
               : "Every request on the platform, with its status. Filter, view, edit or delete any request here."
           }
-          showCreate={currentUser.status !== "blocked"}
+          showCreate={currentUser.status !== "blocked" && !isVolunteer}
         />
 
         {isVolunteer && (
