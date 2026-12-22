@@ -135,9 +135,11 @@
   background: transparent;
 }
 
+/* Keep container animations transform-free: a transformed ancestor becomes the
+   containing block for position:fixed descendants (modals, overlays, drawers). */
 @keyframes bb-fade-up {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 .animate-fade-up {
   animation: bb-fade-up 0.45s ease-out both;

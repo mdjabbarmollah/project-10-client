@@ -1,7 +1,8 @@
 "use client";
 
 import { X } from "lucide-react";
-import { ReactNode, useEffect, useRef } from "react";
+import { ReactNode, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
 
 /** Only the topmost open modal reacts to Escape, so nested dialogs close one at a time. */
@@ -17,7 +18,9 @@ export function Modal({ open, onClose, children, className, labelledBy, hideClos
 }) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const onCloseRef = useRef(onClose);
+  const [mounted, setMounted] = useState(false);
 
+  useEffect(() => setMounted(true), []);
   useEffect(() => { onCloseRef.current = onClose; }, [onClose]);
 
   useEffect(() => {
@@ -51,25 +54,32 @@ export function Modal({ open, onClose, children, className, labelledBy, hideClos
     };
   }, [open]);
 
-  if (!open) return null;
-  return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-overlay p-4 backdrop-blur-[2px]" onMouseDown={() => onCloseRef.current()}>
+  if (!open || !mounted) return null;
+  return createPortal(
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-overlay p-3 backdrop-blur-[2px] sm:p-4"
+      onMouseDown={() => onCloseRef.current()}
+    >
       <div
         ref={dialogRef}
         tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-labelledby={labelledBy}
-        className={cn("animate-pop relative max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-surface p-7 shadow-pop outline-none", className)}
+        className={cn(
+          "animate-pop relative my-auto max-h-[calc(100dvh-1.5rem)] w-full max-w-lg overflow-y-auto overscroll-contain rounded-2xl bg-surface p-5 shadow-pop outline-none sm:max-h-[92dvh] sm:p-7",
+          className
+        )}
         onMouseDown={(e) => e.stopPropagation()}
       >
         {!hideClose && (
-          <button onClick={() => onCloseRef.current()} aria-label="Close" className="absolute right-5 top-5 flex h-8 w-8 items-center justify-center rounded-full bg-brand-50 text-muted transition hover:bg-brand-50 hover:text-brand-600">
+          <button onClick={() => onCloseRef.current()} aria-label="Close" className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-brand-50 text-muted transition hover:bg-brand-50 hover:text-brand-600 sm:right-5 sm:top-5">
             <X size={15} />
           </button>
         )}
         {children}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

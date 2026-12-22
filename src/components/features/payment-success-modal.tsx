@@ -63,11 +63,11 @@ export function PaymentSuccessModal({
         <span className={`mx-auto flex h-14 w-14 items-center justify-center rounded-full ${c.iconClass}`}>
           {status === "success" ? <Check size={26} strokeWidth={2.5} aria-hidden="true" /> : <X size={26} strokeWidth={2.5} aria-hidden="true" />}
         </span>
-        <h2 id="payment-result-title" className="mt-4 text-[24px] font-bold leading-tight tracking-[-0.03em] text-ink">{c.title}</h2>
+        <h2 id="payment-result-title" className="mt-4 text-[20px] font-bold leading-tight tracking-[-0.03em] text-ink sm:text-[24px]">{c.title}</h2>
         <p className="mx-auto mt-2 max-w-xs text-[13px] leading-relaxed text-muted">{c.text(amount)}</p>
       </div>
 
-      <div className="mt-5 rounded-xl bg-canvas p-4">
+      <div className="mt-5 rounded-xl bg-canvas p-3.5 sm:p-4">
         <dl className="space-y-2.5 text-[12px]">
           {status !== "canceled" && <div className="flex justify-between gap-4"><dt className="text-muted">Amount</dt><dd className="font-bold text-ink">{tk(amount)}</dd></div>}
           {status !== "canceled" && <div className="flex justify-between gap-4"><dt className="text-muted">Method</dt><dd className="font-bold text-ink capitalize">{method || "Card (Stripe)"}</dd></div>}
@@ -79,28 +79,28 @@ export function PaymentSuccessModal({
         </dl>
       </div>
 
-      <div className="mt-6 flex flex-col gap-2">
+      <div className="mt-5 flex flex-col gap-2 sm:mt-6">
         {status === "success" && (
           <>
-            <Button onClick={() => { onClose(); router.push(fundingPath); }} className="h-11 w-full bg-[#13262B] text-white hover:bg-[#1F3B42]">View funding</Button>
-            <Button variant="outline" onClick={() => { onClose(); router.push("/dashboard"); }} className="h-11 w-full">Back to dashboard</Button>
+            <Button onClick={() => { onClose(); router.push(fundingPath); }} className="h-10 w-full bg-[#13262B] text-white hover:bg-[#1F3B42] sm:h-11">View funding</Button>
+            <Button variant="outline" onClick={() => { onClose(); router.push("/dashboard"); }} className="h-10 w-full sm:h-11">Back to dashboard</Button>
           </>
         )}
         {status === "failed" && (
           <>
-            <Button onClick={retry} className="h-11 w-full bg-[#13262B] text-white hover:bg-[#1F3B42]">Try again</Button>
-            <Button variant="outline" onClick={other} className="h-11 w-full">Use another method</Button>
+            <Button onClick={retry} className="h-10 w-full bg-[#13262B] text-white hover:bg-[#1F3B42] sm:h-11">Try again</Button>
+            <Button variant="outline" onClick={other} className="h-10 w-full sm:h-11">Use another method</Button>
           </>
         )}
         {status === "canceled" && (
           <>
-            <Button onClick={retry} className="h-11 w-full bg-[#13262B] text-white hover:bg-[#1F3B42]">Return to checkout</Button>
-            <Button variant="outline" onClick={() => { onClose(); router.push(fundingPath); }} className="h-11 w-full">Back to funding</Button>
+            <Button onClick={retry} className="h-10 w-full bg-[#13262B] text-white hover:bg-[#1F3B42] sm:h-11">Return to checkout</Button>
+            <Button variant="outline" onClick={() => { onClose(); router.push(fundingPath); }} className="h-10 w-full sm:h-11">Back to funding</Button>
           </>
         )}
       </div>
 
-      <p className="mt-4 text-center text-[10px] text-muted">Contributed by {name} · BloodBridge</p>
+      <p className="mt-3 text-center text-[10px] text-muted sm:mt-4">Contributed by {name} · BloodBridge</p>
     </Modal>
   );
 }
