@@ -100,7 +100,7 @@ export function RequestsTable({ requests, role, scope, compact = false, emptyTit
   // view every request and change its status, but never edit or delete.
   // Blocked accounts keep read access but cannot mutate any request.
   const isBlocked = currentUser?.status === "blocked";
-  const canManage = !isBlocked && (role === "admin" || (scope === "mine" && role === "donor"));
+  const canManage = !isBlocked && (role === "admin" || (scope === "mine" && (role === "donor" || role === "volunteer")));
   const isManager = !isBlocked && (role === "admin" || role === "volunteer");
 
   // Allowed forward transitions: pending -> inprogress/canceled, inprogress -> done/canceled.
@@ -146,7 +146,7 @@ export function RequestsTable({ requests, role, scope, compact = false, emptyTit
 
   const actionIcons = (r: DonationRequest) => (
     <div className="flex items-center gap-1.5">
-      {role !== "volunteer" && (
+      {(role !== "volunteer" || scope === "mine") && (
         <Link
           href={`/donation-requests/${r.id}`}
           title="View request"

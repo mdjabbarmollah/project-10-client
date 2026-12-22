@@ -46,6 +46,8 @@ const byRole: Record<string, NavItem[]> = {
     funding,
   ],
   volunteer: [
+    myRequests,
+    createRequest,
     { href: "/dashboard/all-blood-donation-request", label: "All blood requests", icon: LayoutGrid, filled: true },
     profile,
     funding,

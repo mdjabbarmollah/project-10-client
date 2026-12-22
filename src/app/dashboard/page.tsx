@@ -375,7 +375,7 @@ export default function DashboardHome() {
 
   if (!currentUser) return null;
   const isDonor = currentUser.role === "donor";
-  const canCreate = currentUser.status !== "blocked" && currentUser.role !== "volunteer";
+  const canCreate = currentUser.status !== "blocked";
   const mine = requests
     .filter((r) => r.requesterId === currentUser.id)
     .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())

@@ -14,11 +14,10 @@ export default function EditRequestPage() {
 
   const request = requests.find((r) => r.id === params.id);
   const canEdit =
-    currentUser.role === "admin" ||
-    (currentUser.role === "donor" && request?.requesterId === currentUser.id);
+    currentUser.role === "admin" || request?.requesterId === currentUser.id;
 
   return (
-    <RoleGuard allow={["admin", "donor"]}>
+    <RoleGuard allow={["admin", "donor", "volunteer"]}>
       <DashboardShell breadcrumb="Edit donation request" title="UPDATE A REQUEST">
         <h1 className="text-[32px] font-semibold tracking-[-0.035em] sm:text-[36px]">Edit donation request</h1>
         <p className="mt-2 text-[13px] text-muted">Update the details below and save your changes.</p>
