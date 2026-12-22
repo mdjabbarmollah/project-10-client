@@ -119,8 +119,6 @@ export function ChatbotWidget() {
 
   return (
     <>
-      {/* Keeps fixed assistant controls from covering page buttons on every route. */}
-      <div aria-hidden="true" className="h-24" />
 
       {/* Mobile edge tab */}
       <button

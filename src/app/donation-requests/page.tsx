@@ -150,7 +150,7 @@ export default function DonationRequestsPage() {
                         value={[r.recipientUpazila, r.recipientDistrict].filter(Boolean).join(", ") || "Location unavailable"}
                       />
 
-                      <div className="mt-4 grid grid-cols-2 gap-3">
+                      <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                         <InfoBlock icon={<CalendarDays size={14} aria-hidden="true" />} label="Date" value={formatDate(r.donationDate)} />
                         <InfoBlock icon={<Clock3 size={14} aria-hidden="true" />} label="Time" value={r.donationTime || "—"} />
                       </div>

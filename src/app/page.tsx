@@ -128,7 +128,7 @@ const CTA_BANNER_CSS = `
 .bb-cta__heading { margin: 14px 0 0; color: #FFFFFF; font-size: clamp(28px, 7.4cqw, 48px); font-weight: 600; line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance; }
 .bb-cta__accent { color: #F4735A; }
 .bb-cta__subtitle { margin: 12px 0 0; color: #D7C9CE; font-size: clamp(15px, 3.4cqw, 20px); font-weight: 400; line-height: 1.55; letter-spacing: 0; }
-.bb-cta__button { display: inline-flex; align-items: center; gap: 12px; height: clamp(62px, 12.5cqw, 84px); margin-top: 24px; padding: 0 10px 0 26px; border-radius: 999px; background: #F4735A; color: #12272B; font-size: clamp(17px, 3.9cqw, 25px); font-weight: 600; line-height: 1; letter-spacing: -0.005em; white-space: nowrap; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.28s ease, background-color 0.2s ease; }
+.bb-cta__button { display: inline-flex; align-items: center; gap: 8px; height: clamp(54px, 12.5cqw, 84px); max-width: 100%; margin-top: 24px; padding: 0 8px 0 18px; border-radius: 999px; background: #F4735A; color: #12272B; font-size: clamp(14px, 3.9cqw, 25px); font-weight: 600; line-height: 1.1; letter-spacing: -0.005em; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.28s ease, background-color 0.2s ease; }
 .bb-cta__button:hover { background: #F67E66; transform: translateY(-2px); box-shadow: 0 18px 38px -14px rgba(244, 115, 90, 0.55); }
 .bb-cta__button:active { transform: translateY(0) scale(0.985); }
 .bb-cta__button:focus-visible { outline: 3px solid #FFD9CE; outline-offset: 4px; }
@@ -143,6 +143,7 @@ const CTA_BANNER_CSS = `
   .bb-cta { padding: 20px 24px; }
   .bb-cta__banner { border-radius: 34px; padding-bottom: 36px; }
   .bb-cta__content { padding: 44px 44px 0; }
+  .bb-cta__button { gap: 12px; height: clamp(62px, 12.5cqw, 84px); padding: 0 10px 0 26px; font-size: clamp(17px, 3.9cqw, 25px); line-height: 1; white-space: nowrap; }
 }
 @media (min-width: 1024px) {
   .bb-cta { padding: 32px; }
@@ -324,7 +325,7 @@ export default function HomePage() {
       </section>
 
       {/* HOW IT WORKS — three steps (reference clone) */}
-      <section id="features" className="bg-white dark:bg-canvas">
+      <section id="how-it-works" className="bg-white dark:bg-canvas">
         <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
           <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#B0101E] dark:text-[#F4A7AF]">How it works</p>
           <h2 className="mt-4 max-w-[640px] text-[30px] font-bold leading-[1.12] tracking-[-0.03em] text-[#2F2F2F] dark:text-ink sm:text-[36px]">

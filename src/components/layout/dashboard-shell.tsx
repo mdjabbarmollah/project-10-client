@@ -250,7 +250,7 @@ export function DashboardShell({ children, breadcrumb, title }: { children: Reac
           )}
         </div>
 
-        <main className="animate-fade-up min-w-0 flex-1 px-4 pb-20 pt-4 sm:px-7 lg:px-10">
+        <main className="animate-fade-up min-w-0 flex-1 px-4 pb-28 pt-4 sm:px-7 sm:pb-20 lg:px-10">
           {title && <p className="section-label mb-3">{title}</p>}
           {children}
         </main>

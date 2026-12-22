@@ -16,7 +16,7 @@ function DetailRow({ label, children }: { label: string; children: ReactNode }) 
   return (
     <div className="grid gap-1.5 border-b border-[#F0E6E4] py-4 last:border-0 dark:border-line sm:grid-cols-[150px_1fr] sm:items-center">
       <span className="text-[13px] text-muted">{label}</span>
-      <div className="text-[14px] font-semibold text-ink">{children}</div>
+      <div className="min-w-0 break-words text-[14px] font-semibold text-ink">{children}</div>
     </div>
   );
 }
@@ -168,7 +168,7 @@ export default function ProfilePage() {
             {editing ? <Input value={form.name} onChange={(e) => set("name", e.target.value)} className="h-10 max-w-sm" /> : currentUser.name}
           </DetailRow>
           <DetailRow label="Email">
-            <span className="inline-flex items-center gap-2">{currentUser.email} <Lock size={13} className="text-muted" /></span>
+            <span className="inline-flex min-w-0 items-center gap-2 break-all">{currentUser.email} <Lock size={13} className="shrink-0 text-muted" /></span>
           </DetailRow>
           <DetailRow label="Avatar">
             {editing ? (

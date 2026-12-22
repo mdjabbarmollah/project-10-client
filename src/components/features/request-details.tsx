@@ -159,7 +159,7 @@ export function DonateConfirmModal({
       onClose={onClose}
       hideClose
       labelledBy="confirm-donation-title"
-      className="max-w-[440px] overflow-hidden rounded-[20px] bg-white p-0 shadow-pop dark:bg-surface"
+      className="max-w-[440px] rounded-[20px] bg-white p-0 shadow-pop dark:bg-surface"
     >
       {/* Slanted burgundy-magenta header */}
       <div

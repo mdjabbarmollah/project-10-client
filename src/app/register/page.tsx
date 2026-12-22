@@ -11,7 +11,7 @@ import { BLOOD_GROUPS, BloodGroup } from "@/lib/types";
 import { uploadAvatar } from "@/lib/upload";
 import { validateRegistration } from "@/lib/validation";
 
-const inputCls = "h-10 w-full rounded-lg border border-[#E7E2E2] bg-white px-3 text-[12px] text-[#2F2F2F] outline-none transition placeholder:text-[#A6A0A0] focus:border-[#102724] focus:ring-2 focus:ring-[#102724]/10";
+const inputCls = "h-10 w-full rounded-lg border border-[#E7E2E2] bg-white px-3 text-[12px] text-[#2F2F2F] outline-none transition placeholder:text-[#A6A0A0] focus:border-[#102724] focus:ring-2 focus:ring-[#102724]/10 dark:border-line dark:bg-canvas dark:text-ink dark:placeholder:text-muted/60 dark:focus:border-brand-500";
 
 export default function RegisterPage() {
   const { register } = useApp();
@@ -81,7 +81,7 @@ export default function RegisterPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-[#F0F1F3] px-4 py-10 dark:bg-canvas">
-      <div className="grid w-full max-w-[880px] overflow-hidden rounded-[22px] bg-white shadow-[0_20px_60px_rgba(20,30,35,0.12)] md:grid-cols-[42%_58%]">
+      <div className="grid w-full max-w-[880px] overflow-hidden rounded-[22px] bg-white shadow-[0_20px_60px_rgba(20,30,35,0.12)] dark:border dark:border-line dark:bg-surface md:grid-cols-[42%_58%]">
         {/* Left brand panel */}
         <aside className="relative flex min-h-[260px] flex-col overflow-hidden bg-[#0F2422] p-8 text-white md:min-h-[610px] md:p-9">
           <div
@@ -105,7 +105,7 @@ export default function RegisterPage() {
         </aside>
 
         {/* Right form panel */}
-        <main className="p-7 sm:p-9">
+        <main className="p-7 dark:bg-surface sm:p-9">
           <h2 className="text-[22px] font-extrabold tracking-[-0.03em] text-[#1F1F1F] dark:text-ink">Become a donor</h2>
           <p className="mt-1 text-[11px] text-[#777070] dark:text-muted">Fill in your details. You can update them later from your profile.</p>
 

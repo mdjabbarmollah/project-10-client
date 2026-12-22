@@ -24,7 +24,7 @@ export function Footer() {
         style={{ clipPath: "polygon(0 0, 100% 0, 100% 18%, 0 100%)" }}
       />
 
-      <div className="relative mx-auto max-w-[1440px] px-5 pb-9 pt-16 sm:px-8 sm:pt-20 lg:px-12">
+      <div className="relative mx-auto max-w-[1440px] px-5 pb-28 pt-16 sm:px-8 sm:pb-16 sm:pt-20 lg:px-12">
         <div className="grid gap-10 md:grid-cols-[1.7fr_1fr_1fr_1.2fr]">
           <div>
             <Logo inverted />

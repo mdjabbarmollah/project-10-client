@@ -34,13 +34,13 @@ export function TableSkeleton({ rows = 5, cols = 5, label = "Loading table" }: {
 }) {
   return (
     <div className="card overflow-hidden" role="status" aria-busy="true" aria-label={label}>
-      <div className="flex flex-wrap gap-6 border-b border-line bg-canvas px-4 py-3.5">
-        {Array.from({ length: cols }).map((_, i) => <Skeleton key={i} className="h-3 w-20" />)}
+      <div className="flex flex-wrap gap-3 border-b border-line bg-canvas px-4 py-3.5 sm:gap-6">
+        {Array.from({ length: cols }).map((_, i) => <Skeleton key={i} className="h-3 flex-1" />)}
       </div>
       {Array.from({ length: rows }).map((_, r) => (
-        <div key={r} className="flex items-center gap-6 border-b border-line px-4 py-4 last:border-0">
+        <div key={r} className="flex items-center gap-3 border-b border-line px-4 py-4 last:border-0 sm:gap-6">
           {Array.from({ length: cols }).map((_, c) => (
-            <Skeleton key={c} className={cn("h-3", c === 0 ? "w-40" : c === cols - 1 ? "ml-auto w-16" : "w-24")} />
+            <Skeleton key={c} className={cn("h-3 min-w-0 flex-1", c === 0 && "max-w-[160px]", c === cols - 1 && "ml-auto max-w-[64px]")} />
           ))}
         </div>
       ))}

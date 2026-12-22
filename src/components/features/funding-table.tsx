@@ -37,12 +37,12 @@ export function FundingTable({ fundings, loading, onGive }: {
           <div className="h-3 w-32 animate-pulse rounded bg-status-bg" />
         </div>
         {[0, 1, 2, 3].map((n) => (
-          <div key={n} className="flex items-center gap-6 border-b border-line px-4 py-5 last:border-0">
-            <div className="h-8 w-8 animate-pulse rounded-full bg-status-bg" />
-            <div className="h-3 w-40 animate-pulse rounded bg-status-bg" />
-            <div className="ml-auto h-3 w-20 animate-pulse rounded bg-status-bg" />
-            <div className="h-3 w-24 animate-pulse rounded bg-status-bg" />
-            <div className="h-3 w-28 animate-pulse rounded bg-status-bg" />
+          <div key={n} className="flex items-center gap-3 border-b border-line px-4 py-5 last:border-0 sm:gap-6">
+            <div className="h-8 w-8 shrink-0 animate-pulse rounded-full bg-status-bg" />
+            <div className="h-3 min-w-0 flex-1 animate-pulse rounded bg-status-bg" />
+            <div className="h-3 w-14 shrink-0 animate-pulse rounded bg-status-bg sm:w-20" />
+            <div className="hidden h-3 w-16 shrink-0 animate-pulse rounded bg-status-bg sm:block sm:w-24" />
+            <div className="hidden h-3 w-20 shrink-0 animate-pulse rounded bg-status-bg md:block sm:w-28" />
           </div>
         ))}
       </div>

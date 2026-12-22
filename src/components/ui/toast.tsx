@@ -21,12 +21,12 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={{ notify }}>
       {children}
-      <div className="fixed bottom-6 left-1/2 z-[200] flex -translate-x-1/2 flex-col items-center gap-2">
+      <div className="fixed bottom-28 left-1/2 z-[200] flex w-[calc(100vw-2rem)] max-w-md -translate-x-1/2 flex-col items-center gap-2 sm:bottom-6">
         {items.map((t) => (
-          <div key={t.id} className="animate-pop flex items-center gap-3 rounded-xl bg-toast-bg px-5 py-3 text-sm text-white shadow-pop">
-            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-brand-500"><Check size={12} /></span>
-            {t.message}
-            <button onClick={() => setItems((p) => p.filter((x) => x.id !== t.id))} className="ml-2 text-white/50 hover:text-white"><X size={14} /></button>
+          <div key={t.id} className="animate-pop flex w-full items-center gap-3 rounded-xl bg-toast-bg px-4 py-3 text-sm text-white shadow-pop sm:px-5">
+            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-500"><Check size={12} /></span>
+            <span className="min-w-0 break-words">{t.message}</span>
+            <button onClick={() => setItems((p) => p.filter((x) => x.id !== t.id))} aria-label="Dismiss notification" className="ml-auto shrink-0 text-white/50 hover:text-white"><X size={14} /></button>
           </div>
         ))}
       </div>
