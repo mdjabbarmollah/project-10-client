@@ -90,7 +90,7 @@ export function ChatbotWidget() {
 
     let answer = localAnswer(question);
     const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), 4000);
+    const timer = window.setTimeout(() => controller.abort(), 12000);
     try {
       const res = await fetch(`${API_URL}/ai/chat`, {
         method: "POST",
