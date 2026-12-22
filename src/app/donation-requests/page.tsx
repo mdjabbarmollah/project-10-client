@@ -2,7 +2,7 @@
 
 import { ArrowRight, CalendarDays, Clock3, MapPin } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Navbar } from "@/components/layout/navbar";
 import { useApp } from "@/components/providers";
 import { api } from "@/lib/api";
@@ -11,6 +11,20 @@ import { cn, formatDate } from "@/lib/utils";
 import { getDemoRequests } from "./demo-data";
 
 const PAGE_SIZE = 9;
+
+function InfoBlock({ icon, label, value }: { icon: ReactNode; label: string; value: string }) {
+  return (
+    <div className="flex items-center gap-2.5">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-[#FBECEE] text-[#9E1B3A] dark:bg-rose-500/15 dark:text-rose-300">
+        {icon}
+      </span>
+      <div className="min-w-0">
+        <p className="text-[9px] font-bold uppercase leading-none tracking-[0.15em] text-[#9A8F8F] dark:text-muted">{label}</p>
+        <p className="mt-1 truncate text-[12.5px] font-bold leading-tight text-[#1F1F1F] dark:text-ink">{value}</p>
+      </div>
+    </div>
+  );
+}
 
 export default function DonationRequestsPage() {
   const router = useRouter();
@@ -55,20 +69,20 @@ export default function DonationRequestsPage() {
 
       <main className="flex-1">
         {/* White header */}
-        <section className="border-b border-[#F0E9E9] bg-white dark:border-line dark:bg-surface">
-          <div className="mx-auto max-w-[1240px] px-6 py-12 sm:px-10 lg:py-14">
-            <div className="flex flex-wrap items-start justify-between gap-5">
+        <section className="bg-white dark:bg-surface">
+          <div className="mx-auto max-w-[1240px] px-6 pb-8 pt-10 sm:px-10 sm:pt-12">
+            <div className="flex flex-wrap items-center justify-between gap-5">
               <div>
-                <h1 className="text-[32px] font-bold leading-tight tracking-[-0.035em] text-[#2F2F2F] dark:text-ink sm:text-[40px]">
+                <h1 className="text-[32px] font-extrabold leading-tight tracking-[-0.035em] text-[#1F1F1F] dark:text-ink sm:text-[40px]">
                   Blood donation requests
                 </h1>
-                <p className="mt-2 text-[14px] text-[#6E6E6E] dark:text-muted">
+                <p className="mt-2.5 text-[14px] text-[#777070] dark:text-muted">
                   People waiting for a donor right now. Open a request to see the full details.
                 </p>
               </div>
-              <span className="inline-flex items-center gap-2 rounded-full bg-[#FFF3D6] px-4 py-2 text-[12px] font-semibold text-[#5C4A12] dark:bg-amber-500/15 dark:text-amber-200">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#E8A415]" />
-                {rows.length} pending requests
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#F9DEDB] px-4 py-2 text-[12px] font-semibold text-[#7E1D1D] dark:bg-rose-500/15 dark:text-rose-200">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#D4463F]" aria-hidden="true" />
+                {filtered.length} pending {filtered.length === 1 ? "request" : "requests"}
               </span>
             </div>
 
@@ -80,10 +94,10 @@ export default function DonationRequestsPage() {
                   onClick={() => { setFilter(group); setPage(1); }}
                   aria-pressed={filter === group}
                   className={cn(
-                    "h-10 min-w-[52px] rounded-full border px-5 text-[13px] font-semibold transition",
+                    "h-9 min-w-[46px] rounded-full border px-4 text-[12.5px] font-semibold transition focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[#8E1737]/20",
                     filter === group
-                      ? "border-[#B0101E] bg-[#B0101E] text-white"
-                      : "border-[#E6E0E0] bg-white text-[#3D3D3D] hover:border-[#B0101E] hover:text-[#B0101E] dark:border-line dark:bg-surface dark:text-ink dark:hover:border-coral dark:hover:text-coral"
+                      ? "border-[#8E1737] bg-[#8E1737] text-white"
+                      : "border-[#EFE6E6] bg-white text-[#3D3D3D] hover:border-[#8E1737] hover:text-[#8E1737] dark:border-line dark:bg-surface dark:text-ink dark:hover:border-[#F4A7AF] dark:hover:text-[#F4A7AF]"
                   )}
                 >
                   {group}
@@ -93,51 +107,69 @@ export default function DonationRequestsPage() {
           </div>
         </section>
 
-        {/* Warm cream request grid */}
-        <section className="bg-[#FDF5F3] dark:bg-canvas">
-          <div className="mx-auto max-w-[1240px] px-6 py-12 sm:px-10 lg:py-14">
+        {/* Warm pink request grid */}
+        <section className="bg-[#FDF4F3] dark:bg-canvas">
+          <div className="mx-auto max-w-[1240px] px-6 py-10 sm:px-10 sm:py-12">
             {rows.length === 0 ? (
               <div className="rounded-2xl border border-[#F0E6E4] bg-white px-6 py-20 text-center dark:border-line dark:bg-surface">
                 <p className="text-[16px] font-semibold text-[#2F2F2F] dark:text-ink">No pending requests right now</p>
                 <p className="mt-2 text-[13px] text-[#6E6E6E] dark:text-muted">When someone needs blood, their request will appear here.</p>
               </div>
             ) : (
-              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {rows.map((r) => (
-                  <article key={r.id} className="flex flex-col rounded-2xl border border-[#F0E6E4] bg-white p-6 shadow-[0_8px_24px_rgba(60,25,25,0.04)] transition hover:-translate-y-0.5 hover:shadow-[0_16px_32px_rgba(60,25,25,0.08)] dark:border-line dark:bg-surface">
-                    <div className="flex items-start justify-between">
-                      <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#B0101E] text-[16px] font-bold text-white">
-                        {r.bloodGroup}
-                      </span>
-                      <span className="rounded-full bg-[#FFF3D6] px-3 py-1 text-[11px] font-semibold text-[#5C4A12] dark:bg-amber-500/15 dark:text-amber-200">Pending</span>
+                  <article
+                    key={r.id}
+                    className="group flex flex-col overflow-hidden rounded-[20px] border border-[#F2E7E6] bg-white shadow-[0_12px_30px_rgba(110,30,55,0.10)] transition duration-200 hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(110,30,55,0.16)] dark:border-line dark:bg-surface"
+                  >
+                    {/* Maroon header */}
+                    <div className="relative overflow-hidden bg-gradient-to-br from-[#8E1636] via-[#7D1734] to-[#6A1B31] px-5 pb-8 pt-5">
+                      <span className="pointer-events-none absolute -bottom-10 -right-8 h-36 w-36 rounded-full bg-white/[0.06]" aria-hidden="true" />
+                      <span className="pointer-events-none absolute -bottom-16 right-10 h-32 w-32 rounded-full bg-white/[0.04]" aria-hidden="true" />
+                      <div className="relative flex items-start justify-between gap-3">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[9.5px] font-bold uppercase tracking-[0.14em] text-white/90">
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#F0A9A1]" aria-hidden="true" />
+                          Pending
+                        </span>
+                        <span className="flex h-11 min-w-[44px] items-center justify-center rounded-[12px] bg-white px-2.5 text-[16px] font-extrabold tracking-tight text-[#8E1636] shadow-sm">
+                          {r.bloodGroup}
+                        </span>
+                      </div>
+                      <p className="relative mt-6 text-[9.5px] font-bold uppercase tracking-[0.2em] text-white/65">Recipient</p>
+                      <h2 className="relative mt-1.5 truncate text-[20px] font-bold leading-tight tracking-tight text-white">{r.recipientName}</h2>
                     </div>
 
-                    <p className="mt-6 text-[10px] font-bold uppercase tracking-[0.16em] text-[#9B9B9B] dark:text-muted">Recipient</p>
-                    <h2 className="mt-1 text-[18px] font-bold tracking-tight text-[#2F2F2F] dark:text-ink">{r.recipientName}</h2>
+                    {/* White body with ticket notches */}
+                    <div className="relative flex flex-1 flex-col bg-white px-5 pb-5 pt-5 dark:bg-surface">
+                      <span className="pointer-events-none absolute -left-2.5 -top-2.5 h-5 w-5 rounded-full bg-[#FDF4F3] dark:bg-canvas" aria-hidden="true" />
+                      <span className="pointer-events-none absolute -right-2.5 -top-2.5 h-5 w-5 rounded-full bg-[#FDF4F3] dark:bg-canvas" aria-hidden="true" />
 
-                    <div className="mt-5 flex-1 space-y-3 text-[13px] text-[#6E6E6E] dark:text-muted">
-                      <p className="flex items-center gap-2">
-                        <MapPin size={14} className="shrink-0 text-[#B0101E]" />
-                        {[r.recipientUpazila, r.recipientDistrict].filter(Boolean).join(", ") || "Location unavailable"}
-                      </p>
-                      <p className="flex items-center gap-2"><CalendarDays size={14} className="shrink-0 text-[#B0101E]" /> {formatDate(r.donationDate)}</p>
-                      <p className="flex items-center gap-2"><Clock3 size={14} className="shrink-0 text-[#B0101E]" /> {r.donationTime}</p>
+                      <InfoBlock
+                        icon={<MapPin size={14} aria-hidden="true" />}
+                        label="Location"
+                        value={[r.recipientUpazila, r.recipientDistrict].filter(Boolean).join(", ") || "Location unavailable"}
+                      />
+
+                      <div className="mt-4 grid grid-cols-2 gap-3">
+                        <InfoBlock icon={<CalendarDays size={14} aria-hidden="true" />} label="Date" value={formatDate(r.donationDate)} />
+                        <InfoBlock icon={<Clock3 size={14} aria-hidden="true" />} label="Time" value={r.donationTime || "—"} />
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => view(r)}
+                        className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#16282F] text-[12.5px] font-bold text-white transition hover:bg-[#223B44] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[#16282F]/25 dark:bg-charcoal dark:hover:bg-charcoal-soft"
+                      >
+                        View details <ArrowRight size={14} aria-hidden="true" />
+                      </button>
                     </div>
-
-                    <button
-                      type="button"
-                      onClick={() => view(r)}
-                      className="mt-6 flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-[#B0101E] text-[13px] font-bold text-[#B0101E] transition hover:bg-[#B0101E] hover:text-white dark:border-[#F4A7AF] dark:text-[#F4A7AF] dark:hover:bg-[#B0101E] dark:hover:text-white"
-                    >
-                      View details <ArrowRight size={15} />
-                    </button>
                   </article>
                 ))}
               </div>
             )}
 
             {pages > 1 && (
-              <nav className="mt-12 flex flex-wrap items-center justify-center gap-2" aria-label="Pagination">
+              <nav className="mt-10 flex flex-wrap items-center justify-center gap-2" aria-label="Pagination">
                 {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
                   <button
                     key={n}
@@ -145,8 +177,8 @@ export default function DonationRequestsPage() {
                     onClick={() => setPage(n)}
                     aria-current={n === currentPage ? "page" : undefined}
                     className={cn(
-                      "h-10 w-10 rounded-lg text-[13px] font-semibold transition",
-                      n === currentPage ? "bg-[#B0101E] text-white" : "border border-[#E8E0DE] bg-white text-[#3D3D3D] hover:border-[#B0101E] hover:text-[#B0101E] dark:border-line dark:bg-surface dark:text-ink dark:hover:border-coral dark:hover:text-coral"
+                      "h-10 w-10 rounded-full text-[13px] font-semibold transition",
+                      n === currentPage ? "bg-[#8E1737] text-white" : "border border-[#E8E0DE] bg-white text-[#3D3D3D] hover:border-[#8E1737] hover:text-[#8E1737] dark:border-line dark:bg-surface dark:text-ink dark:hover:border-coral dark:hover:text-coral"
                     )}
                   >
                     {n}
@@ -156,7 +188,7 @@ export default function DonationRequestsPage() {
                   <button
                     type="button"
                     onClick={() => setPage(currentPage + 1)}
-                    className="h-10 rounded-lg border border-[#E8E0DE] bg-white px-4 text-[13px] font-semibold text-[#3D3D3D] transition hover:border-[#B0101E] hover:text-[#B0101E] dark:border-line dark:bg-surface dark:text-ink dark:hover:border-coral dark:hover:text-coral"
+                    className="h-10 rounded-full border border-[#E8E0DE] bg-white px-4 text-[13px] font-semibold text-[#3D3D3D] transition hover:border-[#8E1737] hover:text-[#8E1737] dark:border-line dark:bg-surface dark:text-ink dark:hover:border-coral dark:hover:text-coral"
                   >
                     Next
                   </button>
