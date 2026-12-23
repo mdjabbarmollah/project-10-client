@@ -3,7 +3,7 @@
 import { ChevronRight, HandCoins, Heart, Home, LayoutGrid, LogOut, Menu, Search, UserRound, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useApp } from "@/components/providers";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -17,14 +17,45 @@ export function Navbar() {
   const router = useRouter();
   const [menu, setMenu] = useState(false);
   const [dropdown, setDropdown] = useState(false);
+  const profileRef = useRef<HTMLDivElement>(null);
+  const profileButtonRef = useRef<HTMLButtonElement>(null);
+  const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
+  const mobileDrawerRef = useRef<HTMLDivElement>(null);
 
-  // Close overlays on route change or Escape.
+  // Close overlays on route change.
   useEffect(() => { setMenu(false); setDropdown(false); }, [pathname]);
+
   useEffect(() => {
     if (!menu && !dropdown) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setMenu(false); setDropdown(false); } };
+
+    // Outside pointerdown covers mouse and touch without blocking the clicked target.
+    const onPointerDown = (e: PointerEvent) => {
+      const target = e.target as Node;
+      if (dropdown && !profileRef.current?.contains(target)) setDropdown(false);
+      if (menu && !mobileMenuButtonRef.current?.contains(target) && !mobileDrawerRef.current?.contains(target)) setMenu(false);
+    };
+
+    // Escape closes the menu and returns focus to the button that opened it.
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (dropdown) profileButtonRef.current?.focus();
+      if (menu) mobileMenuButtonRef.current?.focus();
+      setMenu(false);
+      setDropdown(false);
+    };
+
+    // Crossing the md breakpoint must not leave an overlay stuck open.
+    const mq = window.matchMedia("(min-width: 768px)");
+    const onBreakpointChange = () => { setMenu(false); setDropdown(false); };
+
+    document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    mq.addEventListener("change", onBreakpointChange);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKey);
+      mq.removeEventListener("change", onBreakpointChange);
+    };
   }, [menu, dropdown]);
 
   function signOut() {
@@ -85,10 +116,12 @@ export function Navbar() {
           <ThemeToggle className={cn("text-white/80 hover:bg-white/10 hover:text-white", currentUser && "nav-motion-theme")} />
 
           {currentUser ? (
-            <div className="relative">
+            <div className="relative" ref={profileRef}>
               <button
-                onClick={() => setDropdown((v) => !v)}
+                ref={profileButtonRef}
+                onClick={() => { setDropdown((v) => !v); setMenu(false); }}
                 aria-expanded={dropdown}
+                aria-haspopup="menu"
                 aria-label="Open account menu"
                 className="nav-motion-account flex items-center gap-1.5 rounded-full bg-white/5 p-1 pr-2 ring-1 ring-white/25 transition hover:ring-white/60"
               >
@@ -100,7 +133,7 @@ export function Navbar() {
               </button>
 
               {dropdown && (
-                <div className="animate-pop absolute right-0 top-14 w-[320px] rounded-2xl border border-line bg-surface p-3 text-ink shadow-pop">
+                <div role="menu" className="animate-pop absolute right-0 top-14 w-[320px] rounded-2xl border border-line bg-surface p-3 text-ink shadow-pop">
                   <div className="flex items-center gap-3 border-b border-line px-2 pb-4">
                     <Avatar name={currentUser.name} src={currentUser.avatar} size="lg" className="bg-[#9C163D] text-white" />
                     <div className="min-w-0">
@@ -109,15 +142,15 @@ export function Navbar() {
                       <div className="mt-1.5">{roleChip}</div>
                     </div>
                   </div>
-                  <Link href="/dashboard" onClick={() => setDropdown(false)}
+                  <Link href="/dashboard" onClick={() => setDropdown(false)} role="menuitem"
                     className="mt-2 flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-charcoal transition hover:bg-mint dark:text-white">
                     <LayoutGrid size={17} /> Dashboard
                   </Link>
-                  <Link href="/dashboard/profile" onClick={() => setDropdown(false)}
+                  <Link href="/dashboard/profile" onClick={() => setDropdown(false)} role="menuitem"
                     className="mt-1 flex items-center gap-3 rounded-xl bg-mint px-3 py-3 text-sm font-semibold text-charcoal transition hover:brightness-95 dark:text-white">
                     <UserRound size={17} /> My Profile
                   </Link>
-                  <button onClick={signOut}
+                  <button onClick={signOut} role="menuitem"
                     className="mt-1 flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-charcoal transition hover:bg-mint dark:text-white">
                     <LogOut size={17} className="text-coral" /> Logout
                   </button>
@@ -140,7 +173,8 @@ export function Navbar() {
         <div className="flex items-center gap-1.5 md:hidden">
           <ThemeToggle className="text-white/80 hover:bg-white/10 hover:text-white" />
           <button
-            onClick={() => setMenu((v) => !v)}
+            ref={mobileMenuButtonRef}
+            onClick={() => { setMenu((v) => !v); setDropdown(false); }}
             aria-label={menu ? "Close menu" : "Open menu"}
             aria-expanded={menu}
             className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white transition hover:bg-white/20"
@@ -152,7 +186,7 @@ export function Navbar() {
 
       {/* Mobile drawer */}
       {menu && (
-        <div className="animate-fade-up border-t border-white/10 bg-charcoal px-5 pb-8 pt-5 md:hidden">
+        <div ref={mobileDrawerRef} className="animate-fade-up border-t border-white/10 bg-charcoal px-5 pb-8 pt-5 md:hidden">
           {currentUser ? (
             <>
               <div className="flex flex-wrap items-center gap-3 border-b border-white/10 pb-5">
