@@ -1,0 +1,315 @@
+/* Scoped animation layer for the "How it works" section only.
+   Static resting state matches the original section exactly. */
+
+.section {
+  position: relative;
+}
+
+.gridWrap {
+  position: relative;
+}
+
+/* Pre-trigger hidden state (only set after JS mount when motion is allowed). */
+[data-hiw-ready="true"][data-hiw-state="idle"] .eyebrow,
+[data-hiw-ready="true"][data-hiw-state="idle"] .subtitle,
+[data-hiw-ready="true"][data-hiw-state="idle"] .cardSlot {
+  opacity: 0;
+}
+[data-hiw-ready="true"][data-hiw-state="idle"] .cardSlot {
+  transform: translateY(26px);
+}
+[data-hiw-ready="true"][data-hiw-state="idle"] .word {
+  transform: translateY(110%);
+}
+
+/* Mask for the word-by-word headline rise; padding/margin keep descenders unclipped
+   without changing the heading's line box or layout. */
+.wordMask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.08em 0 0.14em;
+  margin: -0.08em 0 -0.14em;
+}
+.word {
+  display: inline-block;
+}
+
+/* One-time entrance timeline (seconds from intersection). */
+[data-hiw-state="playing"] .eyebrow {
+  animation: hiwFade 0.6s ease-out forwards;
+}
+[data-hiw-state="playing"] .word {
+  animation: hiwWordRise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--word-delay, 0s) forwards;
+}
+[data-hiw-state="playing"] .subtitle {
+  animation: hiwFade 0.7s ease-out 0.5s forwards;
+}
+[data-hiw-state="playing"] .cardSlot {
+  animation: hiwCardUp 0.7s cubic-bezier(0.2, 0.9, 0.25, 1.05) var(--card-delay, 0s) forwards;
+}
+
+/* Segmented flow layer: above card backgrounds (z-index 1), below icons (z-index 2).
+   Segments stop EDGE_PX (30px) short of every icon center, so nothing ever crosses an icon. */
+.segment {
+  position: absolute;
+  height: 2px;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+.segmentVisible {
+  opacity: 1;
+}
+.track {
+  position: absolute;
+  inset: 0;
+  border-top: 2px dashed #E7CDD3;
+}
+.progress {
+  position: absolute;
+  inset: 0;
+  background: #A3173F;
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 1;
+  will-change: transform;
+}
+.progressFilled {
+  animation: hiwProgressFill var(--segment-ms, 1300ms) linear forwards;
+}
+.progressFade {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.progressResetting {
+  animation: none !important;
+  transition: none !important;
+  transform: scaleX(0) !important;
+  opacity: 1 !important;
+}
+
+.drop {
+  position: absolute;
+  z-index: 2;
+  width: 22px;
+  height: 22px;
+  opacity: 0;
+  filter: drop-shadow(0 4px 6px rgba(163, 23, 63, 0.4));
+  will-change: transform, opacity;
+}
+.dropTravel {
+  animation: hiwDropTravel var(--segment-ms, 1300ms) linear forwards,
+             hiwDropIn 0.25s ease-out forwards;
+}
+.dropFadeOut {
+  animation: hiwDropTravel var(--segment-ms, 1300ms) linear forwards,
+             hiwDropOut 0.3s ease-out forwards;
+}
+
+/* Card + icon activation (transitions delayed until the drop reaches each icon). */
+.card {
+  transition:
+    border-color 0.45s ease var(--hiw-activate, 0s),
+    box-shadow 0.45s ease var(--hiw-activate, 0s),
+    transform 0.45s ease var(--hiw-activate, 0s);
+}
+.card:hover {
+  transition-delay: 0s;
+  transform: translateY(-3px) !important;
+}
+.card.cardActive {
+  border-color: #EBC4CE !important;
+  box-shadow: 0 10px 24px rgba(163, 23, 63, 0.12) !important;
+  transform: translateY(-3px) !important;
+}
+.card.cardActive:hover {
+  transform: translateY(-5px) !important;
+}
+
+.icon {
+  position: relative;
+  z-index: 3;
+  transition:
+    background-color 0.45s ease var(--hiw-activate, 0s),
+    color 0.45s ease var(--hiw-activate, 0s),
+    box-shadow 0.45s ease var(--hiw-activate, 0s);
+}
+.icon.iconActive {
+  background-color: #B0101F !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 8px 18px rgba(163, 23, 63, 0.32);
+}
+/* Hover wiggle on the icon circle; micro animations live on the inner icon span. */
+.card:hover .icon {
+  animation: hiwWiggle 0.6s cubic-bezier(0.3, 1.2, 0.5, 1);
+}
+
+.iconMicro {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.microPlusRun {
+  animation: hiwPlus 0.8s cubic-bezier(0.3, 1.4, 0.5, 1) forwards;
+}
+.microChatRun {
+  animation: hiwChatWobble 0.8s ease-in-out forwards;
+}
+.microHeartRun {
+  animation: hiwHeartbeat 2s ease-in-out forwards;
+}
+
+/* Ripple ring around the icon, replayed via React key on each arrival. */
+.ripple {
+  position: absolute;
+  inset: 0;
+  border: 2px solid #B0101F;
+  border-radius: 9999px;
+  opacity: 0;
+  pointer-events: none;
+}
+.rippleRun {
+  animation: hiwRipple 1.2s ease-out forwards;
+}
+
+/* Step 2 typing bubble. */
+.typingBubble {
+  position: absolute;
+  top: -10px;
+  right: -14px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 6px;
+  border: 1px solid #EBC4CE;
+  border-radius: 8px;
+  background: #FFFFFF;
+  opacity: 0;
+  pointer-events: none;
+}
+.typingRun {
+  animation: hiwBubble 1.6s ease-in-out forwards;
+}
+.typingDot {
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: #B0101F;
+}
+.typingRun .typingDot {
+  animation: hiwDot 0.5s ease-in-out var(--dot-delay, 0s) 3;
+}
+
+/* Step 3 burst dots. */
+.burstDot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 9999px;
+  background: #B0101F;
+  opacity: 0;
+  pointer-events: none;
+}
+.burstRun {
+  animation: hiwBurst 0.9s ease-out 0.1s forwards;
+}
+
+@keyframes hiwFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes hiwWordRise {
+  from { transform: translateY(110%); }
+  to { transform: translateY(0); }
+}
+@keyframes hiwCardUp {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes hiwProgressFill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes hiwDropTravel {
+  from { transform: translateX(0); }
+  to { transform: translateX(var(--hiw-travel, 0px)); }
+}
+@keyframes hiwDropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes hiwDropOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes hiwWiggle {
+  0% { transform: rotate(0) scale(1); }
+  35% { transform: rotate(-16deg) scale(1.15); }
+  70% { transform: rotate(12deg) scale(1.15); }
+  100% { transform: rotate(0) scale(1); }
+}
+@keyframes hiwPlus {
+  from { transform: rotate(-180deg) scale(0.3); }
+  to { transform: rotate(0deg) scale(1); }
+}
+@keyframes hiwChatWobble {
+  0% { transform: rotate(0) scale(1); }
+  25% { transform: rotate(-14deg) scale(1.1); }
+  55% { transform: rotate(10deg) scale(1.15); }
+  80% { transform: rotate(-4deg) scale(1.05); }
+  100% { transform: rotate(0) scale(1); }
+}
+@keyframes hiwHeartbeat {
+  0% { transform: scale(1); }
+  18% { transform: scale(1.35); }
+  34% { transform: scale(1.05); }
+  50% { transform: scale(1); }
+  68% { transform: scale(1.35); }
+  84% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+@keyframes hiwRipple {
+  from { transform: scale(1); opacity: 0.7; }
+  to { transform: scale(2.2); opacity: 0; }
+}
+@keyframes hiwBubble {
+  0% { opacity: 0; transform: translateY(4px) scale(0.85); }
+  12% { opacity: 1; transform: translateY(0) scale(1); }
+  82% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-4px) scale(0.9); }
+}
+@keyframes hiwDot {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes hiwBurst {
+  from {
+    transform: translate(calc(var(--dx, 0) * 14px), calc(var(--dy, 0) * 14px)) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translate(calc(var(--dx, 0) * 42px), calc(var(--dy, 0) * 42px)) scale(0);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section *,
+  .section *::before,
+  .section *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  [data-hiw-ready="true"][data-hiw-state="idle"] .eyebrow,
+  [data-hiw-ready="true"][data-hiw-state="idle"] .subtitle,
+  [data-hiw-ready="true"][data-hiw-state="idle"] .cardSlot,
+  [data-hiw-ready="true"][data-hiw-state="idle"] .word {
+    opacity: 1;
+    transform: none;
+  }
+}

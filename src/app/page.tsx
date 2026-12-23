@@ -4,6 +4,7 @@ import { ArrowRight, Heart, HeartPulse, Mail, MessageCircle, Phone, Plus, Send }
 import Link from "next/link";
 import { useState } from "react";
 import { HomeFeatures } from "@/components/features/home-features";
+import { HowItWorksMotion } from "@/components/features/how-it-works-motion";
 import { PublicLayout } from "@/components/layout/public-layout";
 import { useApp } from "@/components/providers";
 import { Button } from "@/components/ui/button";
@@ -95,24 +96,6 @@ function HeroContent() {
     </div>
   );
 }
-
-const STEPS = [
-  {
-    icon: <Plus size={16} strokeWidth={2} />,
-    title: "Create a request",
-    text: "Add the patient, hospital, blood group and date. It goes live to matching donors straight away.",
-  },
-  {
-    icon: <MessageCircle size={16} strokeWidth={2} />,
-    title: "A donor responds",
-    text: "A donor nearby confirms with one tap. The request moves to in progress and shows who is coming.",
-  },
-  {
-    icon: <Heart size={16} strokeWidth={2} />,
-    title: "Donate and close the loop",
-    text: "After the donation, mark it done. The record stays on your dashboard for next time.",
-  },
-];
 
 // Who can receive blood from each donor group (ABO + Rh compatibility).
 const MATCHES = [
@@ -325,9 +308,9 @@ const CTA_MOTION_CSS = `
 .cta-motion-ripple { opacity: 0; transform-box: fill-box; transform-origin: center; animation: cta-motion-ripple-out 3.6s ease-out infinite; }
 .cta-motion-drip { opacity: 0; animation: cta-motion-drip-fall 3.6s ease-in infinite; }
 .cta-motion-drip--compact { animation-name: cta-motion-drip-fall-compact; }
-.cta-motion-ecg-pulse { opacity: 0; filter: drop-shadow(0 0 6px rgba(244, 115, 90, 0.55)); animation: cta-motion-ecg-sweep 3.2s linear infinite; }
-.cta-motion-ecg-cap { opacity: 0; animation: cta-motion-ecg-cap-in 3.2s ease-in-out infinite; }
-.cta-motion-ecg-cap--end { animation-delay: 1.6s; }
+.cta-motion-ecg-pulse { opacity: 0; filter: drop-shadow(0 0 6px rgba(244, 115, 90, 0.55)); animation: cta-motion-ecg-sweep 6.4s linear infinite; }
+.cta-motion-ecg-cap { opacity: 0; animation: cta-motion-ecg-cap-in 6.4s ease-in-out infinite; }
+.cta-motion-ecg-cap--end { animation-delay: 3.2s; }
 .cta-motion-button-sheen { position: absolute; top: -25%; bottom: -25%; left: 0; width: 44%; border-radius: inherit; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent); pointer-events: none; opacity: 0; transform: translateX(-160%) skewX(-18deg); animation: cta-motion-sheen 4.8s ease-in-out infinite; }
 @keyframes cta-motion-fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes cta-motion-heartbeat { 0%, 100% { transform: scale(1); } 14% { transform: scale(1.14); } 28% { transform: scale(1); } 42% { transform: scale(1.09); } 56% { transform: scale(1); } }
@@ -457,27 +440,7 @@ export default function HomePage() {
       </section>
 
       {/* HOW IT WORKS — three steps (reference clone) */}
-      <section id="how-it-works" className="bg-white dark:bg-canvas">
-        <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#B0101E] dark:text-[#F4A7AF]">How it works</p>
-          <h2 className="mt-4 max-w-[640px] text-[30px] font-bold leading-[1.12] tracking-[-0.03em] text-[#2F2F2F] dark:text-ink sm:text-[36px]">
-            Three steps from request to rescue
-          </h2>
-          <p className="mt-4 max-w-[640px] text-[13px] leading-relaxed text-[#6E6E6E] dark:text-muted">
-            No phone tag, no scrolling through group chats. One clear flow for the people who need blood and the people who can give it.
-          </p>
-
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {STEPS.map((step) => (
-              <article key={step.title} className="rounded-xl border border-[#EFE9E9] bg-white p-6 transition hover:-translate-y-0.5 hover:shadow-soft dark:border-line dark:bg-surface">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FDECEC] text-[#B0101E] dark:bg-rose-500/15 dark:text-rose-300">{step.icon}</span>
-                <h3 className="mt-5 text-[14px] font-bold text-[#2F2F2F] dark:text-ink">{step.title}</h3>
-                <p className="mt-2 text-[12px] leading-relaxed text-[#6E6E6E] dark:text-muted">{step.text}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      <HowItWorksMotion />
 
       {/* KNOW YOUR MATCH — blood compatibility */}
       <section className="bg-white dark:bg-canvas">
