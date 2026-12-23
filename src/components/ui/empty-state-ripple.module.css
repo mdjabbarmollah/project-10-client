@@ -1,0 +1,111 @@
+/* Motion-only styles for the "/search" "No search yet" empty state. */
+
+.card {
+  animation: cardEnter 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.title {
+  animation: textEnter 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s both;
+}
+
+.helper {
+  animation: textEnter 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both;
+}
+
+.ring {
+  will-change: transform;
+  animation: ripple 3s ease-out infinite both;
+}
+
+.ringDelay1 {
+  animation-delay: 1s;
+}
+
+.ringDelay2 {
+  animation-delay: 2s;
+}
+
+.heartbeat {
+  will-change: transform;
+  animation: heartbeat 2.4s ease-in-out infinite;
+}
+
+/* Uses the independent `translate` property so the dots' Tailwind `transform`
+   positioning stays intact while they float. */
+.dot {
+  will-change: translate;
+  animation: dotFloat 3s ease-in-out infinite;
+}
+
+.dotDelay1 {
+  animation-delay: 1s;
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes textEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fadeOnly {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ripple {
+  from {
+    transform: scale(0.55);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  15% { transform: scale(1.1); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.07); }
+  100% { transform: scale(1); }
+}
+
+@keyframes dotFloat {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring,
+  .heartbeat,
+  .dot {
+    animation: none;
+  }
+
+  .ring {
+    opacity: 0.6;
+  }
+
+  .card,
+  .title,
+  .helper {
+    animation-name: fadeOnly;
+  }
+}

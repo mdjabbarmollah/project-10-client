@@ -41,9 +41,7 @@ export function Navbar() {
         aria-current={active ? "page" : undefined}
         className={cn(
           "rounded-lg px-2.5 py-1.5 text-[12px] font-semibold transition-all duration-200",
-          active
-            ? "bg-white/10 text-white"
-            : "text-white/70 hover:bg-white/10 hover:text-white hover:shadow-[0_0_14px_rgba(255,255,255,0.12)]"
+          currentUser ? "nav-motion-link" : active ? "bg-white/10 text-white" : "text-white/70 hover:bg-white/10 hover:text-white hover:shadow-[0_0_14px_rgba(255,255,255,0.12)]"
         )}>
         {label}
       </Link>
@@ -57,14 +55,14 @@ export function Navbar() {
   );
 
   return (
-    <header className="sticky top-0 z-50 bg-[#102724] text-white shadow-[0_4px_20px_rgba(0,0,0,0.18)]">
+    <header className={cn("sticky top-0 z-50 bg-[#102724] text-white shadow-[0_4px_20px_rgba(0,0,0,0.18)]", currentUser && "nav-motion-bar")}>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 w-[46%] bg-gradient-to-r from-[#A6103B] to-[#7A0E32]"
+        className={cn("pointer-events-none absolute inset-y-0 left-0 w-[46%] bg-gradient-to-r from-[#A6103B] to-[#7A0E32]", currentUser && "nav-motion-slant")}
         style={{ clipPath: "polygon(0 0, 78% 0, 100% 100%, 0 100%)" }}
       />
       <div className="relative mx-auto flex h-[74px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
-        <div className="rounded-xl bg-white px-3 py-1.5 shadow-sm"><Logo onLight /></div>
+        <div className="rounded-xl bg-white px-3 py-1.5 shadow-sm"><Logo onLight badgeClassName={currentUser ? "nav-motion-logo" : undefined} /></div>
 
         {/* Desktop navigation */}
         <nav className="hidden items-center gap-5 md:flex lg:gap-7">
@@ -84,7 +82,7 @@ export function Navbar() {
 
         {/* Desktop actions */}
         <div className="hidden items-center gap-3 md:flex">
-          <ThemeToggle className="text-white/80 hover:bg-white/10 hover:text-white" />
+          <ThemeToggle className={cn("text-white/80 hover:bg-white/10 hover:text-white", currentUser && "nav-motion-theme")} />
 
           {currentUser ? (
             <div className="relative">
@@ -92,9 +90,12 @@ export function Navbar() {
                 onClick={() => setDropdown((v) => !v)}
                 aria-expanded={dropdown}
                 aria-label="Open account menu"
-                className="flex items-center gap-1.5 rounded-full bg-white/5 p-1 pr-2 ring-1 ring-white/25 transition hover:ring-white/60"
+                className="nav-motion-account flex items-center gap-1.5 rounded-full bg-white/5 p-1 pr-2 ring-1 ring-white/25 transition hover:ring-white/60"
               >
-                <Avatar name={currentUser.name} src={currentUser.avatar} size="sm" className="bg-[#9C163D] text-white ring-1 ring-white/25" />
+                <span className="relative inline-flex">
+                  <Avatar name={currentUser.name} src={currentUser.avatar} size="sm" className="bg-[#9C163D] text-white ring-1 ring-white/25" />
+                  <span className="nav-motion-online" aria-hidden="true" />
+                </span>
                 <ChevronRight size={14} className={cn("text-white/80 transition-transform", dropdown && "rotate-90")} />
               </button>
 

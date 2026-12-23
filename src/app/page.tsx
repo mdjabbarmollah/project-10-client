@@ -9,6 +9,7 @@ import { useApp } from "@/components/providers";
 import { Button } from "@/components/ui/button";
 import { Input, Textarea } from "@/components/ui/field";
 import { useToast } from "@/components/ui/toast";
+import { cn } from "@/lib/utils";
 
 const DONOR_AVATARS = [
   { initials: "AR", className: "bg-[#1E3A37] text-white" },
@@ -46,34 +47,48 @@ function HeroCurve({ mobile = false }: { mobile?: boolean }) {
   );
 }
 
+const HERO_DROPS = [
+  { className: "hero-motion-drop--1", size: [26, 30], opacity: 0.55 },
+  { className: "hero-motion-drop--2", size: [18, 22], opacity: 0.5 },
+  { className: "hero-motion-drop--3", size: [22, 26], opacity: 0.45 },
+];
+
 function HeroContent() {
   return (
-    <div className="animate-fade-up">
-      <div className="inline-flex items-center gap-2 rounded-full bg-mint px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-charcoal dark:text-white sm:text-[11px]">
-        <span className="h-1.5 w-1.5 rounded-full bg-coral" /> Blood donation, made simple
+    <div>
+      <div className="hero-motion-pill inline-flex items-center gap-2 rounded-full bg-mint px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-charcoal dark:text-white sm:text-[11px]">
+        <span className="hero-motion-pill-dot h-1.5 w-1.5 rounded-full bg-coral" /> Blood donation, made simple
       </div>
       <h1 className="mt-7 text-[38px] font-bold leading-[1.06] tracking-[-0.04em] text-[#38383B] dark:text-ink sm:text-[52px] lg:text-[62px]">
-        Save Life<br /><span className="text-dark-red dark:text-[#F4A7AF]">Donate Blood</span>
+        <span className="hero-motion-line hero-motion-line--1"><span className="hero-motion-line-inner">Save Life</span></span>
+        <span className="hero-motion-line hero-motion-line--2"><span className="hero-motion-line-inner text-dark-red dark:text-[#F4A7AF]">Donate Blood</span></span>
       </h1>
-      <p className="mt-6 max-w-[520px] text-[14px] leading-[1.7] text-[#5E6175] dark:text-muted sm:text-[15px]">
+      <p className="hero-motion-lead mt-6 max-w-[520px] text-[14px] leading-[1.7] text-[#5E6175] dark:text-muted sm:text-[15px]">
         Every drop you give is a chance at another tomorrow. Find a donor near you or post a request and let the community step up.
       </p>
-      <div className="mt-8 flex flex-wrap items-center gap-3">
+      <div className="hero-motion-cta mt-8 flex flex-wrap items-center gap-3">
         <Link href="/register">
-          <Button size="lg" className="h-12 rounded-full bg-charcoal px-7 text-white shadow-lg hover:bg-charcoal-soft">Join as a donor <ArrowRight size={16} /></Button>
+          <Button size="lg" className="hero-motion-primary h-12 rounded-full bg-charcoal px-7 text-white shadow-lg hover:bg-charcoal-soft">Join as a donor <ArrowRight size={16} className="hero-motion-arrow" /></Button>
         </Link>
         <Link href="/search">
-          <Button size="lg" variant="outline" className="h-12 rounded-full border-charcoal px-7 text-charcoal hover:border-dark-red hover:text-dark-red dark:border-white/35 dark:text-white dark:hover:text-coral">Search donors</Button>
+          <Button size="lg" variant="outline" className="hero-motion-secondary h-12 rounded-full border-charcoal px-7 text-charcoal hover:border-dark-red hover:text-dark-red dark:border-white/35 dark:text-white dark:hover:text-coral">Search donors</Button>
         </Link>
       </div>
       <div className="mt-10 flex items-center gap-4">
         <div className="flex -space-x-2">
           {DONOR_AVATARS.map((a) => (
-            <span key={a.initials} className={`flex h-9 w-9 items-center justify-center rounded-full text-[10px] font-bold ring-2 ring-white dark:ring-surface ${a.className}`}>{a.initials}</span>
+            <span key={a.initials} className={cn("hero-motion-avatar flex h-9 w-9 items-center justify-center rounded-full text-[10px] font-bold ring-2 ring-white dark:ring-surface", a.className)}>{a.initials}</span>
           ))}
         </div>
         <div>
-          <p className="text-[12px] font-bold text-charcoal dark:text-ink">4,000+ Active Donors</p>
+          <p className="text-[12px] font-bold text-charcoal dark:text-ink" aria-label="4,000+ Active Donors">
+            <span className="hero-motion-roll-window" aria-hidden="true">
+              <span className="hero-motion-roll-digits">
+                {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => <span key={n}>{n}</span>)}
+              </span>
+            </span>
+            <span aria-hidden="true">,000+ Active Donors</span>
+          </p>
           <p className="text-[11px] text-[#5E6175] dark:text-muted">Ready to help when it matters most.</p>
         </div>
       </div>
@@ -115,6 +130,12 @@ const MATCHES = [
 const CTA_DROP_PATH =
   "M0 -79 C8.5 -61.5 38.5 -33.5 43.5 10.5 A43.5 43.5 0 1 1 -43.5 10.5 C-38.5 -33.5 -8.5 -61.5 0 -79 Z";
 
+// Small falling drip used by the CTA motion layer (scaled from the main drop).
+const CTA_MOTION_DRIP_PATH =
+  "M0 -10.27 C1.11 -8 5.01 -4.36 5.66 1.37 A5.66 5.66 0 1 1 -5.66 1.37 C-5.01 -4.36 -1.11 -8 0 -10.27 Z";
+const CTA_MOTION_DRIP_PATH_COMPACT =
+  "M0 -4.35 C0.47 -3.38 2.12 -1.84 2.39 0.58 A2.39 2.39 0 1 1 -2.39 0.58 C-2.12 -1.84 -0.47 -3.38 0 -4.35 Z";
+
 // Everything is scoped under .bb-cta so the section is a self-contained, pixel-exact clone.
 // From 900px of container width the whole banner scales as one unit with the reference's 1472:550 ratio.
 const CTA_BANNER_CSS = `
@@ -128,7 +149,7 @@ const CTA_BANNER_CSS = `
 .bb-cta__heading { margin: 14px 0 0; color: #FFFFFF; font-size: clamp(28px, 7.4cqw, 48px); font-weight: 600; line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance; }
 .bb-cta__accent { color: #F4735A; }
 .bb-cta__subtitle { margin: 12px 0 0; color: #D7C9CE; font-size: clamp(15px, 3.4cqw, 20px); font-weight: 400; line-height: 1.55; letter-spacing: 0; }
-.bb-cta__button { display: inline-flex; align-items: center; gap: 8px; height: clamp(54px, 12.5cqw, 84px); max-width: 100%; margin-top: 24px; padding: 0 8px 0 18px; border-radius: 999px; background: #F4735A; color: #12272B; font-size: clamp(14px, 3.9cqw, 25px); font-weight: 600; line-height: 1.1; letter-spacing: -0.005em; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.28s ease, background-color 0.2s ease; }
+.bb-cta__button { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 8px; height: clamp(54px, 12.5cqw, 84px); max-width: 100%; margin-top: 24px; padding: 0 8px 0 18px; border-radius: 999px; background: #F4735A; color: #12272B; font-size: clamp(14px, 3.9cqw, 25px); font-weight: 600; line-height: 1.1; letter-spacing: -0.005em; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.28s ease, background-color 0.2s ease; }
 .bb-cta__button:hover { background: #F67E66; transform: translateY(-2px); box-shadow: 0 18px 38px -14px rgba(244, 115, 90, 0.55); }
 .bb-cta__button:active { transform: translateY(0) scale(0.985); }
 .bb-cta__button:focus-visible { outline: 3px solid #FFD9CE; outline-offset: 4px; }
@@ -154,12 +175,12 @@ const CTA_BANNER_CSS = `
   .bb-cta__ecg--desktop { z-index: 1; }
   .bb-cta__art--compact, .bb-cta__ecg--compact { display: none; }
   .bb-cta__content { position: absolute; inset: 0; padding: 0; }
-  .bb-cta__eyebrow { position: absolute; left: 6.7822cqw; top: 7.1784cqw; display: flex; align-items: flex-start; gap: 0; height: 1.90217cqw; font-size: 1.39266cqw; line-height: 1; letter-spacing: 0.15em; white-space: nowrap; }
+  .bb-cta__eyebrow { position: absolute; left: 6.7822cqw; top: 5.1631cqw; display: flex; align-items: flex-start; gap: 0; height: 1.90217cqw; font-size: 1.39266cqw; line-height: 1; letter-spacing: 0.15em; white-space: nowrap; }
   .bb-cta__heart { width: 1.90217cqw; height: 1.90217cqw; }
   .bb-cta__eyebrow-text { position: relative; top: 0.2774cqw; margin-left: 1.3021cqw; }
-  .bb-cta__heading { position: absolute; left: 6.65761cqw; top: 11.48098cqw; margin: 0; font-size: 4.34783cqw; line-height: 1; letter-spacing: -0.035em; white-space: nowrap; text-wrap: nowrap; }
-  .bb-cta__subtitle { position: absolute; left: 6.59076cqw; top: 17.9008cqw; margin: 0; max-width: none; font-size: 1.7663cqw; line-height: 1; letter-spacing: 0.002em; white-space: nowrap; }
-  .bb-cta__button { position: absolute; left: 6.52174cqw; top: 23.50543cqw; height: 7.33696cqw; margin: 0; gap: 1.3784cqw; padding: 0 2.58152cqw 0 3.80435cqw; font-size: 1.7663cqw; line-height: 1; letter-spacing: -0.005em; }
+  .bb-cta__heading { position: absolute; left: 6.65761cqw; top: 9.1033cqw; margin: 0; font-size: 4.34783cqw; line-height: 1; letter-spacing: -0.035em; white-space: nowrap; text-wrap: nowrap; }
+  .bb-cta__subtitle { position: absolute; left: 6.59076cqw; top: 15.3544cqw; margin: 0; max-width: none; font-size: 1.7663cqw; line-height: 1; letter-spacing: 0.002em; white-space: nowrap; }
+  .bb-cta__button { position: absolute; left: 6.52174cqw; top: 19.83696cqw; height: 6.25cqw; margin: 0; gap: 1.3784cqw; padding: 0 2.58152cqw 0 3.80435cqw; font-size: 1.7663cqw; line-height: 1; letter-spacing: -0.005em; }
   .bb-cta__button-label { transform: translateY(0.058em); }
   .bb-cta__button-icon { width: 2.6154em; height: 2.6154em; }
   .bb-cta__button-arrow { width: 0.92308em; height: 0.84615em; }
@@ -171,13 +192,30 @@ const CTA_BANNER_CSS = `
 `;
 
 // Desktop artwork for the CTA banner: concentric rings, filled disc and coral drop on the right.
+// Motion-only layers (halo, extra rings, drip, ripple) have opacity 0 at rest so the static design is unchanged.
 function CtaArtwork() {
   return (
     <svg className="bb-cta__art--desktop" viewBox="0 0 1472 550" aria-hidden="true">
-      <circle cx="1232" cy="274" r="340" fill="none" stroke="#7A1233" strokeWidth="3" />
-      <circle cx="1232" cy="274" r="250" fill="none" stroke="#7A1233" strokeWidth="3" />
-      <circle cx="1232" cy="274" r="160" fill="#7A1233" />
-      <path d={CTA_DROP_PATH} transform="translate(1232 274)" fill="#F4735A" />
+      <defs>
+        <radialGradient id="cta-motion-halo-grad">
+          <stop offset="0%" stopColor="#F4735A" stopOpacity="0.38" />
+          <stop offset="55%" stopColor="#9C1230" stopOpacity="0.18" />
+          <stop offset="100%" stopColor="#4A0A1E" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <circle className="cta-motion-ring-outer" cx="1232" cy="274" r="396" fill="none" stroke="#7A1233" strokeWidth="2" />
+      <circle className="cta-motion-ring" cx="1232" cy="274" r="340" fill="none" stroke="#7A1233" strokeWidth="3" />
+      <circle className="cta-motion-ring cta-motion-ring--delay" cx="1232" cy="274" r="250" fill="none" stroke="#7A1233" strokeWidth="3" />
+      <circle className="cta-motion-ring-dashed" cx="1232" cy="274" r="288" fill="none" stroke="#A8324F" strokeWidth="2" strokeDasharray="7 13" />
+      <circle className="cta-motion-halo" cx="1232" cy="274" r="225" fill="url(#cta-motion-halo-grad)" />
+      <circle className="cta-motion-disc" cx="1232" cy="274" r="160" fill="#7A1233" />
+      <circle className="cta-motion-ripple" cx="1232" cy="274" r="160" fill="none" stroke="#F4735A" strokeWidth="2.5" />
+      <g transform="translate(1232 274)">
+        <path className="cta-motion-drop" d={CTA_DROP_PATH} fill="#F4735A" />
+      </g>
+      <g transform="translate(1232 96)">
+        <path className="cta-motion-drip" d={CTA_MOTION_DRIP_PATH} fill="#F4735A" />
+      </g>
     </svg>
   );
 }
@@ -187,9 +225,22 @@ function CtaEcgDesktop() {
   return (
     <svg className="bb-cta__ecg--desktop" viewBox="0 0 1472 550" preserveAspectRatio="none" aria-hidden="true">
       <path
-        d="M0 466 H462.3 L495.3 430.4 L529.4 497.2 L562.4 442.1 L585.6 466 H1472"
+        d="M0 462 H600 L632 420 L666 496 L698 436 L722 462 H1472"
         fill="none"
         stroke="#7A1233"
+        strokeWidth="4"
+        strokeLinecap="butt"
+        strokeLinejoin="miter"
+      />
+      <path className="cta-motion-ecg-cap" d="M0 462 H196" fill="none" stroke="#F4735A" strokeWidth="4" />
+      <path className="cta-motion-ecg-cap cta-motion-ecg-cap--end" d="M1400 462 H1472" fill="none" stroke="#F4735A" strokeWidth="4" />
+      <path
+        className="cta-motion-ecg-pulse"
+        d="M0 462 H600 L632 420 L666 496 L698 436 L722 462 H1472"
+        pathLength="1000"
+        strokeDasharray="110 1000"
+        fill="none"
+        stroke="#F4735A"
         strokeWidth="4"
         strokeLinecap="butt"
         strokeLinejoin="miter"
@@ -202,10 +253,26 @@ function CtaEcgDesktop() {
 function CtaArtworkCompact() {
   return (
     <svg className="bb-cta__art--compact" viewBox="0 0 360 260" aria-hidden="true">
-      <circle cx="180" cy="130" r="120" fill="none" stroke="#7A1233" strokeWidth="2.4" />
-      <circle cx="180" cy="130" r="88" fill="none" stroke="#7A1233" strokeWidth="2.4" />
-      <circle cx="180" cy="130" r="56" fill="#7A1233" />
-      <path d={CTA_DROP_PATH} transform="translate(180 130) scale(0.38)" fill="#F4735A" />
+      <defs>
+        <radialGradient id="cta-motion-halo-grad-compact">
+          <stop offset="0%" stopColor="#F4735A" stopOpacity="0.38" />
+          <stop offset="55%" stopColor="#9C1230" stopOpacity="0.18" />
+          <stop offset="100%" stopColor="#4A0A1E" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <circle className="cta-motion-ring-outer" cx="180" cy="130" r="148" fill="none" stroke="#7A1233" strokeWidth="1.6" />
+      <circle className="cta-motion-ring" cx="180" cy="130" r="120" fill="none" stroke="#7A1233" strokeWidth="2.4" />
+      <circle className="cta-motion-ring cta-motion-ring--delay" cx="180" cy="130" r="88" fill="none" stroke="#7A1233" strokeWidth="2.4" />
+      <circle className="cta-motion-ring-dashed" cx="180" cy="130" r="104" fill="none" stroke="#A8324F" strokeWidth="1.6" strokeDasharray="4 8" />
+      <circle className="cta-motion-halo" cx="180" cy="130" r="78" fill="url(#cta-motion-halo-grad-compact)" />
+      <circle className="cta-motion-disc" cx="180" cy="130" r="56" fill="#7A1233" />
+      <circle className="cta-motion-ripple" cx="180" cy="130" r="56" fill="none" stroke="#F4735A" strokeWidth="1.8" />
+      <g transform="translate(180 130) scale(0.38)">
+        <path className="cta-motion-drop" d={CTA_DROP_PATH} fill="#F4735A" />
+      </g>
+      <g transform="translate(180 46)">
+        <path className="cta-motion-drip cta-motion-drip--compact" d={CTA_MOTION_DRIP_PATH_COMPACT} fill="#F4735A" />
+      </g>
     </svg>
   );
 }
@@ -222,9 +289,65 @@ function CtaEcgCompact() {
         strokeLinejoin="miter"
         vectorEffect="non-scaling-stroke"
       />
+      <path className="cta-motion-ecg-cap" d="M0 10 H70" fill="none" stroke="#F4735A" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
+      <path className="cta-motion-ecg-cap cta-motion-ecg-cap--end" d="M740 10 H800" fill="none" stroke="#F4735A" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
+      <path
+        className="cta-motion-ecg-pulse"
+        d="M0 10 H430 L448 3 L470 17 L488 6 L504 10 H800"
+        pathLength="1000"
+        strokeDasharray="110 1000"
+        fill="none"
+        stroke="#F4735A"
+        strokeWidth="2.5"
+        strokeLinejoin="miter"
+        vectorEffect="non-scaling-stroke"
+      />
     </svg>
   );
 }
+
+// Pure-CSS motion layer for the Join BloodBridge CTA.
+// Every new class and keyframe is prefixed cta-motion-; all animations return to the
+// exact static resting state, and prefers-reduced-motion turns them all off.
+const CTA_MOTION_CSS = `
+.cta-motion-reveal { animation: cta-motion-fade-in 0.65s ease-out both; }
+.cta-motion-reveal--2 { animation-delay: 0.1s; }
+.cta-motion-reveal--3 { animation-delay: 0.2s; }
+.cta-motion-reveal--4 { animation-delay: 0.3s; }
+.cta-motion-heart { transform-box: fill-box; transform-origin: center; animation: cta-motion-heartbeat 2.4s ease-in-out infinite; }
+.cta-motion-ring { transform-box: fill-box; transform-origin: center; animation: cta-motion-ring-breathe 6s ease-in-out infinite; }
+.cta-motion-ring--delay { animation-delay: -3s; }
+.cta-motion-ring-outer { opacity: 0; transform-box: fill-box; transform-origin: center; animation: cta-motion-ring-appear 6s ease-in-out infinite; }
+.cta-motion-ring-dashed { opacity: 0; transform-box: fill-box; transform-origin: center; animation: cta-motion-dashed-spin 12s linear infinite; }
+.cta-motion-halo { opacity: 0; transform-box: fill-box; transform-origin: center; animation: cta-motion-halo-breathe 3.6s ease-in-out infinite; }
+.cta-motion-disc { transform-box: fill-box; transform-origin: center; animation: cta-motion-disc-breathe 3.6s ease-in-out infinite; }
+.cta-motion-drop { transform-box: fill-box; transform-origin: center; animation: cta-motion-drop-beat 3.6s ease-in-out infinite; }
+.cta-motion-ripple { opacity: 0; transform-box: fill-box; transform-origin: center; animation: cta-motion-ripple-out 3.6s ease-out infinite; }
+.cta-motion-drip { opacity: 0; animation: cta-motion-drip-fall 3.6s ease-in infinite; }
+.cta-motion-drip--compact { animation-name: cta-motion-drip-fall-compact; }
+.cta-motion-ecg-pulse { opacity: 0; filter: drop-shadow(0 0 6px rgba(244, 115, 90, 0.55)); animation: cta-motion-ecg-sweep 3.2s linear infinite; }
+.cta-motion-ecg-cap { opacity: 0; animation: cta-motion-ecg-cap-in 3.2s ease-in-out infinite; }
+.cta-motion-ecg-cap--end { animation-delay: 1.6s; }
+.cta-motion-button-sheen { position: absolute; top: -25%; bottom: -25%; left: 0; width: 44%; border-radius: inherit; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent); pointer-events: none; opacity: 0; transform: translateX(-160%) skewX(-18deg); animation: cta-motion-sheen 4.8s ease-in-out infinite; }
+@keyframes cta-motion-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cta-motion-heartbeat { 0%, 100% { transform: scale(1); } 14% { transform: scale(1.14); } 28% { transform: scale(1); } 42% { transform: scale(1.09); } 56% { transform: scale(1); } }
+@keyframes cta-motion-ring-breathe { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.018); opacity: 0.85; } }
+@keyframes cta-motion-ring-appear { 0%, 100% { opacity: 0; transform: scale(1); } 20%, 80% { opacity: 0.5; transform: scale(1.015); } }
+@keyframes cta-motion-dashed-spin { 0% { opacity: 0; transform: rotate(0deg); } 15%, 85% { opacity: 0.38; } 100% { opacity: 0; transform: rotate(360deg); } }
+@keyframes cta-motion-halo-breathe { 0%, 100% { opacity: 0; transform: scale(0.95); } 25%, 75% { opacity: 0.8; transform: scale(1.05); } }
+@keyframes cta-motion-disc-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.025); } }
+@keyframes cta-motion-drop-beat { 0%, 64%, 100% { transform: scale(1); } 72% { transform: scale(1.07, 0.93); } 84% { transform: scale(1); } }
+@keyframes cta-motion-ripple-out { 0%, 68% { opacity: 0; transform: scale(1); } 71% { opacity: 0.55; transform: scale(1); } 100% { opacity: 0; transform: scale(1.55); } }
+@keyframes cta-motion-drip-fall { 0% { opacity: 0; transform: translateY(0); } 10% { opacity: 1; transform: translateY(0); } 68% { opacity: 1; transform: translateY(86px); } 72%, 100% { opacity: 0; transform: translateY(0); } }
+@keyframes cta-motion-drip-fall-compact { 0% { opacity: 0; transform: translateY(0); } 10% { opacity: 1; transform: translateY(0); } 68% { opacity: 1; transform: translateY(46px); } 72%, 100% { opacity: 0; transform: translateY(0); } }
+@keyframes cta-motion-ecg-sweep { 0% { opacity: 1; stroke-dashoffset: 110; } 100% { opacity: 1; stroke-dashoffset: -1000; } }
+@keyframes cta-motion-ecg-cap-in { 0%, 62%, 100% { opacity: 0; } 70%, 92% { opacity: 0.9; } }
+@keyframes cta-motion-sheen { 0%, 62% { opacity: 0; transform: translateX(-160%) skewX(-18deg); } 66% { opacity: 1; } 82% { opacity: 1; transform: translateX(320%) skewX(-18deg); } 86%, 100% { opacity: 0; transform: translateX(-160%) skewX(-18deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .cta-motion-reveal, .cta-motion-heart, .cta-motion-ring, .cta-motion-ring-outer, .cta-motion-ring-dashed, .cta-motion-halo, .cta-motion-disc, .cta-motion-drop, .cta-motion-ripple, .cta-motion-drip, .cta-motion-ecg-pulse, .cta-motion-ecg-cap, .cta-motion-button-sheen { animation: none; }
+  .cta-motion-ring-outer, .cta-motion-ring-dashed, .cta-motion-halo, .cta-motion-ripple, .cta-motion-drip, .cta-motion-ecg-pulse, .cta-motion-ecg-cap, .cta-motion-button-sheen { opacity: 0; }
+}
+`;
 
 export default function HomePage() {
   const { currentUser } = useApp();
@@ -235,14 +358,23 @@ export default function HomePage() {
     <PublicLayout>
       {/* HERO — maroon curve artwork with responsive content panel */}
       <section className="bg-white px-3 py-4 dark:bg-canvas sm:px-6 sm:py-6 lg:px-10 lg:py-8">
-        <div className="relative mx-auto max-w-[1460px] overflow-hidden rounded-[22px] border border-[#F1E4E3] bg-white dark:border-line dark:bg-surface sm:rounded-[26px]">
+        <div className="hero-motion-card relative mx-auto max-w-[1460px] overflow-hidden rounded-[22px] border border-[#F1E4E3] bg-white dark:border-line dark:bg-surface sm:rounded-[26px]">
           {/* Mobile artwork */}
           <div className="relative h-[228px] overflow-hidden sm:hidden"><HeroCurve mobile /></div>
           <div className="px-6 pb-10 pt-2 sm:hidden"><HeroContent /></div>
 
           {/* Tablet / desktop artwork */}
           <div className="relative hidden min-h-[560px] overflow-hidden sm:block lg:min-h-[640px]">
-            <HeroCurve />
+            <div className="hero-motion-shape absolute inset-0">
+              <div className="hero-motion-svg absolute inset-0"><HeroCurve /></div>
+              {HERO_DROPS.map((d) => (
+                <span key={d.className} className={cn("hero-motion-drop", d.className)} aria-hidden="true">
+                  <svg width={d.size[0]} height={d.size[1]} viewBox="0 0 24 28">
+                    <path d="M12 1 C18 10 23 16 23 20 A11 11 0 1 1 1 20 C1 16 6 10 12 1 Z" fill={`rgba(255,255,255,${d.opacity})`} />
+                  </svg>
+                </span>
+              ))}
+            </div>
             <div className="relative flex min-h-[560px] items-center justify-end px-8 py-14 lg:min-h-[640px] lg:pl-8 lg:pr-16">
               <div className="w-full max-w-[420px] lg:max-w-[450px]"><HeroContent /></div>
             </div>
@@ -383,20 +515,22 @@ export default function HomePage() {
       {/* CTA BANNER */}
       <section className="bb-cta">
         <style>{CTA_BANNER_CSS}</style>
+        <style>{CTA_MOTION_CSS}</style>
         <div className="bb-cta__frame">
           <div className="bb-cta__banner">
             <CtaArtwork />
             <CtaEcgDesktop />
             <div className="bb-cta__content">
-              <p className="bb-cta__eyebrow">
-                <HeartPulse className="bb-cta__heart" strokeWidth={1.8} aria-hidden="true" />
+              <p className="bb-cta__eyebrow cta-motion-reveal">
+                <HeartPulse className="bb-cta__heart cta-motion-heart" strokeWidth={1.8} aria-hidden="true" />
                 <span className="bb-cta__eyebrow-text">Join BloodBridge</span>
               </p>
-              <h2 className="bb-cta__heading">
+              <h2 className="bb-cta__heading cta-motion-reveal cta-motion-reveal--2">
                 Ready to be someone&apos;s <span className="bb-cta__accent">hero?</span>
               </h2>
-              <p className="bb-cta__subtitle">Registration takes less than two minutes.</p>
-              <Link href={currentUser ? "/dashboard" : "/register"} className="bb-cta__button">
+              <p className="bb-cta__subtitle cta-motion-reveal cta-motion-reveal--3">Registration takes less than two minutes.</p>
+              <Link href={currentUser ? "/dashboard" : "/register"} className="bb-cta__button cta-motion-reveal cta-motion-reveal--4">
+                <span className="cta-motion-button-sheen" aria-hidden="true" />
                 <span className="bb-cta__button-label">Create your account</span>
                 <span className="bb-cta__button-icon" aria-hidden="true">
                   <svg className="bb-cta__button-arrow" viewBox="0 0 24 22" fill="none">
