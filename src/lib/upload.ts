@@ -1,6 +1,7 @@
 "use client";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
+const IMAGEBB_PUBLIC_KEY = process.env.NEXT_PUBLIC_IMAGEBB_API_KEY || "";
 
 /** Shrinks an image to a small square JPEG data URL so it fits safely in the profile record. */
 async function toSmallDataUrl(file: File): Promise<string> {
@@ -33,7 +34,22 @@ async function toSmallDataUrl(file: File): Promise<string> {
   }
 }
 
-/** Uploads an avatar to ImageBB through the server. Falls back to a small local data URL when ImageBB is unavailable. */
+/** Direct browser -> ImageBB upload, used when the server IP is blocked by ImageBB. */
+async function uploadDirectToImageBB(file: File): Promise<string | null> {
+  if (!IMAGEBB_PUBLIC_KEY) return null;
+  try {
+    const form = new FormData();
+    form.append("key", IMAGEBB_PUBLIC_KEY);
+    form.append("image", file);
+    const res = await fetch("https://api.imgbb.com/1/upload", { method: "POST", body: form });
+    const data = await res.json().catch(() => null);
+    return data?.data?.url || null;
+  } catch {
+    return null;
+  }
+}
+
+/** Uploads an avatar to ImageBB (via server first, then direct browser). Falls back to a small local data URL only if ImageBB is unreachable. */
 export async function uploadAvatar(file: File): Promise<string> {
   try {
     const res = await fetch(`${API_URL}/upload/avatar`, {
@@ -45,6 +61,8 @@ export async function uploadAvatar(file: File): Promise<string> {
       const data = await res.json();
       if (data.url) return data.url;
     }
-  } catch { /* offline / demo fallback */ }
+  } catch { /* try direct upload below */ }
+  const direct = await uploadDirectToImageBB(file);
+  if (direct) return direct;
   return toSmallDataUrl(file);
 }
