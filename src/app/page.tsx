@@ -69,10 +69,10 @@ function HeroContent() {
       </p>
       <div className="hero-motion-cta mt-8 flex flex-wrap items-center gap-3">
         <Link href="/register">
-          <Button size="lg" className="hero-motion-primary h-12 rounded-full bg-charcoal px-7 text-white shadow-lg hover:bg-charcoal-soft">Join as a donor <ArrowRight size={16} className="hero-motion-arrow" /></Button>
+          <Button size="lg" className="hero-motion-primary h-11 rounded-full bg-charcoal px-5 text-[13px] text-white shadow-lg hover:bg-charcoal-soft sm:h-12 sm:px-7 sm:text-[14px]">Join as a donor <ArrowRight size={16} className="hero-motion-arrow" /></Button>
         </Link>
         <Link href="/search">
-          <Button size="lg" variant="outline" className="hero-motion-secondary h-12 rounded-full border-charcoal px-7 text-charcoal hover:border-dark-red hover:text-dark-red dark:border-white/35 dark:text-white dark:hover:text-coral">Search donors</Button>
+          <Button size="lg" variant="outline" className="hero-motion-secondary h-11 rounded-full border-charcoal px-5 text-[13px] text-charcoal hover:border-dark-red hover:text-dark-red dark:border-white/35 dark:text-white dark:hover:text-coral sm:h-12 sm:px-7 sm:text-[14px]">Search donors</Button>
         </Link>
       </div>
       <div className="mt-10 flex items-center gap-4">

@@ -92,8 +92,8 @@ export function Navbar() {
         className={cn("pointer-events-none absolute inset-y-0 left-0 w-[46%] bg-gradient-to-r from-[#A6103B] to-[#7A0E32]", currentUser && "nav-motion-slant")}
         style={{ clipPath: "polygon(0 0, 78% 0, 100% 100%, 0 100%)" }}
       />
-      <div className="relative mx-auto flex h-[74px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
-        <div className="rounded-xl bg-white px-3 py-1.5 shadow-sm"><Logo onLight badgeClassName={currentUser ? "nav-motion-logo" : undefined} /></div>
+      <div className="relative mx-auto flex h-[64px] max-w-[1440px] items-center justify-between px-3 sm:h-[70px] sm:px-5 md:h-[74px] md:px-8 lg:px-12">
+        <div className="rounded-lg bg-white px-2.5 py-1 shadow-sm sm:rounded-xl sm:px-3 sm:py-1.5"><Logo onLight badgeClassName={currentUser ? "nav-motion-logo" : undefined} /></div>
 
         {/* Desktop navigation */}
         <nav className="hidden items-center gap-5 md:flex lg:gap-7">
@@ -160,24 +160,24 @@ export function Navbar() {
           ) : (
             <>
               <Link href="/register">
-                <Button className="h-10 rounded-xl bg-coral px-5 text-charcoal shadow-none hover:bg-coral-hover">Register Now</Button>
+                <Button className="h-9 rounded-lg bg-coral px-4 text-charcoal shadow-none hover:bg-coral-hover md:h-10 md:rounded-xl md:px-5">Register Now</Button>
               </Link>
               <Link href="/login">
-                <Button variant="outline" className="h-10 rounded-xl border-white/40 bg-transparent px-5 text-white hover:border-coral hover:bg-white/10 hover:text-white">Login</Button>
+                <Button variant="outline" className="h-9 rounded-lg border-white/40 bg-transparent px-4 text-white hover:border-coral hover:bg-white/10 hover:text-white md:h-10 md:rounded-xl md:px-5">Login</Button>
               </Link>
             </>
           )}
         </div>
 
         {/* Mobile controls */}
-        <div className="flex items-center gap-1.5 md:hidden">
+        <div className="flex items-center gap-1 sm:gap-1.5 md:hidden">
           <ThemeToggle className="text-white/80 hover:bg-white/10 hover:text-white" />
           <button
             ref={mobileMenuButtonRef}
             onClick={() => { setMenu((v) => !v); setDropdown(false); }}
             aria-label={menu ? "Close menu" : "Open menu"}
             aria-expanded={menu}
-            className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white transition hover:bg-white/20"
+            className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 text-white transition hover:bg-white/20 sm:h-10 sm:w-10 sm:rounded-xl"
           >
             {menu ? <X size={19} /> : <Menu size={19} />}
           </button>
@@ -247,10 +247,10 @@ export function Navbar() {
               </nav>
               <div className="mt-5 flex flex-col gap-3">
                 <Link href="/register" onClick={() => setMenu(false)}>
-                  <Button className="h-12 w-full rounded-xl bg-coral text-charcoal hover:bg-coral-hover">Register Now</Button>
+                  <Button className="h-11 w-full rounded-xl bg-coral text-charcoal hover:bg-coral-hover sm:h-12">Register Now</Button>
                 </Link>
                 <Link href="/login" onClick={() => setMenu(false)}>
-                  <Button variant="outline" className="h-12 w-full rounded-xl border-white/40 bg-transparent text-white hover:border-coral hover:bg-white/10 hover:text-white">Login</Button>
+                  <Button variant="outline" className="h-11 w-full rounded-xl border-white/40 bg-transparent text-white hover:border-coral hover:bg-white/10 hover:text-white sm:h-12">Login</Button>
                 </Link>
               </div>
             </>
