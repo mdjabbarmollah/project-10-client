@@ -342,8 +342,19 @@ export default function HomePage() {
       {/* HERO — maroon curve artwork with responsive content panel */}
       <section className="bg-white px-3 py-4 dark:bg-canvas sm:px-6 sm:py-6 lg:px-10 lg:py-8">
         <div className="hero-motion-card relative mx-auto max-w-[1460px] overflow-hidden rounded-[22px] border border-[#F1E4E3] bg-white dark:border-line dark:bg-surface sm:rounded-[26px]">
-          {/* Mobile artwork */}
-          <div className="relative h-[228px] overflow-hidden sm:hidden"><HeroCurve mobile /></div>
+          {/* Mobile artwork — same motion layers as desktop, scaled to the 228px banner */}
+          <div className="relative h-[228px] overflow-hidden sm:hidden">
+            <div className="hero-motion-shape absolute inset-0">
+              <div className="hero-motion-svg absolute inset-0"><HeroCurve mobile /></div>
+              {HERO_DROPS.map((d, i) => (
+                <span key={d.className} className={cn("hero-motion-drop", `hero-motion-drop--m${i + 1}`)} aria-hidden="true">
+                  <svg width={Math.round(d.size[0] * 0.65)} height={Math.round(d.size[1] * 0.65)} viewBox="0 0 24 28">
+                    <path d="M12 1 C18 10 23 16 23 20 A11 11 0 1 1 1 20 C1 16 6 10 12 1 Z" fill={`rgba(255,255,255,${d.opacity})`} />
+                  </svg>
+                </span>
+              ))}
+            </div>
+          </div>
           <div className="px-6 pb-10 pt-2 sm:hidden"><HeroContent /></div>
 
           {/* Tablet / desktop artwork */}
